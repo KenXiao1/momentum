@@ -118,21 +118,29 @@ a session whose completion succeeded but whose response was lost.
 ## Applying migrations to an existing installation
 
 After reconciling the existing migration ledger, use the Supabase CLI with the
-intended project or local database. The
+intended project or local database. The CLI is pinned in `devDependencies`;
+run it with `npx supabase` (or `npm run supabase --`) so every machine uses the
+same version. CLI 2.x splits `20260716000000_add_atomic_rsip_intents.sql`
+incorrectly because it reads `rsip_atomic_intents` as `BEGIN ATOMIC`; do not
+apply migrations with a globally installed 2.x CLI.
+
+Every 3.x command targets the local database unless `--remote` is passed,
+including `migration repair`. `--remote` selects the linked project. The
 [CLI reference](https://supabase.com/docs/reference/cli/supabase-db-push) documents
-target flags; `migration up` applies pending local migrations by default,
-not one selected file.
+target flags; `migration up` applies all pending migrations, not one selected
+file.
 
 ```sh
 # Apply pending migrations to the local Supabase database
-supabase migration up --local
+npx supabase migration up
 
-# Preview pending changes to the linked project, then apply when deploying
-supabase db push --linked --dry-run
-supabase db push --linked
+# Compare local and remote history, preview pending changes, then apply when deploying
+npx supabase migration list --remote
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
 
 # Generate the public schema types from a migrated local database for review
-supabase gen types typescript --local --schema public > /tmp/momentum-database.types.ts
+npx supabase gen types typescript --schema public > /tmp/momentum-database.types.ts
 ```
 
 If using the Dashboard SQL Editor, apply the actual pending migration files in
