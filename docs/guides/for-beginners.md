@@ -45,51 +45,41 @@ Momentum 是一个基于现代 Web 技术栈的生产力与专注管理应用，
 ### 项目结构
 
 ```
-momentum-new-feature-branch/
+momentum/
 ├── src/                          # 源代码目录
-│   ├── components/              # React 组件
-│   │   ├── Dashboard.tsx        # 主仪表盘
-│   │   ├── ChainEditor.tsx      # 任务链编辑器
-│   │   ├── FocusMode.tsx        # 专注模式
-│   │   ├── ChainDetail.tsx      # 任务详情
-│   │   ├── GroupView.tsx        # 任务群视图
-│   │   ├── RSIPView.tsx         # RSIP（递归稳态迭代协议）视图
-│   │   └── ...                  # 其他UI组件
-│   ├── hooks/                   # 自定义 React Hooks
-│   │   ├── useContainerWidth.ts # 容器宽度监听
-│   │   ├── useDarkMode.ts       # 深色模式
-│   │   └── ...                  # 其他Hooks
-│   ├── lib/                     # 核心库文件
-│   │   ├── database.types.ts    # 数据库类型定义
-│   │   └── supabase.ts          # Supabase 客户端配置
-│   ├── services/                # 业务逻辑服务
-│   │   ├── ExceptionRuleManager.ts    # 例外规则管理
-│   │   ├── ChainDeletionHandler.ts    # 链条删除处理
-│   │   └── ...                        # 其他业务服务
+│   ├── app/                     # 应用外壳：AppShell 容器、视图组合、URL 状态
+│   ├── components/              # React 组件（按功能分目录）
+│   │   ├── dashboard/           # 主仪表盘
+│   │   ├── chain-editor/        # 任务链编辑器
+│   │   ├── focus-mode/          # 专注模式
+│   │   ├── chain-detail/        # 任务详情
+│   │   ├── group-view/          # 任务群视图
+│   │   ├── rsip/                # RSIP（递归稳态迭代协议）视图
+│   │   └── shared/              # 共用组件（DialogShell、倒计时 hook 等）
+│   ├── domain/                  # 纯领域规则（无 React、无存储）
+│   ├── hooks/domains/           # 领域 Hooks：链、会话、任务组、RSIP 等的业务流程
+│   ├── i18n/                    # 中英文文案与翻译函数
+│   ├── infra/storage/supabase/  # Supabase 存储适配器
+│   ├── storage/                 # 存储端口（ports.ts）、本地适配器与 StorageContext
+│   ├── services/                # 跨领域服务（例外规则、导入导出、平台通知等）
+│   ├── lib/                     # Supabase 客户端与数据库类型
 │   ├── types/                   # TypeScript 类型定义
-│   │   └── index.ts             # 所有类型的集中定义
 │   ├── utils/                   # 工具函数
-│   │   ├── chainTree.ts         # 任务树构建算法
-│   │   ├── storage.ts           # 本地存储
-│   │   ├── supabaseStorage.ts   # Supabase 存储
-│   │   ├── forwardTimer.ts      # 正向计时器
+│   │   ├── chain-tree/          # 任务树构建与导航
+│   │   ├── storage/             # 本地存储实现
+│   │   ├── forward-timer/       # 正向计时器
 │   │   └── ...                  # 其他工具函数
-│   ├── styles/                  # 样式文件
-│   │   ├── layout-fixes.css     # 布局修复
-│   │   ├── mobile-optimizations.css # 移动端优化
-│   │   └── ...                  # 其他样式
 │   ├── App.tsx                  # 主应用组件
 │   ├── main.tsx                 # 应用入口
 │   └── index.css                # 全局样式
-├── supabase/                    # 数据库迁移文件
+├── src-tauri/                   # Tauri 原生外壳（Rust）
+├── supabase/                    # 数据库迁移与测试
 │   └── migrations/              # SQL 迁移脚本
-├── dist/                        # 构建输出目录
+├── e2e/                         # Playwright 浏览器测试
 ├── public/                      # 静态资源
-├── package.json                 # 项目依赖配置
-├── vite.config.ts              # Vite 构建配置
-├── tailwind.config.js          # Tailwind CSS 配置
-├── tsconfig.json               # TypeScript 配置
-└── netlify.toml                # Netlify 部署配置
+├── package.json                 # 项目依赖与脚本
+├── vite.config.ts               # Vite 构建配置
+└── netlify.toml                 # Netlify 部署配置
 ```
 
 ## 核心文件详解
@@ -161,7 +151,7 @@ interface Chain {
 - `engineering`: 工程单元（运动锻炼）
 - `quartermaster`: 炊事单元（备餐做饭）
 
-### 3. 任务树算法 (`src/utils/chainTree.ts`)
+### 3. 任务树算法 (`src/utils/chain-tree/`)
 
 **功能**: 将扁平化的任务数据转换为树状结构
 **核心算法**: `buildChainTree()`
@@ -196,7 +186,7 @@ if (parent) {
 
 ### 4. 存储系统
 
-#### 本地存储 (`src/utils/storage.ts`)
+#### 本地存储 (`src/utils/storage/`)
 
 **功能**: 浏览器本地存储的封装
 **特性**:
@@ -205,7 +195,7 @@ if (parent) {
 - 错误处理和恢复
 - 数据迁移支持
 
-#### Supabase 存储 (`src/utils/supabaseStorage.ts`)
+#### Supabase 存储 (`src/infra/storage/supabase/SupabaseStorage.ts`)
 
 **功能**: 云端数据库操作
 **特性**:
@@ -282,7 +272,7 @@ rsip_nodes {
 - 统计信息展示
 - 回收箱管理
 
-### 2. ChainEditor (`src/components/ChainEditor.tsx`)
+### 2. ChainEditor (`src/components/chain-editor/ChainEditorContainer.tsx`)
 
 **功能**: 任务链创建和编辑界面
 **特性**:
@@ -292,7 +282,7 @@ rsip_nodes {
 - 层级关系设置
 - 预览功能
 
-### 3. FocusMode (`src/components/FocusMode.tsx`)
+### 3. FocusMode (`src/components/focus-mode/FocusModeContainer.tsx`)
 
 **功能**: 专注模式计时器
 **算法特点**:
@@ -302,7 +292,7 @@ rsip_nodes {
 - 例外规则集成
 - 任务完成确认
 
-### 4. GroupView (`src/components/GroupView.tsx`)
+### 4. GroupView (`src/components/group-view/GroupViewContainer.tsx`)
 
 **功能**: 任务群管理界面
 **特性**:
@@ -353,7 +343,7 @@ if (nextUnit) {
 
 ### 2. 时间管理算法
 
-**正向计时器** (`src/utils/forwardTimer.ts`):
+**正向计时器** (`src/utils/forward-timer/ForwardTimerManager.ts`):
 
 ```typescript
 class ForwardTimerManager {

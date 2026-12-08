@@ -1,6 +1,6 @@
 param(
   [string]$Path = "supabase/migrations",
-  [string]$BaseRef = "origin/main",
+  [string]$BaseRef = "origin/HEAD",
   [switch]$UseMergeBase
 )
 

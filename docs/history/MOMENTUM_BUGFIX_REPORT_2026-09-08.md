@@ -39,6 +39,6 @@
 
 ## 云端迁移
 
-云端启用累计容错前需要应用 [新增迁移](../supabase/migrations/20260907000000_add_rsip_group_tolerance_usage.sql)，为 `rsip_groups` 增加非负整数 `fault_tolerance_used`，默认值为 0。现有 RLS 不变。本次未连接线上数据库执行迁移。
+云端启用累计容错前需要应用 [新增迁移](../../supabase/migrations/20260907000000_add_rsip_group_tolerance_usage.sql)，为 `rsip_groups` 增加非负整数 `fault_tolerance_used`，默认值为 0。现有 RLS 不变。本次未连接线上数据库执行迁移。
 
 国策组保存改为更新已有行、只删除明确移除的组，避免更新容错时删除并重建整张用户组列表而破坏成员关联。旧数据无法可靠推断已经损失的成员数，因此累计容错从默认值开始记录；此前错误累积的任务或国策统计没有自动重算。

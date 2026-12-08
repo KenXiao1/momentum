@@ -51,3 +51,12 @@ test('web and Tauri CSPs allow the same script and API origins', () => {
       directive,
     );
 });
+
+test('fingerprinted assets are cached as immutable', () => {
+  const block = read('netlify.toml').match(
+    /for = "\/assets\/\*"\s*\[headers\.values\]\s*Cache-Control = "([^"]*)"/,
+  );
+  assert.ok(block, 'netlify.toml must set Cache-Control for /assets/*');
+  assert.match(block[1], /\bimmutable\b/);
+  assert.match(block[1], /max-age=31536000/);
+});

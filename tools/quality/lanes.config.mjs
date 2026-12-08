@@ -44,13 +44,6 @@ export const QUALITY_CHECKS = Object.freeze([
     reports: [],
   },
   {
-    id: 'sqlfluff',
-    label: 'SQL lint',
-    script: 'lint:sql',
-    lanes: ['info'],
-    reports: [],
-  },
-  {
     id: 'mutation-hotspots-required',
     label: 'Mutation hotspots freshness gate',
     script: 'quality:test:mutation-hotspots:required',

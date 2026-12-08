@@ -46,17 +46,17 @@
 
 ### 高：线上数据库缺迁移，导致多处 400/404
 
-1. `active_sessions` 缺字段  
-   - 证据：`reqid=280`（`400`）  
+1. `active_sessions` 缺字段
+   - 证据：`reqid=280`（`400`）
    - 返回：`column active_sessions.is_forward_timer does not exist`
-2. `chains` 缺字段（批量 upsert 首次失败）  
-   - 证据：`reqid=306`（`400`）  
+2. `chains` 缺字段（批量 upsert 首次失败）
+   - 证据：`reqid=306`（`400`）
    - 返回：`Could not find the 'group_repeat_count' column of 'chains'`
-3. RSIP 扩展表缺失  
-   - 证据：`reqid=284/285/286/287/288`（`404`）  
+3. RSIP 扩展表缺失
+   - 证据：`reqid=284/285/286/287/288`（`404`）
    - 返回示例：`relation "public.rsip_groups" does not exist`
-4. `completion_history` 缺唯一约束（on_conflict 失败）  
-   - 证据：`reqid=298`（`400`）  
+4. `completion_history` 缺唯一约束（on_conflict 失败）
+   - 证据：`reqid=298`（`400`）
    - 返回：`there is no unique or exclusion constraint matching the ON CONFLICT specification`
 
 说明：这些失败后多数有 fallback 请求继续成功（例如 `reqid=308`、`reqid=303`），所以 UI 看起来“能用”，但实际存在数据层降级与错误噪音。
@@ -93,4 +93,3 @@
 - 新建任务群：`qa-group-20260211-webtest`
 - 进行了签到（积分与连续天数增加）
 - 产生了中断任务历史记录（失败记录）
-

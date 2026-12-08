@@ -140,7 +140,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: browser-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium webkit
+      # Cached browsers still need their system libraries on a fresh runner.
+      - if: steps.browser-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium webkit
       - run: npm run test:e2e
         env:
           E2E_WEBKIT: '1'
@@ -173,6 +184,22 @@ jobs:
       MOMENTUM_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          # SQL lint diffs against the merge base of the pushed or PR base commit.
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Install SQLFluff
+        run: |
+          python -m pip install --user sqlfluff==4.6.0
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # Lints only migrations added or changed since the base commit: existing
+      # migrations are hash-pinned and must not be edited to satisfy the linter.
+      - name: Lint changed migrations
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: pwsh -NoProfile tools/quality/sqlfluff.ps1 -UseMergeBase -BaseRef "$BASE_REF"
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - run: python3 scripts/database/run-tests.py
@@ -229,17 +256,6 @@ jobs:
 
       - name: Install
         run: npm ci
-
-      - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: '3.11'
-
-      - name: Install SQL Tooling
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install --user sqlfluff
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Informational Quality Lane
         run: npm run quality:ci:info

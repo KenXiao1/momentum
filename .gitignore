@@ -91,3 +91,6 @@ src-tauri/.tauri-private.key.pub
 
 # Local MCP configuration can contain account access tokens.
 .mcp.json
+
+# Supabase CLI per-machine state (project ref, pooler host, versions)
+supabase/.temp/

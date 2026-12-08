@@ -1,7 +1,8 @@
 [sqlfluff]
 dialect = postgres
-exclude_rules = LT01,LT02,LT05
+# CP02: REVOKE/GRANT ... FROM PUBLIC names the PUBLIC role in upper case, as the
+# PostgreSQL docs do; the rule would read it as an identifier.
+exclude_rules = LT01,LT02,LT05,CP02
 
 [sqlfluff:indentation]
 tab_space_size = 2
-

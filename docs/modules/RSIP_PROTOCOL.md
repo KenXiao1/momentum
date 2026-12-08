@@ -73,7 +73,7 @@ interface RSIPMeta {
 | `src/domain/rsip.ts`                                          | 阶段晋升、强化、违规吸收与级联、失败代价（纯函数） |
 | `src/hooks/domains/useRsipDomain.ts`                          | RSIP 领域 Hook（持久化与状态提交）                 |
 | `src/utils/rsipTree.ts`                                       | 树形结构工具函数                                   |
-| `src/components/rsip/RSIPCanvas.tsx`                          | 画布渲染组件                                       |
+| `src/components/rsip/RSIPCanvasContainer.tsx`                 | 画布渲染组件                                       |
 | `src/components/rsip/RSIPTree.tsx`                            | 树形视图组件                                       |
 | `src/components/rsip/RSIPFilters.tsx`                         | 过滤器组件                                         |
 | `src/infra/storage/supabase/rsip.ts`                          | Supabase 存储实现                                  |

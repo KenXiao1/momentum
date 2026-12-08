@@ -23,9 +23,14 @@ You can also read this README on Zhihu: https://zhuanlan.zhihu.com/p/19325300067
 | 🗑️ Recycle Bin               | Soft delete mechanism with recovery option                        |
 | 📤 Import/Export             | Complete data backup and migration support                        |
 | ☁️ Cloud Sync                | Multi-device sync via Supabase                                    |
+| 🏷️ Chain Tags                | Custom tags (name and color) on chains, with a dashboard filter   |
+| ⏰ Daily Reminders           | A daily reminder per chain, including its sacred seat             |
+| 📊 Weekly Review             | This week versus last week on the dashboard, plus focus charts    |
+| 🔐 Account Management        | Password recovery and permanent deletion of a cloud account       |
+| 🩺 Error Reports (opt-in)    | Off by default; scrubbed reports only when enabled in settings    |
 | 🎨 Glassmorphism UI          | Modern frosted glass interface design                             |
 
-## 🔀 Tauri Storage Modes (v0.3.2)
+## 🔀 Tauri Storage Modes
 
 - `tauri-desktop` and `tauri-mobile` now default to **Local mode** on first launch.
 - If Supabase is configured, users see a one-time non-blocking prompt: keep local mode or connect cloud sync.
@@ -214,7 +219,7 @@ Complete data management functionality.
 ### Prerequisites
 
 - Node.js: see `.nvmrc` and `package.json` (`engines.node`)
-- npm or yarn
+- npm (the project ships a `package-lock.json`)
 - To enable Supabase cloud mode, configure:
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_ANON_KEY`
@@ -231,7 +236,7 @@ cd momentum
 2.  **Install dependencies**
 
 ```bash
-npm install
+npm ci
 ```
 
 3.  **Start the development server**
@@ -306,7 +311,7 @@ This project is licensed under the GPL-3.0-only license - see the [LICENSE](LICE
 
 ## 📞 Contact
 
-If you have any questions or suggestions, please send an email to: xiaofucheng1@gmail.com
+If you have any questions or suggestions, please send an email to: fxiao@haverford.edu
 <br>
 My Zhihu Account: https://www.zhihu.com/people/blues-68-53
 <br>

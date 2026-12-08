@@ -96,8 +96,10 @@ Security scans are available as `security:npm-audit`, `security:semgrep`,
 `security:gitleaks`, and `lint:sql`. See [scan contracts and open findings](docs/guides/SECURITY_SCANNING.md)
 for the historical credential that still needs verified revocation. Install the Semgrep version pinned in its workflow; missing tools,
 scan errors, findings, and absent or empty scan reports fail the Semgrep command.
-SQL lint requires SQLFluff and PowerShell; missing SQLFluff is advisory locally
-and fails in CI.
+SQL lint requires SQLFluff and PowerShell and checks migrations changed since
+`origin/HEAD` (pass `-UseMergeBase` through `npm run lint:sql --`); missing
+SQLFluff is advisory locally. CI's blocking `database` job lints the migrations a
+push or pull request adds or changes.
 
 Dependabot opens grouped weekly updates: npm production and development
 minor/patch updates, npm majors as one PR to plan manually, Cargo, Actions, and

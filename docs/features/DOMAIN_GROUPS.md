@@ -19,17 +19,17 @@
 
 ## 关键文件
 
-| 文件                                   | 职责                                               |
-| -------------------------------------- | -------------------------------------------------- |
-| `src/types/index.ts`                   | GroupChain, TaskGroupChain, ChainTreeNode 类型定义 |
-| `src/hooks/domains/useGroupDomain.ts`  | 任务组业务逻辑 Hook                                |
-| `src/hooks/domains/useChainsDomain.ts` | 创建/编辑任务组                                    |
-| `src/utils/chainTree.ts`               | 任务树构建和导航工具                               |
-| `src/utils/timeLimit.ts`               | 时间限制处理工具                                   |
-| `src/components/TaskGroupEditor.tsx`   | 任务组编辑器组件                                   |
-| `src/components/GroupView.tsx`         | 任务组视图组件                                     |
-| `src/components/GroupCard.tsx`         | 任务组卡片组件                                     |
-| `src/components/ImportUnitsModal.tsx`  | 导入单元模态框                                     |
+| 文件                                               | 职责                                               |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `src/types/index.ts`                               | GroupChain, TaskGroupChain, ChainTreeNode 类型定义 |
+| `src/hooks/domains/useGroupDomain.ts`              | 任务组业务逻辑 Hook                                |
+| `src/hooks/domains/useChainsDomain.ts`             | 创建/编辑任务组                                    |
+| `src/utils/chain-tree/index.ts`                    | 任务树构建和导航工具                               |
+| `src/utils/timeLimit.ts`                           | 时间限制处理工具                                   |
+| `src/components/TaskGroupEditorContainer.tsx`      | 任务组编辑器组件                                   |
+| `src/components/group-view/GroupViewContainer.tsx` | 任务组视图组件                                     |
+| `src/components/group-card/GroupCard.tsx`          | 任务组卡片组件                                     |
+| `src/components/ImportUnitsModal.tsx`              | 导入单元模态框                                     |
 
 ---
 

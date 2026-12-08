@@ -14,12 +14,12 @@ Implemented a sound notification system that plays a "ring" (double beep) when a
 
 ### 2. Integration Points
 
-- **Active Session**: `src/components/FocusMode.tsx`
+- **Active Session**: `src/components/focus-mode/FocusModeContainer.tsx`
   - Plays sound when the focus session timer reaches 0.
-- **Group View**: `src/components/GroupView.tsx`
-  - Plays sound when an individual task's scheduled timer reaches 0.
-- **Single Chain**: `src/components/ChainCard.tsx`
-  - Plays sound when a scheduled chain's timer reaches 0.
+- **Scheduled countdowns**: `src/components/shared/useScheduleCountdown.ts`
+  - Plays the sound once when a scheduled chain's or group unit's timer
+    reaches 0 (used by `chain-card/useChainCard.ts` and
+    `group-view/UnitCard.tsx`).
 - **Global Check**: `src/App.tsx`
   - Plays sound when the background check detects expired sessions (fallback for when user is on a different view).
 

@@ -19,10 +19,10 @@
 
 ## 关键文件
 
-| 文件                                         | 职责                  |
-| -------------------------------------------- | --------------------- |
-| `src/hooks/domains/useImportExportDomain.ts` | 导入导出业务逻辑 Hook |
-| `src/components/ImportExportModal.tsx`       | 导入导出模态框组件    |
+| 文件                                            | 职责                  |
+| ----------------------------------------------- | --------------------- |
+| `src/hooks/domains/useImportExportDomain.ts`    | 导入导出业务逻辑 Hook |
+| `src/components/ImportExportModalContainer.tsx` | 导入导出模态框组件    |
 
 ---
 

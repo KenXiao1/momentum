@@ -1,5 +1,5 @@
 -- 🗑️ 软删除现有链条来测试回收箱功能
--- 使用你的用户ID: 49fe7e35-2ae7-450b-9df6-c233b38f781c
+-- 使用你的用户ID: YOUR_USER_ID
 
 -- 1. 查看当前用户的所有活跃链条
 SELECT 
@@ -12,19 +12,19 @@ SELECT
         ELSE '🗑️ 已删除'
     END as status
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'
+WHERE user_id = 'YOUR_USER_ID'
 ORDER BY created_at DESC;
 
 -- 2. 软删除第一个活跃链条（如果存在）
 -- 注意：这会将你的一个现有链条移到回收箱
 UPDATE chains 
 SET deleted_at = NOW()
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'
+WHERE user_id = 'YOUR_USER_ID'
   AND deleted_at IS NULL
   AND id = (
     SELECT id 
     FROM chains 
-    WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c' 
+    WHERE user_id = 'YOUR_USER_ID' 
       AND deleted_at IS NULL 
     ORDER BY created_at DESC 
     LIMIT 1
@@ -46,7 +46,7 @@ SELECT
         ELSE NULL 
     END as minutes_since_deleted
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'
+WHERE user_id = 'YOUR_USER_ID'
 ORDER BY 
     CASE WHEN deleted_at IS NULL THEN 0 ELSE 1 END,
     COALESCE(deleted_at, created_at) DESC;

@@ -12,7 +12,6 @@ contains the chain-tree comparison and build-size results.
 | React render statistics | `src/utils/reactPerformanceMonitor.ts`                | Render counts, averages, maxima, and per-component statistics                             |
 | Browser monitoring      | `src/utils/performance-monitor/PerformanceMonitor.ts` | FPS, layout shifts, paint observations, and explicit measurements                         |
 | Performance logging     | `src/utils/performanceLogger.ts`                      | Development timing and diagnostics; critical errors also log outside development          |
-| Layout diagnostics      | `src/utils/LayoutStabilityMonitor.ts`                 | Layout observations and issue reports                                                     |
 | Development panel       | `src/components/PerformanceMonitor.tsx`               | Realtime-sync status, React render statistics, and force refresh                          |
 | Production diagnostics  | `src/utils/diagnostics.ts`                            | Local error categories, Web Vitals, and storage operation timings; user-controlled export |
 | Browser benchmark       | `npm run benchmark:browser`                           | Production Chromium startup and RSIP rendering with 100/1,000 chains and 256 policy nodes |
@@ -68,7 +67,7 @@ monitoring code does not require a separate runtime facade.
 ```sh
 npm run test:performance
 npm run benchmark:browser
-npm run test:all -- src/utils/__tests__/chainTree.test.ts
+npm run test:all -- src/utils/__tests__/chainTree.test.ts src/utils/chain-tree/__tests__/treeBuilder.test.ts
 npm run build
 ```
 

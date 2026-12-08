@@ -3,7 +3,7 @@
 Momentum's backend is Supabase (PostgreSQL, RLS, and RPCs), without a custom
 application server. [Schema reference](../api/DATABASE_SCHEMA.md) describes the
 tables; new SQL in [supabase/migrations](../../supabase/migrations/) evolves
-the database. Empty databases use the controlled baseline described below. `sql/` contains manual diagnostic scripts, not migration history.
+the database. Empty databases use the controlled baseline described below. `docs/history/sql/` keeps old manual diagnostic scripts; they are not migration history and predate the current RLS and RPC permissions.
 
 ## Changing persistence
 

@@ -16,6 +16,9 @@
 - 部署：[DEPLOYMENT](guides/DEPLOYMENT.md)
 - 调试：[DEBUGGING_GUIDE](guides/DEBUGGING_GUIDE.md)
 - 性能基准：[PERFORMANCE_BENCHMARKS](guides/PERFORMANCE_BENCHMARKS.md)
+- 持久化操作与恢复：[OPERATIONS_RECOVERY](guides/OPERATIONS_RECOVERY.md)
+- 缓存与派生状态：[CACHING_STRATEGY](guides/CACHING_STRATEGY.md)
+- 安全扫描约定与未关闭问题：[SECURITY_SCANNING](guides/SECURITY_SCANNING.md)
 
 ## 指南
 
@@ -58,13 +61,20 @@
 ## 模块文档
 
 - [EXCEPTION_RULE_SYSTEM](modules/EXCEPTION_RULE_SYSTEM.md) - 例外规则系统设计
+- [EXCEPTION_RULES](modules/EXCEPTION_RULES.md) - 例外规则模块的目标与范围
 - [RSIP_PROTOCOL](modules/RSIP_PROTOCOL.md) - RSIP 协议概述
 - [CHAIN_TAGS](modules/CHAIN_TAGS.md) - 链条标签与旧类型迁移
 
 ## 历史记录
 
 - [Agent harness audit — 2026-09-11](history/2026-09-11-agent-harness-audit.md)
-
+- [功能核对：代码、issues 与 Edmond 原文](history/MOMENTUM_FEATURES_VERIFIED.md)
+- [Computer-use 实测报告 — 2026-09-06](history/MOMENTUM_COMPUTER_USE_TEST_REPORT_2026-09-06.md)（证据在 [computer-use-2026-09-06](history/computer-use-2026-09-06/)）
+- [缺陷修复报告 — 2026-09-08](history/MOMENTUM_BUGFIX_REPORT_2026-09-08.md)
+- [线上测试与控制台错误核查 — 2026-02-11](history/qa-2026-02-11/momentumctdp_netlify_test_2026-02-11.md)
+- [历史遗留问题分析 — 2026-01-13](history/dapper-bouncing-sedgewick.md)
+- [旧的手动诊断 SQL](history/sql/README.md)（早于当前的 RLS 与 RPC 权限，不要直接在生产库运行）
+- 计划文档：[plans/](plans/)
 - [FIXES_SUMMARY](history/FIXES_SUMMARY.md)
 - [TOUCH_FIX_SUMMARY](history/TOUCH_FIX_SUMMARY.md)
 - [CRITICAL_FIXES_APPLIED](history/CRITICAL_FIXES_APPLIED.md)

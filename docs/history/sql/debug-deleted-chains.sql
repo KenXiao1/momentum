@@ -14,7 +14,7 @@ SELECT
         ELSE 'Deleted'
     END as status
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'  -- 替换为你的用户ID
+WHERE user_id = 'YOUR_USER_ID'  -- 替换为你的用户ID
 ORDER BY created_at DESC;
 
 -- 2. 专门查看已删除的链条
@@ -26,7 +26,7 @@ SELECT
     deleted_at,
     EXTRACT(EPOCH FROM (NOW() - deleted_at))/60 as minutes_since_deleted
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'  -- 替换为你的用户ID
+WHERE user_id = 'YOUR_USER_ID'  -- 替换为你的用户ID
     AND deleted_at IS NOT NULL
 ORDER BY deleted_at DESC;
 
@@ -38,7 +38,7 @@ SELECT
     COUNT(CASE WHEN deleted_at IS NOT NULL THEN 1 END) as deleted_chains,
     MAX(deleted_at) as latest_deletion
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c';  -- 替换为你的用户ID
+WHERE user_id = 'YOUR_USER_ID';  -- 替换为你的用户ID
 
 -- 4. 查看最近的删除操作
 SELECT 
@@ -48,7 +48,7 @@ SELECT
     deleted_at,
     EXTRACT(EPOCH FROM (NOW() - deleted_at))/60 as minutes_ago
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'  -- 替换为你的用户ID
+WHERE user_id = 'YOUR_USER_ID'  -- 替换为你的用户ID
     AND deleted_at IS NOT NULL
     AND deleted_at > NOW() - INTERVAL '1 hour'
 ORDER BY deleted_at DESC;

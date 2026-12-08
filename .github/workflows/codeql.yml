@@ -3,13 +3,19 @@ name: CodeQL
 on:
   push:
     branches: [new-feature-branch]
+    paths-ignore: ['docs/**', '**/*.md']
   pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
   schedule:
     - cron: '0 9 * * 1' # Mondays 09:00 UTC
 
 permissions:
   contents: read
   security-events: write
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze:

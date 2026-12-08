@@ -18,11 +18,11 @@
 
 ## 关键文件
 
-| 文件                                       | 职责                |
-| ------------------------------------------ | ------------------- |
-| `src/hooks/domains/useRecycleBinDomain.ts` | 回收箱业务逻辑 Hook |
-| `src/services/chainOperations.ts`          | 删除、恢复与读取    |
-| `src/components/RecycleBinModal.tsx`       | 回收箱模态框组件    |
+| 文件                                          | 职责                |
+| --------------------------------------------- | ------------------- |
+| `src/hooks/domains/useRecycleBinDomain.ts`    | 回收箱业务逻辑 Hook |
+| `src/services/chainOperations.ts`             | 删除、恢复与读取    |
+| `src/components/RecycleBinModalContainer.tsx` | 回收箱模态框组件    |
 
 ---
 

@@ -56,7 +56,7 @@ new tests.
 Put rules in pure functions under `src/domain/` and test them with tables
 (see `src/domain/__tests__/rsip.test.ts`); hook tests then only need to show
 that results are persisted and committed. Never mock pure modules such as
-`utils/chainTree` or `utils/timeLimit`: feed them real data instead.
+`utils/chain-tree/` or `utils/timeLimit`: feed them real data instead.
 
 Mock packages and native or cloud boundaries (`lib/supabase`,
 `utils/tauri-bridge`, `utils/platform-adapters/`, `utils/platform-capabilities/`),
@@ -171,6 +171,13 @@ for every change.
 
 ### 启动应用
 
+```bash
+npm ci
+npm run dev
+```
+
+访问 `http://localhost:5173`
+
 ### P0–P3 Regression Checks (Manual)
 
 - Skip link: press `Tab` right after load, then `Enter` on “Skip to main content” → focus lands in main content (`main`).
@@ -181,13 +188,6 @@ for every change.
   - `?view=group&chain=<id>`
   - `?view=editor&edit=<id>`
   - `?view=editor&parent=<id>`
-
-```bash
-npm install
-npm run dev
-```
-
-访问 `http://localhost:5173`
 
 ---
 
@@ -340,7 +340,7 @@ npm run dev
 
 ---
 
-### 模块 13：Tauri 本地/云端模式切换（v0.3.2）
+### 模块 13：Tauri 本地/云端模式切换
 
 | 测试项               | 操作步骤                                               | 预期结果                                       | 通过 |
 | -------------------- | ------------------------------------------------------ | ---------------------------------------------- | ---- |

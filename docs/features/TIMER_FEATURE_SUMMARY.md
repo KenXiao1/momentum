@@ -41,20 +41,20 @@
 
 ### 核心组件
 
-1. **ForwardTimerManager** (`src/utils/forwardTimer.ts`)
+1. **ForwardTimerManager** (`src/utils/forward-timer/ForwardTimerManager.ts`)
    - 高精度正向计时管理
    - 支持多计时器并发
    - 页面可见性检测
    - 自动持久化和恢复
 
-2. **存储扩展** (`src/utils/storage.ts`)
+2. **存储扩展** (`src/utils/storage/`)
    - TaskTimeStats 数据结构
    - 用时统计CRUD操作
    - 数据迁移支持
 
-3. **时间格式化** (`src/utils/time.ts`)
+3. **时间格式化** (`src/domain/scheduling.ts`)
    - formatElapsedTime: MM:SS/HH:MM:SS格式
-   - formatTimeDescription: 中文描述格式
+   - formatTimeDescriptionByLanguage: 中英文描述格式
    - formatActualDuration: 历史记录格式
    - formatLastCompletionReference: 参考信息格式
 
@@ -196,23 +196,15 @@ interface TaskTimeStats {
 
 ```
 src/
-├── types/index.ts                    # 类型定义扩展
+├── types/index.ts                         # 类型定义扩展
+├── domain/scheduling.ts                   # 时间格式化（formatElapsedTime 等）
 ├── utils/
-│   ├── forwardTimer.ts              # 正向计时管理器
-│   ├── storage.ts                   # 存储服务扩展
-│   ├── time.ts                      # 时间格式化工具
-│   ├── timerConfig.ts               # 计时器配置
-│   ├── timerPerformanceTest.ts      # 性能测试工具
-│   ├── compatibilityCheck.ts       # 兼容性检查
-│   ├── featureValidation.ts        # 功能验证
-│   └── __tests__/                   # 单元测试
-│       ├── forwardTimer.test.ts
-│       ├── storage.taskTimeStats.test.ts
-│       └── time.formatting.test.ts
-├── components/
-│   ├── FocusMode.tsx                # 任务执行界面更新
-│   └── ChainDetail.tsx              # 任务详情界面更新
-└── App.tsx                          # 主应用逻辑更新
+│   ├── forward-timer/ForwardTimerManager.ts  # 正向计时管理器
+│   ├── storage/taskTimeStats.ts           # 用时统计存储
+│   └── __tests__/storage.taskTimeStats.test.ts
+└── components/
+    ├── focus-mode/                        # 任务执行界面
+    └── chain-detail/                      # 任务详情界面
 ```
 
 ## 总结

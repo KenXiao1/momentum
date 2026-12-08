@@ -11,8 +11,8 @@
 
 ## 入口文件
 
-- 服务：`src/services/ExceptionRuleManager.ts`，单例 `exceptionRuleManager`
-- 规则管理页：`src/components/RuleManagerView.tsx`，从首页顶栏打开
+- 服务：`src/services/exception-rule-manager/ExceptionRuleManager.ts`，单例 `exceptionRuleManager`
+- 规则管理页：`src/components/rule-manager/RuleManagerViewContainer.tsx`，从首页顶栏打开
 - 专注模式：`src/components/focus-mode/hooks/useExceptionRuleOperations.ts`
 - 规则选择对话框：`src/components/RuleSelectionDialog.tsx`
 

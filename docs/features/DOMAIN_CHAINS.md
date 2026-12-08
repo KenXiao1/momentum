@@ -19,13 +19,13 @@
 
 ## 关键文件
 
-| 文件                                     | 职责                                              |
-| ---------------------------------------- | ------------------------------------------------- |
-| `src/types/index.ts`                     | Chain, UnitChain, GroupChain, ChainDraft 类型定义 |
-| `src/hooks/domains/useChainsDomain.ts`   | 链条 CRUD 业务逻辑 Hook                           |
-| `src/hooks/domains/useSafeSaveChains.ts` | 安全保存工具 Hook                                 |
-| `src/components/chain-editor/`           | 链条编辑器组件                                    |
-| `src/components/TaskGroupEditor.tsx`     | 任务组编辑器组件                                  |
+| 文件                                          | 职责                                              |
+| --------------------------------------------- | ------------------------------------------------- |
+| `src/types/index.ts`                          | Chain, UnitChain, GroupChain, ChainDraft 类型定义 |
+| `src/hooks/domains/useChainsDomain.ts`        | 链条 CRUD 业务逻辑 Hook                           |
+| `src/hooks/domains/useSafeSaveChains.ts`      | 安全保存工具 Hook                                 |
+| `src/components/chain-editor/`                | 链条编辑器组件                                    |
+| `src/components/TaskGroupEditorContainer.tsx` | 任务组编辑器组件                                  |
 
 ---
 

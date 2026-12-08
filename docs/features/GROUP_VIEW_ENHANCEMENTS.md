@@ -27,7 +27,7 @@ Implemented enhancements for the Task Group view to improve parity with single c
 
 ## Technical Details
 
-- **File**: `src/components/GroupView.tsx`
+- **File**: `src/components/group-view/GroupViewContainer.tsx`
   - Created `UnitCard` component.
   - Removed unused `renderUnit` function.
   - Updated `GroupView` to render `UnitCard` components.

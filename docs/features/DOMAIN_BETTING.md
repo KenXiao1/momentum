@@ -23,7 +23,6 @@
 | --------------------------------------- | ------------- |
 | `src/domain/betting.ts`                 | 类型定义      |
 | `src/hooks/domains/useBettingDomain.ts` | 业务逻辑 Hook |
-| `src/services/BettingService.ts`        | 服务层        |
 | `src/infra/storage/supabase/betting.ts` | Supabase 实现 |
 | `src/domain/userSettings.ts`            | 赌注模式设置  |
 

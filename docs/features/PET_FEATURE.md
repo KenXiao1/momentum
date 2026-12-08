@@ -15,19 +15,18 @@ The Virtual Pet is a nurturing system where completing tasks and usage time help
 | 文件路径                            | 职责                                       |
 | ----------------------------------- | ------------------------------------------ |
 | `src/types/pet.ts`                  | 宠物相关的所有类型定义                     |
-| `src/utils/petLogic.ts`             | 宠物逻辑计算工具函数（衰减、奖励、心情等） |
+| `src/domain/pet.ts`                 | 宠物逻辑计算工具函数（衰减、奖励、心情等） |
 | `src/hooks/domains/usePetDomain.ts` | 宠物领域层 Hook，状态管理和业务逻辑        |
-| `src/utils/storage.ts`              | 本地存储工具（包含宠物数据的读写）         |
+| `src/utils/storage/pet.ts`          | 本地存储工具（包含宠物数据的读写）         |
 
 ### UI 组件 / UI Components
 
 | 文件路径                                   | 职责                                        |
 | ------------------------------------------ | ------------------------------------------- |
-| `src/components/pet/PetWidget.tsx`         | 主浮动窗口组件（可拖拽、最小化）            |
+| `src/components/pet/widget/PetWidget.tsx`  | 主浮动窗口组件（可拖拽、最小化）            |
 | `src/components/pet/PetAvatar.tsx`         | 宠物头像展示（包含阶段 Emoji 和心情指示器） |
 | `src/components/pet/PetStatsBar.tsx`       | 属性条展示（饱食度、心情、健康、经验）      |
 | `src/components/pet/PetCreationDialog.tsx` | 宠物创建/领养对话框                         |
-| `src/components/pet/index.ts`              | 组件导出桶文件                              |
 
 ### 集成文件 / Integration Files
 
@@ -38,7 +37,7 @@ The Virtual Pet is a nurturing system where completing tasks and usage time help
 | `src/infra/storage/supabase/SupabaseStorage.ts` | 添加宠物方法（使用 localStorage 作为后备） |
 | `src/hooks/domains/useSessionsDomain.ts`        | 添加 `onPetTaskCompleted` 回调参数         |
 | `src/app/AppShellContainer.tsx`                 | 初始化 `usePetDomain` 并连接任务完成回调   |
-| `src/app/AppShellView.tsx`                      | 渲染 `PetWidget` 组件                      |
+| `src/app/app-shell/AppShellView.tsx`            | 渲染 `PetWidget` 组件                      |
 | `src/index.css`                                 | 添加宠物动画（bounce-gentle, scale-in）    |
 
 ---
@@ -125,7 +124,7 @@ score = happiness × 0.5 + (100 - hunger) × 0.3 + health × 0.2
 
 **健康恢复：** 当饥饿度<50且健康<100时，健康以 0.5/小时 的速度恢复。
 
-**代码位置：** `src/utils/petLogic.ts:78` - `calculateDecay()`
+**代码位置：** `src/domain/pet.ts` - `calculateDecay()`
 
 ### 2. 任务完成奖励系统 / Task Completion Rewards
 
@@ -139,7 +138,7 @@ score = happiness × 0.5 + (100 - hunger) × 0.3 + health × 0.2
 
 **失败任务：** 心情 -5，无其他奖励
 
-**代码位置：** `src/utils/petLogic.ts:130` - `calculateTaskReward()`
+**代码位置：** `src/domain/pet.ts` - `calculateTaskReward()`
 
 ### 3. 升级系统 / Leveling System
 
@@ -157,7 +156,7 @@ XP_required(level) = floor(100 × 1.2^(level-1))
 
 **升级时：** 经验值会结转到下一级（溢出部分保留）
 
-**代码位置：** `src/utils/petLogic.ts:12` - `xpPerLevel()`
+**代码位置：** `src/domain/pet.ts` - `DEFAULT_PET_CONFIG.xpPerLevel()`
 
 ### 4. 进化系统 / Evolution System
 
@@ -171,7 +170,7 @@ XP_required(level) = floor(100 × 1.2^(level-1))
 | teen → adult  | 30       | 🐤 → 🐔    |
 | adult → elder | 60       | 🐔 → 🦅    |
 
-**代码位置：** `src/utils/petLogic.ts:14-21` - `stageThresholds`
+**代码位置：** `src/domain/pet.ts` - `DEFAULT_PET_CONFIG.stageThresholds`
 
 ### 5. 喂食系统 / Feeding System
 
@@ -188,7 +187,7 @@ XP_required(level) = floor(100 × 1.2^(level-1))
 
 ## 主要函数 / Key Functions
 
-### petLogic.ts 工具函数
+### domain/pet.ts 工具函数
 
 | 函数名                                        | 用途                       |
 | --------------------------------------------- | -------------------------- |
@@ -250,7 +249,7 @@ PetWidget 重新渲染
 
 **序列化处理：** Date 对象序列化为 ISO 字符串，读取时还原为 Date 对象
 
-**代码位置：** `src/utils/storage.ts:178-211`
+**代码位置：** `src/utils/storage/pet.ts` - `getPetState()` / `savePetState()`
 
 ---
 
@@ -294,10 +293,10 @@ PetWidget 重新渲染
 
 1. **UI 层** - `src/components/pet/` 纯展示组件
 2. **领域层** - `src/hooks/domains/usePetDomain.ts` 业务逻辑
-3. **存储层** - `src/utils/storage.ts` + `MomentumStorage` 接口
+3. **存储层** - `src/utils/storage/pet.ts` + `MomentumStorage` 接口
 
 遵循 KISS、YAGNI、DRY、SOLID 原则：
 
 - 单一职责：每个组件/函数只做一件事
 - 无过度设计：仅实现当前需要的功能
-- 无重复代码：计算逻辑集中在 petLogic.ts
+- 无重复代码：计算逻辑集中在 `src/domain/pet.ts`

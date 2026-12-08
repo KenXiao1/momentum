@@ -1,7 +1,7 @@
 -- 🚀 快速测试 - 为当前用户创建已删除链条
 -- 基于你的调试输出，使用可能的当前用户ID
 
--- 为用户 49fe7e35-2ae7-450b-9df6-c233b38f781c 创建测试链条
+-- 为用户 YOUR_USER_ID 创建测试链条
 INSERT INTO chains (
     id,
     name,
@@ -24,7 +24,7 @@ INSERT INTO chains (
 ) VALUES (
     gen_random_uuid(),
     '🗑️ 回收箱测试链条',
-    '49fe7e35-2ae7-450b-9df6-c233b38f781c',
+    'YOUR_USER_ID',
     'unit',
     extract(epoch from now()),
     '测试触发器',
@@ -54,7 +54,7 @@ SELECT
     END as status,
     ROUND(EXTRACT(EPOCH FROM (NOW() - deleted_at))/60, 1) as minutes_since_deleted
 FROM chains 
-WHERE user_id = '49fe7e35-2ae7-450b-9df6-c233b38f781c'
+WHERE user_id = 'YOUR_USER_ID'
 ORDER BY 
     CASE WHEN deleted_at IS NULL THEN 0 ELSE 1 END,
     COALESCE(deleted_at, created_at) DESC;

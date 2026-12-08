@@ -74,11 +74,13 @@ export default defineConfig({
         'src/lib/database.types.ts',
         'src/**/*.config.{ts,tsx}',
       ],
+      // About 2 points under the measured totals (Dec 2026: 83.8/75.5/82.7/84.8)
+      // so a change that drops coverage noticeably fails.
       thresholds: {
-        statements: 79,
-        branches: 69,
-        functions: 79,
-        lines: 80,
+        statements: 82,
+        branches: 73,
+        functions: 81,
+        lines: 82,
       },
     },
   },

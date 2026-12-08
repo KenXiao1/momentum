@@ -20,15 +20,15 @@
 
 ## 关键文件
 
-| 文件                                     | 职责                                     |
-| ---------------------------------------- | ---------------------------------------- |
-| `src/types/index.ts`                     | ScheduledSession, ActiveSession 类型定义 |
-| `src/hooks/domains/useSessionsDomain.ts` | 会话业务逻辑 Hook                        |
-| `src/services/SessionService.ts`         | 会话服务                                 |
-| `src/utils/timeLimit.ts`                 | 时间限制工具                             |
-| `src/utils/forwardTimer.ts`              | 正向计时器                               |
-| `src/utils/chainTree.ts`                 | 任务组导航                               |
-| `src/components/focus-mode/`             | 专注模式组件                             |
+| 文件                                             | 职责                                     |
+| ------------------------------------------------ | ---------------------------------------- |
+| `src/types/index.ts`                             | ScheduledSession, ActiveSession 类型定义 |
+| `src/hooks/domains/useSessionsDomain.ts`         | 会话业务逻辑 Hook                        |
+| `src/hooks/domains/useSessionsDomain.ts`         | 会话服务                                 |
+| `src/utils/timeLimit.ts`                         | 时间限制工具                             |
+| `src/utils/forward-timer/ForwardTimerManager.ts` | 正向计时器                               |
+| `src/utils/chain-tree/index.ts`                  | 任务组导航                               |
+| `src/components/focus-mode/`                     | 专注模式组件                             |
 
 ---
 
@@ -197,7 +197,7 @@ sequenceDiagram
 import {
   getNextUnitInGroup,
   isGroupFullyCompleted,
-} from '../../utils/chainTree';
+} from '../../utils/chain-tree';
 
 // 完成当前单元后
 if (chain.parentId) {
@@ -308,7 +308,7 @@ if (onPetTaskCompleted) {
 对于 `isDurationless: true` 的任务，使用正向计时器：
 
 ```typescript
-import { forwardTimerManager } from '../../utils/forwardTimer';
+import { forwardTimerManager } from '../../utils/forward-timer';
 
 // 开始正向计时
 if (chain.isDurationless) {

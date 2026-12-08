@@ -18,7 +18,7 @@
 | 数据源         | 无需登录的本地存储；首页明确显示签到“演示模式”                                                                          |
 | 测试数据       | 独立端口下的空白环境，使用 `CUA-` 前缀任务与国策、内置作息模板、`CUA测试宠物`                                           |
 | 操作方式       | Computer Use 点击、输入、滚动、选择、刷新，以及 Chrome 原生窗口操作；未修改浏览器存储、系统时间或应用运行状态来伪造结果 |
-| 证据           | [截图、页面可访问性文本与实际导出文件](../reports/computer-use/2026-09-06/)                                             |
+| 证据           | [截图、页面可访问性文本与实际导出文件](computer-use-2026-09-06/)                                                        |
 
 代码只用于在复现后辅助定位。本次未修改应用代码，未运行单元测试、构建或完整 CI；这些均不能替代本报告的用户操作验证。没有使用线上账户或修改线上数据。
 
@@ -52,9 +52,9 @@
 - **影响：**最小时长只提供提示，不能形成实际约束。
 - **复测：**编辑页面仍显示 30 分钟，说明本次不是配置丢失。群内副本和 Chrome 也能走同一路径。
 - **定位：**`src/components/focus-mode/FocusModeContainer.tsx` 的 `handleEarlyCompleteClick()` 对无时长任务直接打开完成框。
-- **证据：**[完成前页面](../reports/computer-use/2026-09-06/05-min-duration-before.txt)、[结算后页面](../reports/computer-use/2026-09-06/05-min-duration-completed.txt)、[实际导出备份](../reports/computer-use/2026-09-06/test-export.json)。
+- **证据：**[完成前页面](computer-use-2026-09-06/05-min-duration-before.txt)、[结算后页面](computer-use-2026-09-06/05-min-duration-completed.txt)、[实际导出备份](computer-use-2026-09-06/test-export.json)。
 
-![最小时长尚未达到时仍显示提前完成](../reports/computer-use/2026-09-06/05-min-duration-before.png)
+![最小时长尚未达到时仍显示提前完成](computer-use-2026-09-06/05-min-duration-before.png)
 
 ### B02 — 一轮预约重复增加辅助链
 
@@ -64,7 +64,7 @@
 - **实际：**点击预约后辅助链从 0 变为 1，完成同一预约后变为 2；任务详情显示主链 `#1`、预约链 `#2`。
 - **影响：**辅助链统计虚高，未完成预约也会先获得计数。
 - **定位：**`src/hooks/domains/sessions/scheduling.ts` 的预约创建与完成路径都执行 `auxiliaryStreak + 1`。
-- **证据：**[创建预约](../reports/computer-use/2026-09-06/06-schedule-created.txt)、[完成预约](../reports/computer-use/2026-09-06/06-schedule-completed.txt)、[详情](../reports/computer-use/2026-09-06/06-detail.txt)。
+- **证据：**[创建预约](computer-use-2026-09-06/06-schedule-created.txt)、[完成预约](computer-use-2026-09-06/06-schedule-completed.txt)、[详情](computer-use-2026-09-06/06-detail.txt)。
 
 ### B03 — 预约自然过期未显示裁决
 
@@ -73,10 +73,10 @@
 - **预期：**出现辅助链裁决，允许判定失败或记录例外。
 - **实际：**17:53:36 启动预约；17:54:42 检查时预约区域已消失，只剩“预约”按钮，没有裁决界面；辅助链仍保留本次创建时增加的 `#1`。刷新后也是该状态。
 - **对照：**手动点击“中断/规则判定”会正常出现裁决；判定失败能使辅助链清零、辅助链失败数增加，主链保持不变。
-- **跨浏览器复测：**Chrome 中同样等待 1 分钟预约自然过期；倒计时消失，未出现裁决，本次增加的辅助链计数仍保留。见 [Chrome 页面记录](../reports/computer-use/2026-09-06/17-chrome-schedule-expired.txt) 和 [截图](../reports/computer-use/2026-09-06/17-chrome-schedule-expired.png)。
+- **跨浏览器复测：**Chrome 中同样等待 1 分钟预约自然过期；倒计时消失，未出现裁决，本次增加的辅助链计数仍保留。见 [Chrome 页面记录](computer-use-2026-09-06/17-chrome-schedule-expired.txt) 和 [截图](computer-use-2026-09-06/17-chrome-schedule-expired.png)。
 - **影响：**超时承诺没有可见的结算出口，并与 B02 一起导致过期预约仍保留计数。
 - **定位建议：**检查 `src/app/hooks/usePeriodicCleanup.ts` 设置裁决、移除预约，以及状态更新之间的衔接；本报告未将具体内部根因定论。
-- **证据：**[过期状态](../reports/computer-use/2026-09-06/07-schedule-expired.txt)、[截图](../reports/computer-use/2026-09-06/07-schedule-expired.png)。
+- **证据：**[过期状态](computer-use-2026-09-06/07-schedule-expired.txt)、[截图](computer-use-2026-09-06/07-schedule-expired.png)。
 - **范围：**本次未验证声音是否实际可听、系统通知权限或后台标签页场景。
 
 ### B04 — 同日重复执行累计多个“天”
@@ -87,9 +87,9 @@
 - **实际：**进度变为 `2/7 天`；备份中 `cumulativeExecutionDays`、`consecutiveExecutions` 和 `totalExecutions` 都为 2，两条记录日期相同。
 - **影响：**执行次数被呈现为天数，稳定阶段的按天含义失真。本次没有将节点连续点击到 E1/E2，阶段跃迁影响属于该计数逻辑的后续风险。
 - **定位：**`src/hooks/domains/rsip/nodeOperations.ts` 的执行计数递增没有同日去重。
-- **证据：**[页面文本](../reports/computer-use/2026-09-06/02-repeat-execution.txt)、[备份记录](../reports/computer-use/2026-09-06/test-export.json)。
+- **证据：**[页面文本](computer-use-2026-09-06/02-repeat-execution.txt)、[备份记录](computer-use-2026-09-06/test-export.json)。
 
-![同一天两次点击累计2天](../reports/computer-use/2026-09-06/02-repeat-execution.png)
+![同一天两次点击累计2天](computer-use-2026-09-06/02-repeat-execution.png)
 
 ### B05 — 严格模式批量新增绕过每天一条
 
@@ -99,7 +99,7 @@
 - **实际：**一次创建 `23:00 前入睡`、`睡前断屏` 两个有效节点；随后普通新增变为禁用，提示“今日已新增，明日继续”。
 - **影响：**单条新增受限，批量新增能突破相同的每日规则。
 - **定位：**`src/components/rsip/hooks/useRSIPViewCreationActions.ts` 的 `handleSubmitSplit()` 只判断当日是否可新增，再一次保存全部有效条目。
-- **证据：**[严格模式创建结果](../reports/computer-use/2026-09-06/01-strict-batch.txt)。
+- **证据：**[严格模式创建结果](computer-use-2026-09-06/01-strict-batch.txt)。
 
 ### B06 — 国策组容错不会累计消耗
 
@@ -110,9 +110,9 @@
 - **实际：**第二次弹窗仍写“仍有容错余量，本次违反不会导致整组崩溃”；确认后 A、B 已移除，C 仍存活。
 - **影响：**容错值 1 无法表达累计只允许一次成员损失。
 - **定位：**`src/hooks/domains/rsip/nodeOperations.ts` 每次以当前存活成员数计算阈值，没有固定基数或累计消耗状态。
-- **证据：**[三个成员与容错设置](../reports/computer-use/2026-09-06/13-tolerance-before.txt)、[第二次违规提示](../reports/computer-use/2026-09-06/13-tolerance-second.txt)、[最终剩余成员](../reports/computer-use/2026-09-06/13-tolerance-after.txt)。
+- **证据：**[三个成员与容错设置](computer-use-2026-09-06/13-tolerance-before.txt)、[第二次违规提示](computer-use-2026-09-06/13-tolerance-second.txt)、[最终剩余成员](computer-use-2026-09-06/13-tolerance-after.txt)。
 
-![第二次违规仍提示有容错余量](../reports/computer-use/2026-09-06/13-tolerance-second.png)
+![第二次违规仍提示有容错余量](computer-use-2026-09-06/13-tolerance-second.png)
 
 ### B07 — “需确认”联动未请求确认
 
@@ -122,7 +122,7 @@
 - **实际：**任务结算后直接返回首页，没有联动确认；国策已变为 `1/7 天`，配置仍显示“需确认”。第二次完成后变为 `2/7 天`。
 - **影响：**用户选择的自动化权限不生效。实际复现的是“标记已执行”；“标记已违反”方向的风险不能视为本次也已实测。
 - **定位：**`src/hooks/domains/rsip/taskLinkOperations.ts` 的任务事件处理直接调用国策更新；导出配置可见 `automation: "confirm"`。
-- **证据：**[联动配置及变更前](../reports/computer-use/2026-09-06/04-link-before.txt)、[变更后](../reports/computer-use/2026-09-06/04-link-after.txt)、[截图](../reports/computer-use/2026-09-06/04-link-after.png)。
+- **证据：**[联动配置及变更前](computer-use-2026-09-06/04-link-before.txt)、[变更后](computer-use-2026-09-06/04-link-after.txt)、[截图](computer-use-2026-09-06/04-link-after.png)。
 
 ### B08 — 只有国策数据时无法导出
 
@@ -133,9 +133,9 @@
 - **影响：**仅使用 RSIP 的用户不能通过正常入口备份；需要人为创建任务链绕过。
 - **定位：**`src/components/ImportExportModalView.tsx` 将导出视图与 `chainsCount > 0` 绑定。
 - **与参考文档的细微差异：**实际主入口表现为导出页签被隐藏，不只是导出按钮禁用。
-- **证据：**[页面文本](../reports/computer-use/2026-09-06/03-rsip-only-export.txt)。
+- **证据：**[页面文本](computer-use-2026-09-06/03-rsip-only-export.txt)。
 
-![只有国策数据时数据管理仅提供导入](../reports/computer-use/2026-09-06/03-rsip-only-export.png)
+![只有国策数据时数据管理仅提供导入](computer-use-2026-09-06/03-rsip-only-export.png)
 
 ### B09 — 群结算后界面与刷新后状态不一致
 
@@ -146,7 +146,7 @@
 - **结论：**这是已复现的界面状态同步错误；不能据此声称群完成次数永久丢失。开始新一轮或刷新会暴露已经变化的计数。
 - **影响：**用户无法准确判断当前轮次是否已结算，以及“开始下一个”对应哪一轮。
 - **定位建议：**检查 `completionState.ts`、`completion.ts`、`groupStartFlow.ts` 与任务树缓存、渲染数据之间的一致性，根因尚未定论。
-- **证据：**[首次完成首页](../reports/computer-use/2026-09-06/09-group-cycle.txt)、[群详情](../reports/computer-use/2026-09-06/09-group-cycle-detail.txt)、[Chrome 刷新前](../reports/computer-use/2026-09-06/14-group-chrome-before-reload.txt)、[刷新后](../reports/computer-use/2026-09-06/14-group-chrome-after-reload.txt)。
+- **证据：**[首次完成首页](computer-use-2026-09-06/09-group-cycle.txt)、[群详情](computer-use-2026-09-06/09-group-cycle-detail.txt)、[Chrome 刷新前](computer-use-2026-09-06/14-group-chrome-before-reload.txt)、[刷新后](computer-use-2026-09-06/14-group-chrome-after-reload.txt)。
 
 ### B10 — 导入宠物后需刷新才更新界面
 
@@ -156,7 +156,7 @@
 - **实际：**任务和群已出现，但宠物区域仍为“领养宠物／给新伙伴起个名字”；刷新后才出现导入的小鸡及“展开宠物”按钮。
 - **影响：**用户可能误以为宠物未导入。没有证据表明宠物持久化数据丢失。
 - **定位建议：**核对导入持久化与 `src/hooks/domains/usePetDomain.ts` 的独立 React 状态刷新机制。
-- **证据：**[导入后未刷新](../reports/computer-use/2026-09-06/12-import-before-refresh.txt)、[刷新后](../reports/computer-use/2026-09-06/12-import-after-refresh.txt)、[备份](../reports/computer-use/2026-09-06/test-export.json)。
+- **证据：**[导入后未刷新](computer-use-2026-09-06/12-import-before-refresh.txt)、[刷新后](computer-use-2026-09-06/12-import-after-refresh.txt)、[备份](computer-use-2026-09-06/test-export.json)。
 
 ### B11 — 软删除被提示为永久删除
 
@@ -165,7 +165,7 @@
 - **实际：**弹窗写“此操作将永久删除以下数据”，列出历史、时间统计、规则与配置；但任务实际进入回收箱，显示 30 天后才永久删除。恢复后主链 `#2`、总完成 2、两条历史和中文备注均保留。
 - **影响：**用户会误判删除不可恢复；与实际回收箱语义冲突。
 - **定位：**`src/components/chain-detail/DeleteConfirmModal.tsx`；实际处理通过 `src/services/realTimeSyncOperations.ts` 调用 `softDeleteChain()`。
-- **证据：**[误导文字](../reports/computer-use/2026-09-06/15-delete-wording.txt)、[恢复后的详情](../reports/computer-use/2026-09-06/15-restored-detail.txt)。
+- **证据：**[误导文字](computer-use-2026-09-06/15-delete-wording.txt)、[恢复后的详情](computer-use-2026-09-06/15-restored-detail.txt)。
 
 ### B12 — 无时长任务显示为 0 分钟
 
@@ -175,7 +175,7 @@
 - **实际：**这些界面显示“任务时长 0分钟”或“0分钟”；专注页面和编辑器则能显示最小时长 30 分钟。
 - **影响：**用户难以判断这是无时长配置、数据未保存，还是零时长任务。
 - **定位：**例如 `src/components/chain-detail/ChainDetailStats.tsx` 直接格式化 `chain.duration`，未单独表达无时长语义。
-- **证据：**[任务详情](../reports/computer-use/2026-09-06/06-detail.txt)、[群内列表](../reports/computer-use/2026-09-06/09-group-cycle-detail.txt)。
+- **证据：**[任务详情](computer-use-2026-09-06/06-detail.txt)、[群内列表](computer-use-2026-09-06/09-group-cycle-detail.txt)。
 
 ## 4. 覆盖结果
 
@@ -211,7 +211,7 @@
 | 任务回收箱与恢复       | 通过     | 软删除后可恢复统计及历史；删除提示问题见 B11                               |
 | 页面刷新后的本地保存   | 通过     | 任务、国策、历史、联动和宠物可恢复读取                                     |
 
-定时自然结束的证据：[自动出现的完成框](../reports/computer-use/2026-09-06/16-timed-natural-completion.txt)、[提交后的任务统计](../reports/computer-use/2026-09-06/16-timed-result.txt)。
+定时自然结束的证据：[自动出现的完成框](computer-use-2026-09-06/16-timed-natural-completion.txt)、[提交后的任务统计](computer-use-2026-09-06/16-timed-result.txt)。
 
 ## 5. 未验证范围与环境限制
 
