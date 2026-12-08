@@ -1,6 +1,7 @@
 import { type Translator } from '../../../i18n';
 import type { Dispatch, SetStateAction } from 'react';
 import type { AppState, ScheduledSession } from '../../../types';
+import { changedChains } from '../../../domain/chainChanges';
 import type { MomentumStorage } from '../../../storage/MomentumStorage';
 import type { SafelySaveChains } from '../useChainsDomain';
 import { resolveAppStateReader } from '../appStateAccess';
@@ -104,7 +105,7 @@ export function createSchedulingHandlers({
 
     pendingSchedules.add(chainId);
     try {
-      await safelySaveChains(updatedChains);
+      await safelySaveChains(changedChains(currentState.chains, updatedChains));
       await storage.removeScheduledSession(chainId);
       setState((prev) => ({
         ...prev,

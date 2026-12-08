@@ -83,7 +83,6 @@ export async function permanentlyDeleteChains(
 export async function upsertChains(
   storage: MomentumStorage,
   chains: Chain[],
-): Promise<Chain[]> {
+): Promise<void> {
   await storage.upsertChains(chains);
-  return storage.getActiveChains();
 }

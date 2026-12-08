@@ -141,6 +141,7 @@ describe('usePeriodicCleanup', () => {
     expect(soundManager.playTimerFinished).toHaveBeenCalledTimes(1);
     expect(systemNotificationService.notifyScheduleFailed).toHaveBeenCalledWith(
       expiredChain.name,
+      expiredChain.id,
     );
     expect(navigationStore.getState().showAuxiliaryJudgment).toBe(
       expiredChain.id,

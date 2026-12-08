@@ -1,6 +1,7 @@
 import { type Translator } from '../../../i18n';
 import type { Dispatch, SetStateAction } from 'react';
 import type { AppState, TaskLifecycleEvent } from '../../../types';
+import { changedChains } from '../../../domain/chainChanges';
 import type { MomentumStorage } from '../../../storage/MomentumStorage';
 import type { SafelySaveChains } from '../useChainsDomain';
 import {
@@ -92,8 +93,9 @@ export function createGroupStartFlow({
       'SESSIONS',
       `任务群 ${group.name} 所有子任务已完成，开始新一轮循环`,
     );
+    const previousChains = readState().chains;
     const updatedChains = incrementGroupCompletionCount(
-      readState().chains,
+      previousChains,
       group.id,
     );
     const updatedGroup = updatedChains.find((chain) => chain.id === group.id);
@@ -113,7 +115,7 @@ export function createGroupStartFlow({
     }
 
     try {
-      await safelySaveChains(updatedChains);
+      await safelySaveChains(changedChains(previousChains, updatedChains));
       setState((prev) => ({
         ...prev,
         chains: updatedChains,

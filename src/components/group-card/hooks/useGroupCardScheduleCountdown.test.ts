@@ -87,6 +87,7 @@ describe('useGroupCardScheduleCountdown', () => {
     expect(notificationMocks.notifyScheduleWarning).toHaveBeenCalledWith(
       'Morning routine',
       '1 min',
+      'group-1',
     );
 
     await act(async () => {
@@ -115,6 +116,7 @@ describe('useGroupCardScheduleCountdown', () => {
     expect(result.current.timeRemaining).toBe(0);
     expect(notificationMocks.notifyScheduleFailed).toHaveBeenCalledWith(
       'Morning routine',
+      'group-1',
     );
 
     await act(async () => {

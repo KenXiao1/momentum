@@ -15,6 +15,7 @@ import { toError } from '../../../utils/errorMessage';
 import { notifyTaskCompleted } from './sessionNotifications';
 import { isSessionExpired } from '../../../domain/scheduling';
 import { createGroupStartFlow } from './groupStartFlow';
+import { saveChainsInBackground } from '../backgroundChainSave';
 
 type Chain = AppState['chains'][number];
 type ScheduledSession = AppState['scheduledSessions'][number];
@@ -106,14 +107,21 @@ export function createStartChainHandler({
     });
   }
 
-  function persistChains(chainId: string, chains: AppState['chains']): void {
-    safelySaveChains(chains).catch((error) => {
-      logger.error(
-        'SESSIONS',
-        '开始任务时保存链条数据失败',
-        { chainId },
-        toError(error),
-      );
+  function persistChains(
+    chainId: string,
+    previous: AppState['chains'],
+    next: AppState['chains'],
+  ): void {
+    saveChainsInBackground({
+      storage,
+      safelySaveChains,
+      setState,
+      previous,
+      next,
+      chainId,
+      logScope: 'SESSIONS',
+      logMessage: 'Failed to save chains when starting a task',
+      failureMessage: t('useSafeSaveChains.saveFailedReloaded'),
     });
   }
 
@@ -193,7 +201,7 @@ export function createStartChainHandler({
     persistActiveSession(chain.id, activeSession);
     if (existingScheduledSession) {
       persistScheduledSessionRemoval(chain.id);
-      persistChains(chain.id, updatedChains);
+      persistChains(chain.id, currentState.chains, updatedChains);
     }
 
     setState((prev) => ({

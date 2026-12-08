@@ -202,9 +202,14 @@ class SystemNotificationService {
     });
   }
 
+  /**
+   * `dedupeKey` (the chain id) gives the notification a stable tag, so the
+   * system replaces an earlier one for the same chain instead of stacking.
+   */
   async notifyScheduleWarning(
     chainName: string,
     timeRemaining: string,
+    dedupeKey?: string,
   ): Promise<void> {
     const language = getCurrentLanguage();
     await this.show({
@@ -218,12 +223,18 @@ class SystemNotificationService {
         { chainName: chainName, timeRemaining: timeRemaining },
       ),
       icon: DEFAULT_NOTIFICATION_ICON,
-      tag: randomId('schedule-warning'),
+      tag: dedupeKey
+        ? `schedule-warning:${dedupeKey}`
+        : randomId('schedule-warning'),
       requireInteraction: true,
     });
   }
 
-  async notifyScheduleFailed(chainName: string): Promise<void> {
+  /** See `notifyScheduleWarning` for `dedupeKey`. */
+  async notifyScheduleFailed(
+    chainName: string,
+    dedupeKey?: string,
+  ): Promise<void> {
     const language = getCurrentLanguage();
     await this.show({
       title: translate(
@@ -236,7 +247,9 @@ class SystemNotificationService {
         { chainName: chainName },
       ),
       icon: DEFAULT_NOTIFICATION_ICON,
-      tag: randomId('schedule-failed'),
+      tag: dedupeKey
+        ? `schedule-failed:${dedupeKey}`
+        : randomId('schedule-failed'),
       requireInteraction: true,
     });
   }

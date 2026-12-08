@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createTestStorage, createUnitChain } from '../../../test/factories';
 import { useSafeSaveChains } from '../useSafeSaveChains';
 
@@ -23,10 +23,6 @@ async function savedIds(
 }
 
 describe('useSafeSaveChains', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('upserts the given chains and never deletes chains it was not given', async () => {
     const storage = createTestStorage();
     await storage.saveChains([
@@ -57,47 +53,25 @@ describe('useSafeSaveChains', () => {
     expect(binned.deletedAt).toEqual(DELETED_AT);
   });
 
-  it('fails at once on an error that retrying cannot fix', async () => {
+  it('rejects on the first failure; retries belong to the storage layer', async () => {
     const { storage, upsertChains } = failingSaves([
-      new Error('Converting circular structure to JSON'),
+      new Error('temporary network issue'),
     ]);
     const { result } = renderHook(() => useSafeSaveChains(storage));
 
     await expect(
       result.current([createUnitChain({ id: 'chain' })]),
-    ).rejects.toThrow('Converting circular structure to JSON');
+    ).rejects.toThrow('temporary network issue');
     expect(upsertChains).toHaveBeenCalledTimes(1);
     expect(await savedIds(storage)).toEqual([]);
   });
 
-  it('retries a transient failure after one second and then saves', async () => {
-    vi.useFakeTimers();
-    const { storage } = failingSaves([new Error('temporary network issue')]);
+  it('does not write when no chain changed', async () => {
+    const { storage, upsertChains } = failingSaves([]);
     const { result } = renderHook(() => useSafeSaveChains(storage));
 
-    const saving = result.current([createUnitChain({ id: 'chain' })]);
-    await vi.advanceTimersByTimeAsync(999);
-    expect(await savedIds(storage)).toEqual([]);
-    await vi.advanceTimersByTimeAsync(1);
-    await saving;
+    await result.current([]);
 
-    expect(await savedIds(storage)).toEqual(['chain']);
-  });
-
-  it('gives up after three retries spaced 1s, 2s and 4s apart', async () => {
-    vi.useFakeTimers();
-    const failure = new Error('persistent failure');
-    const { storage, upsertChains } = failingSaves(Array(4).fill(failure));
-    const { result } = renderHook(() => useSafeSaveChains(storage));
-
-    const saving = result.current([createUnitChain({ id: 'chain' })]);
-    const rejection = expect(saving).rejects.toThrow('persistent failure');
-    await vi.advanceTimersByTimeAsync(6999);
-    expect(upsertChains).toHaveBeenCalledTimes(3);
-    await vi.advanceTimersByTimeAsync(1);
-    await rejection;
-
-    expect(upsertChains).toHaveBeenCalledTimes(4);
-    expect(await savedIds(storage)).toEqual([]);
+    expect(upsertChains).not.toHaveBeenCalled();
   });
 });

@@ -6,6 +6,7 @@ import {
 } from './rsipNodeCapabilities';
 import { getUserScopedOrderedRows } from './rsipShared';
 import type { SupabaseStorageContext } from './types';
+import { requireUser } from './requireUser';
 
 export async function getRSIPExecutionRecords(
   ctx: SupabaseStorageContext,
@@ -24,8 +25,7 @@ export async function appendRSIPExecutionRecord(
   ctx: SupabaseStorageContext,
   record: RSIPExecutionRecord,
 ): Promise<void> {
-  const user = await ctx.getCurrentUser();
-  if (!user) return;
+  const user = await requireUser(ctx);
 
   const client = ctx.getClient() as unknown as {
     from: (tableName: string) => {

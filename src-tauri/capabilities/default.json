@@ -12,6 +12,7 @@
     "dialog:allow-save",
     "dialog:allow-open",
     "fs:default",
+    "fs:allow-write-text-file",
     "process:default",
     "updater:default"
   ]

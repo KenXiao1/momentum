@@ -18,6 +18,7 @@ import type {
   GroupChain,
   UnitChain,
 } from '../../types';
+import { changedChains } from '../../domain/chainChanges';
 import type { MomentumStorage } from '../../storage/MomentumStorage';
 import { logger } from '../../utils/logger';
 import { toast } from '../../utils/toast';
@@ -94,10 +95,8 @@ function createNewChain(params: {
   return newChain;
 }
 
-export type SafelySaveChains = (
-  updatedActiveChains: Chain[],
-  retryCount?: number,
-) => Promise<void>;
+/** Saves the chains an action changed; see `useSafeSaveChains`. */
+export type SafelySaveChains = (changed: Chain[]) => Promise<void>;
 
 interface UseChainsDomainParams {
   state?: AppState;
@@ -160,6 +159,7 @@ export function useChainsDomain({
     });
 
     try {
+      const previousChains = readState().chains;
       let updatedActiveChains: Chain[];
       let savedId: string;
       const normalizedParentId = normalizeOptionalParentId(chainData.parentId);
@@ -170,7 +170,7 @@ export function useChainsDomain({
         });
 
         savedId = editingChainId;
-        updatedActiveChains = readState().chains.map((chain) =>
+        updatedActiveChains = previousChains.map((chain) =>
           chain.id === editingChainId
             ? updateChainFromDraft(chain, chainData, normalizedParentId)
             : chain,
@@ -203,14 +203,16 @@ export function useChainsDomain({
           type: newChain.type === 'group' ? 'group' : 'unit',
         });
 
-        updatedActiveChains = [...readState().chains, newChain];
+        updatedActiveChains = [...previousChains, newChain];
         logger.debug('CHAINS', 'Added chain; updated active chains', {
           count: updatedActiveChains.length,
         });
       }
 
       logger.debug('CHAINS', 'Saving chains');
-      await safelySaveChains(updatedActiveChains);
+      await safelySaveChains(
+        changedChains(previousChains, updatedActiveChains),
+      );
       logger.debug('CHAINS', 'Save succeeded; updating UI state');
 
       setState((prev) => ({

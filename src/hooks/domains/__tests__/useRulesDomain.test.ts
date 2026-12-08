@@ -7,7 +7,9 @@ import {
   createLocalStorageMock,
   createUnitChain,
 } from '../../../test/factories';
+import { createTranslator } from '../../../i18n/translate';
 import { logger } from '../../../utils/logger';
+import { toast } from '../../../utils/toast';
 import { useRulesDomain } from '../useRulesDomain';
 
 vi.mock('../../../utils/logger', () => ({
@@ -15,6 +17,12 @@ vi.mock('../../../utils/logger', () => ({
     error: vi.fn(),
   },
 }));
+
+vi.mock('../../../utils/toast', () => ({
+  toast: { error: vi.fn() },
+}));
+
+const t = createTranslator('en');
 
 function createStateContainer(initial: AppState) {
   let state = initial;
@@ -84,6 +92,7 @@ describe('useRulesDomain', () => {
         storage,
         safelySaveChains,
         setShowAuxiliaryJudgment,
+        t,
       }),
     );
 
@@ -99,9 +108,9 @@ describe('useRulesDomain', () => {
     expect(
       updatedChains?.find((item) => item.id === chain.id)?.auxiliaryFailures,
     ).toBe(2);
-    expect(updatedChains?.find((item) => item.id === unaffected.id)).toEqual(
-      unaffected,
-    );
+    // Only the judged chain is uploaded; a stale copy of another chain must
+    // not overwrite changes made to it elsewhere.
+    expect(updatedChains?.map((item) => item.id)).toEqual([chain.id]);
     expect(storage.removeScheduledSession).toHaveBeenCalledWith(chain.id);
     expect(stateRef.getState().scheduledSessions).toEqual([
       expect.objectContaining({ chainId: unaffected.id }),
@@ -147,6 +156,7 @@ describe('useRulesDomain', () => {
         storage,
         safelySaveChains,
         setShowAuxiliaryJudgment,
+        t,
       }),
     );
 
@@ -167,18 +177,17 @@ describe('useRulesDomain', () => {
     expect(
       updatedChains?.find((item) => item.id === chain.id)?.auxiliaryExceptions,
     ).toEqual(['new-exception-rule']);
-    expect(updatedChains?.find((item) => item.id === untouched.id)).toEqual(
-      untouched,
-    );
+    expect(updatedChains?.map((item) => item.id)).toEqual([chain.id]);
     expect(storage.removeScheduledSession).toHaveBeenCalledWith(chain.id);
     expect(setShowAuxiliaryJudgment).toHaveBeenCalledWith(null);
   });
 
-  it('reports failed chain persistence while preserving the auxiliary judgment result', async () => {
-    const chain = createUnitChain({ id: 'chain-3' });
+  it('reports a failed chain save and reloads the stored chains', async () => {
+    const chain = createUnitChain({ id: 'chain-3', auxiliaryStreak: 4 });
     const stateRef = createStateContainer(createAppState({ chains: [chain] }));
     const storage = createLocalStorageMock({
       removeScheduledSession: vi.fn(async () => undefined),
+      getActiveChains: vi.fn(async () => [chain]),
     });
     const safelySaveChains = vi.fn(async () => {
       throw new Error('save failed');
@@ -191,18 +200,28 @@ describe('useRulesDomain', () => {
         storage,
         safelySaveChains,
         setShowAuxiliaryJudgment: vi.fn(),
+        t,
       }),
     );
 
     act(() => {
       result.current.handleAuxiliaryJudgmentFailure(chain.id);
     });
-    await Promise.resolve();
+    // The judgment shows at once (optimistic update)...
     expect(stateRef.getState().chains[0]).toMatchObject({
       id: chain.id,
       auxiliaryStreak: 0,
       auxiliaryFailures: chain.auxiliaryFailures + 1,
     });
+    await flushPromises();
+
+    // ...and once the save fails, the user is told and the screen goes back
+    // to what storage holds instead of showing an unsaved result.
+    expect(toast.error).toHaveBeenCalledWith(
+      t('useSafeSaveChains.saveFailedReloaded'),
+    );
+    expect(storage.getActiveChains).toHaveBeenCalled();
+    expect(stateRef.getState().chains).toEqual([chain]);
     expect(logger.error).toHaveBeenCalledWith(
       'RULES_DOMAIN',
       'Failed to persist chains after failure judgment',
@@ -230,6 +249,7 @@ describe('useRulesDomain', () => {
         storage,
         safelySaveChains,
         setShowAuxiliaryJudgment: vi.fn(),
+        t,
       }),
     );
 
@@ -271,6 +291,7 @@ describe('useRulesDomain', () => {
         storage,
         safelySaveChains,
         setShowAuxiliaryJudgment: vi.fn(),
+        t,
       }),
     );
 

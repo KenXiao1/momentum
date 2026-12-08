@@ -13,6 +13,7 @@ import {
   mapCompletionHistoryRow,
   type CompletionHistorySelectRow,
 } from './historyMapper';
+import { requireUser } from './requireUser';
 
 const COMPLETION_HISTORY_CONFLICT_TARGET = 'user_id,chain_id,completed_at';
 const COMPLETION_HISTORY_CHUNK_SIZE = 500;
@@ -182,7 +183,6 @@ export async function appendCompletionHistory(
   ctx: SupabaseStorageContext,
   record: CompletionHistory,
 ): Promise<void> {
-  const user = await ctx.getCurrentUser();
-  if (!user) return;
+  const user = await requireUser(ctx);
   await persistCompletionHistory(ctx, user.id, [record]);
 }

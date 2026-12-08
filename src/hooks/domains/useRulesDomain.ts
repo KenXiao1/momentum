@@ -14,10 +14,12 @@
  * @see src/services/ExceptionRuleManager.ts - 主任务例外规则管理
  */
 import type { Dispatch, SetStateAction } from 'react';
+import type { Translator } from '../../i18n';
 import type { AppState } from '../../types';
 import type { MomentumStorage } from '../../storage/MomentumStorage';
 import type { SafelySaveChains } from './useChainsDomain';
 import { resolveAppStateReader } from './appStateAccess';
+import { saveChainsInBackground } from './backgroundChainSave';
 import { logger } from '../../utils/logger';
 import { toError } from '../../utils/errorMessage';
 
@@ -28,6 +30,7 @@ interface UseRulesDomainParams {
   storage: MomentumStorage;
   safelySaveChains: SafelySaveChains;
   setShowAuxiliaryJudgment: (chainId: string | null) => void;
+  t: Translator;
 }
 
 export function useRulesDomain({
@@ -37,15 +40,25 @@ export function useRulesDomain({
   storage,
   safelySaveChains,
   setShowAuxiliaryJudgment,
+  t,
 }: UseRulesDomainParams) {
   const readState = resolveAppStateReader({ state, getState });
   const persistChains = (
     chainId: string,
-    updatedChains: AppState['chains'],
+    previous: AppState['chains'],
+    next: AppState['chains'],
     context: string,
   ) => {
-    safelySaveChains(updatedChains).catch((error) => {
-      logger.error('RULES_DOMAIN', context, { chainId }, toError(error));
+    saveChainsInBackground({
+      storage,
+      safelySaveChains,
+      setState,
+      previous,
+      next,
+      chainId,
+      logScope: 'RULES_DOMAIN',
+      logMessage: context,
+      failureMessage: t('useSafeSaveChains.saveFailedReloaded'),
     });
   };
 
@@ -72,6 +85,7 @@ export function useRulesDomain({
 
     persistChains(
       chainId,
+      currentState.chains,
       updatedChains,
       'Failed to persist chains after failure judgment',
     );
@@ -107,6 +121,7 @@ export function useRulesDomain({
 
     persistChains(
       chainId,
+      currentState.chains,
       updatedChains,
       'Failed to persist chains after allow judgment',
     );

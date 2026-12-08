@@ -15,6 +15,7 @@
  */
 import type { Dispatch, SetStateAction } from 'react';
 import type { AppState, Chain } from '../../types';
+import { changedChains } from '../../domain/chainChanges';
 import type { MomentumStorage } from '../../storage/MomentumStorage';
 import type { SafelySaveChains } from './useChainsDomain';
 import { logger } from '../../utils/logger';
@@ -96,13 +97,14 @@ export function useGroupDomain({
     });
 
     try {
+      const previousChains = readState().chains;
       let updatedChains: Chain[];
 
       if (mode === 'copy') {
         // 复制模式：创建副本并加入任务群，原单元保持独立
         const copiesToAdd: Chain[] = [];
 
-        readState().chains.forEach((chain) => {
+        previousChains.forEach((chain) => {
           if (unitIds.includes(chain.id)) {
             const copy: Chain = {
               ...chain,
@@ -121,10 +123,10 @@ export function useGroupDomain({
           }
         });
 
-        updatedChains = [...readState().chains, ...copiesToAdd];
+        updatedChains = [...previousChains, ...copiesToAdd];
       } else {
         // 移动模式：更新选中单元的 parentId 为目标任务群的 ID
-        updatedChains = readState().chains.map((chain) => {
+        updatedChains = previousChains.map((chain) => {
           if (unitIds.includes(chain.id)) {
             return { ...chain, parentId: groupId };
           }
@@ -133,7 +135,7 @@ export function useGroupDomain({
       }
 
       logger.debug('APP_SHELL', '准备保存导入后的数据到存储');
-      await safelySaveChains(updatedChains);
+      await safelySaveChains(changedChains(previousChains, updatedChains));
       logger.info('APP_SHELL', '导入数据保存成功，更新UI状态');
 
       setState((prev) => ({
@@ -159,7 +161,8 @@ export function useGroupDomain({
     logger.debug('APP_SHELL', '开始更新任务重复次数', { chainId, repeatCount });
 
     try {
-      const updatedChains = readState().chains.map((chain) => {
+      const previousChains = readState().chains;
+      const updatedChains = previousChains.map((chain) => {
         if (chain.id === chainId) {
           return { ...chain, taskRepeatCount: repeatCount };
         }
@@ -167,7 +170,7 @@ export function useGroupDomain({
       });
 
       logger.debug('APP_SHELL', '准备保存重复次数更新到存储');
-      await safelySaveChains(updatedChains);
+      await safelySaveChains(changedChains(previousChains, updatedChains));
       logger.info('APP_SHELL', '重复次数更新保存成功，更新UI状态');
 
       setState((prev) => ({
@@ -191,7 +194,8 @@ export function useGroupDomain({
     unitId: string,
     direction: 'up' | 'down',
   ) => {
-    const chainTree = buildChainTree(readState().chains);
+    const previousChains = readState().chains;
+    const chainTree = buildChainTree(previousChains);
     const groupNode = chainTree.find((node) => node.id === groupId);
     if (!groupNode) return;
 
@@ -203,13 +207,13 @@ export function useGroupDomain({
 
     const a = groupNode.children[idx];
     const b = groupNode.children[targetIdx];
-    const updated = readState().chains.map((ch) => {
+    const updated = previousChains.map((ch) => {
       if (ch.id === a.id) return { ...ch, sortOrder: b.sortOrder };
       if (ch.id === b.id) return { ...ch, sortOrder: a.sortOrder };
       return ch;
     });
 
-    await safelySaveChains(updated);
+    await safelySaveChains(changedChains(previousChains, updated));
     setState((prev) => ({
       ...prev,
       chains: updated,

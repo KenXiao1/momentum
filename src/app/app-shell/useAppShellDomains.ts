@@ -25,6 +25,7 @@ export function useAppShellDomains(
   storage: MomentumStorage,
   state: AppShellStateController,
 ) {
+  const { t } = useI18n();
   const safelySaveChains = useSafeSaveChains(storage);
   const taskLinkConfirmation = useTaskLinkConfirmation();
   const chainsDomain = useChainsDomain({
@@ -113,6 +114,7 @@ export function useAppShellDomains(
     safelySaveChains,
     setShowAuxiliaryJudgment: (chainId) =>
       navigationStore.getState().setShowAuxiliaryJudgment(chainId),
+    t,
   });
   const recycleBinDomain = useRecycleBinDomain({
     getState: getAppStateSnapshot,
@@ -143,7 +145,6 @@ export function useAppShellDomains(
     setState: state.setState,
     storage,
   });
-  const { t } = useI18n();
   /** Saves the chain, then its tags once the chain has an id. */
   const handleSaveChain = async (
     chainData: ChainDraft,

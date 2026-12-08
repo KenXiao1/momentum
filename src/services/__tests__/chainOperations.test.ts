@@ -21,9 +21,9 @@ describe('chainOperations', () => {
   it('upserts without deleting chains missing from the list', async () => {
     const storage = await storageWith('a', 'b');
 
-    const chains = await upsertChains(storage, [createUnitChain({ id: 'c' })]);
+    await upsertChains(storage, [createUnitChain({ id: 'c' })]);
 
-    expect(ids(chains)).toEqual(['a', 'b', 'c']);
+    expect(ids(await storage.getActiveChains())).toEqual(['a', 'b', 'c']);
   });
 
   it('moves a chain to the recycle bin and returns the active chains', async () => {

@@ -114,17 +114,21 @@ describe('useGroupDomain', () => {
 
     expect(safelySaveChains).toHaveBeenCalledTimes(1);
     const updated = safelySaveChains.mock.calls[0]?.[0];
-    expect(updated).toHaveLength(3);
-    expect(updated?.[2]).toMatchObject({
+    // Only the new copy is uploaded; the group and the original unit are
+    // unchanged.
+    expect(updated).toHaveLength(1);
+    expect(updated?.[0]).toMatchObject({
       id: '00000000-0000-4000-8000-000000000001',
       parentId: group.id,
       name: 'Unit 1 (Copy)',
       currentStreak: 0,
       totalCompletions: 0,
     });
-    expect(updated?.[0]?.id).toBe(group.id);
-    expect(updated?.[1]?.id).toBe(unit.id);
-    expect(stateRef.getState().chains).toEqual(updated);
+    expect(stateRef.getState().chains.map((chain) => chain.id)).toEqual([
+      group.id,
+      unit.id,
+      '00000000-0000-4000-8000-000000000001',
+    ]);
     expectNonEmptyLogMessages();
     const importStartCall = vi
       .mocked(logger.info)

@@ -2,21 +2,15 @@
  * useChainCard hook - 封装 ChainCard 的状态和副作用逻辑
  */
 
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { Chain, ScheduledSession, ChainTreeNode } from '../../types';
-import {
-  getEndingSoonWarningSeconds,
-  getTimeRemaining,
-} from '../../domain/scheduling';
 import { getChainTypeConfig } from '../../utils/chain-tree';
-import { systemNotificationService } from '../../services/platform/SystemNotificationService';
 import { useStorage } from '../../storage/useStorage';
-import { soundManager } from '../../utils/soundManager';
 import { isDev } from '../../utils/env';
 import { logger } from '../../utils/logger';
 import { toError } from '../../utils/errorMessage';
-import { fireAndForget } from '../../utils/fireAndForget';
 import { useI18n } from '../../i18n';
+import { useScheduleCountdown } from '../shared/useScheduleCountdown';
 
 interface UseChainCardOptions {
   chain: Chain | ChainTreeNode;
@@ -33,7 +27,6 @@ export function useChainCard({
   const storage = useStorage();
 
   // 状态
-  const [timeRemaining, setTimeRemaining] = useState<number>(0);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   // Last completion time as fetched for a chain; only that chain may show it.
@@ -42,20 +35,20 @@ export function useChainCard({
     time: number | null;
   } | null>(null);
 
-  // Refs
-  const lastPlayedExpiresAtRef = useRef<number | null>(null);
-  // The scheduled session a warning was already shown for. A new session
-  // (different chain or schedule time) may warn again.
-  const warnedSessionRef = useRef<Pick<
-    ScheduledSession,
-    'chainId' | 'scheduledAt'
-  > | null>(null);
-
   const tracksLastCompletion = chain.isDurationless || chain.duration === 0;
   const lastCompletionTime =
     tracksLastCompletion && fetchedCompletion?.chainId === chain.id
       ? fetchedCompletion.time
       : null;
+
+  const { timeRemaining } = useScheduleCountdown({
+    scheduledSession,
+    name: chain.name,
+    warningDurationMinutes: chain.auxiliaryDuration,
+    t,
+    notify: true,
+    playSound: true,
+  });
 
   // Memoized values
   const typeConfig = useMemo(
@@ -97,69 +90,6 @@ export function useChainCard({
       didCancel = true;
     };
   }, [chain.id, tracksLastCompletion, storage]);
-
-  // 定时器和通知逻辑
-  useEffect(() => {
-    if (!scheduledSession) {
-      lastPlayedExpiresAtRef.current = null;
-      return;
-    }
-
-    const notificationThreshold = getEndingSoonWarningSeconds(
-      chain.auxiliaryDuration,
-    );
-
-    const updateTimer = () => {
-      const remaining = getTimeRemaining(scheduledSession.expiresAt);
-      setTimeRemaining(remaining);
-
-      // 根据新逻辑显示警告通知
-      const warned = warnedSessionRef.current;
-      const hasShownWarning =
-        warned?.chainId === scheduledSession.chainId &&
-        warned.scheduledAt === scheduledSession.scheduledAt;
-      if (
-        notificationThreshold &&
-        remaining <= notificationThreshold &&
-        remaining > 0 &&
-        !hasShownWarning
-      ) {
-        warnedSessionRef.current = {
-          chainId: scheduledSession.chainId,
-          scheduledAt: scheduledSession.scheduledAt,
-        };
-        const minutes = Math.max(1, Math.ceil(remaining / 60));
-        fireAndForget(
-          systemNotificationService.notifyScheduleWarning(
-            chain.name,
-            t('chainCard.useChainCard.minutesMin', { minutes: minutes }),
-          ),
-          { label: 'schedule-warning-notification' },
-        );
-      }
-
-      if (remaining <= 0) {
-        // 预约失败通知
-        fireAndForget(
-          systemNotificationService.notifyScheduleFailed(chain.name),
-          { label: 'schedule-failed-notification' },
-        );
-
-        // Play sound when timer reaches 0, but only once per session
-        if (
-          lastPlayedExpiresAtRef.current !==
-          scheduledSession.expiresAt.getTime()
-        ) {
-          soundManager.playTimerFinished();
-          lastPlayedExpiresAtRef.current = scheduledSession.expiresAt.getTime();
-        }
-      }
-    };
-
-    updateTimer();
-    const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
-  }, [scheduledSession, chain.name, chain.auxiliaryDuration, t]);
 
   const handleToggleMenu = useCallback(() => {
     setShowMenu((prev) => !prev);

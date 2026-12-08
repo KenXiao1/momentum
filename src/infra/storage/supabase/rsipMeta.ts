@@ -2,6 +2,7 @@ import type { RSIPMeta } from '../../../types';
 import { mapRSIPMetaRow } from './rsipMapper';
 import { isSchemaMissing } from './rsipNodeCapabilities';
 import type { SupabaseStorageContext } from './types';
+import { requireUser } from './requireUser';
 
 export async function getRSIPMeta(
   ctx: SupabaseStorageContext,
@@ -30,8 +31,7 @@ export async function saveRSIPMeta(
   ctx: SupabaseStorageContext,
   meta: RSIPMeta,
 ): Promise<void> {
-  const user = await ctx.getCurrentUser();
-  if (!user) return;
+  const user = await requireUser(ctx);
 
   const { error } = await ctx
     .getClient()

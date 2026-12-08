@@ -341,8 +341,9 @@ describe('useChainsDomain', () => {
 
     expect(safelySaveChains).toHaveBeenCalledTimes(1);
     const updated = safelySaveChains.mock.calls[0]?.[0];
-    expect(updated).toHaveLength(3);
-    expect(updated?.[2]).toMatchObject({
+    // Only the new chain is uploaded, not the unchanged ones.
+    expect(updated).toHaveLength(1);
+    expect(updated?.[0]).toMatchObject({
       id: '00000000-0000-4000-8000-000000000001',
       name: 'Draft Chain',
       parentId: undefined,
@@ -478,10 +479,10 @@ describe('useChainsDomain', () => {
     const edited = updated.find((c) => c.id === editing.id);
     const stillUntouched = updated.find((c) => c.id === untouched.id);
 
-    expect(updated).toHaveLength(2);
+    expect(updated).toHaveLength(1);
     expect(edited?.name).toBe('Edited Unit');
     expect(edited?.parentId).toBeUndefined();
-    expect(stillUntouched).toEqual(untouched);
+    expect(stillUntouched).toBeUndefined();
     expect(logger.debug).toHaveBeenCalledWith(
       'CHAINS',
       'Editing existing chain',
@@ -660,8 +661,8 @@ describe('useChainsDomain', () => {
       (c) => c.id === '00000000-0000-4000-8000-000000000004',
     );
 
-    expect(updated).toHaveLength(2);
-    expect(original?.name).toBe('Source Chain');
+    expect(updated).toHaveLength(1);
+    expect(original).toBeUndefined();
     expect(copied).toMatchObject({ name: 'Copied Chain' });
     expect(logger.debug).toHaveBeenCalledWith(
       'CHAINS',

@@ -96,7 +96,7 @@ describe('sessions.ts', () => {
   });
 
   describe('saveScheduledSessions', () => {
-    it('should return early when user is not authenticated', async () => {
+    it('rejects when signed out instead of reporting the sessions as saved', async () => {
       const ctx = createMockContext({ user: null });
       const sessions: ScheduledSession[] = [
         {
@@ -107,9 +107,40 @@ describe('sessions.ts', () => {
         },
       ];
 
-      await saveScheduledSessions(ctx, sessions);
-
+      await expect(saveScheduledSessions(ctx, sessions)).rejects.toThrow(
+        'Authentication required',
+      );
       expect(ctx.mockClient.from).not.toHaveBeenCalled();
+    });
+
+    it('rejects when the upsert fails for a reason other than a missing index', async () => {
+      const ctx = createMockContext();
+      const insert = vi.fn();
+      ctx.mockClient.from = vi.fn().mockImplementation((table) => {
+        if (table !== 'scheduled_sessions') return createMockQueryBuilder();
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({ data: [], error: null }),
+          }),
+          upsert: vi.fn().mockReturnValue({
+            data: null,
+            error: createSupabaseError('42501', 'permission denied'),
+          }),
+          insert,
+        };
+      });
+
+      await expect(
+        saveScheduledSessions(ctx, [
+          {
+            chainId: 'chain-1',
+            scheduledAt: new Date(),
+            expiresAt: new Date(),
+            auxiliarySignal: 'Signal',
+          },
+        ]),
+      ).rejects.toThrow('Failed to save scheduled sessions: permission denied');
+      expect(insert).not.toHaveBeenCalled();
     });
 
     it('should not insert when sessions array is empty', async () => {
@@ -185,6 +216,59 @@ describe('sessions.ts', () => {
           user_id: 'test-user-123',
         }),
       ]);
+    });
+  });
+
+  describe('setScheduledSession', () => {
+    const session: ScheduledSession = {
+      chainId: 'chain-1',
+      scheduledAt: new Date('2024-01-15T10:00:00Z'),
+      expiresAt: new Date('2024-01-15T11:00:00Z'),
+      auxiliarySignal: 'Signal',
+    };
+
+    it('rejects on an RLS error instead of reporting the schedule as saved', async () => {
+      const ctx = createMockContext();
+      ctx.mockClient.from = vi.fn().mockReturnValue({
+        upsert: vi.fn().mockReturnValue({
+          data: null,
+          error: createSupabaseError(
+            '42501',
+            'new row violates row-level security policy',
+          ),
+        }),
+      });
+
+      await expect(setScheduledSession(ctx, session)).rejects.toThrow(
+        'Failed to save scheduled session',
+      );
+    });
+
+    it('rejects when signed out', async () => {
+      const ctx = createMockContext({ user: null });
+
+      await expect(setScheduledSession(ctx, session)).rejects.toThrow(
+        'Authentication required',
+      );
+    });
+  });
+
+  describe('removeScheduledSession', () => {
+    it('rejects when the delete fails', async () => {
+      const ctx = createMockContext();
+      const secondEq = vi.fn().mockReturnValue({
+        data: null,
+        error: createSupabaseError('08006', 'connection failure'),
+      });
+      ctx.mockClient.from = vi.fn().mockReturnValue({
+        delete: vi.fn().mockReturnValue({
+          eq: vi.fn().mockReturnValue({ eq: secondEq }),
+        }),
+      });
+
+      await expect(removeScheduledSession(ctx, 'chain-1')).rejects.toThrow(
+        'Failed to remove scheduled session: connection failure',
+      );
     });
   });
 

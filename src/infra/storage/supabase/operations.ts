@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { SupabaseStorageContext } from './types';
+import { requireUser } from './requireUser';
 import type {
   ImportData,
   SessionCompletionInput,
@@ -155,17 +156,11 @@ async function commit(
   });
 }
 
-async function requireUser(ctx: SupabaseStorageContext): Promise<string> {
-  const user = await ctx.getCurrentUser();
-  if (!user) throw new Error('Authentication required to save data.');
-  return user.id;
-}
-
 export async function commitSessionCompletion(
   ctx: SupabaseStorageContext,
   input: SessionCompletionInput,
 ): Promise<SessionCompletionResult> {
-  const userId = await requireUser(ctx);
+  const userId = (await requireUser(ctx)).id;
   const pending = await commit(
     ctx,
     userId,
@@ -298,7 +293,7 @@ export async function importData(
   ctx: SupabaseStorageContext,
   input: ImportData,
 ): Promise<void> {
-  const userId = await requireUser(ctx);
+  const userId = (await requireUser(ctx)).id;
   if (input.expectedUserId && input.expectedUserId !== userId)
     throw new Error(
       'Account changed before importing. Sign in to the original account to retry.',
@@ -341,7 +336,7 @@ export async function replaceOperationRows(
   expected?: OperationRow[] | (() => Promise<OperationRow[] | undefined>),
   expectedUserId?: string,
 ): Promise<OperationRow[]> {
-  const userId = await requireUser(ctx);
+  const userId = (await requireUser(ctx)).id;
   if (expectedUserId && userId !== expectedUserId)
     throw new Error('Account changed before saving the collection.');
   const id = `replace:${table}:${await operationFingerprint(rows)}`;

@@ -1,5 +1,5 @@
 import { type Translator } from '../../i18n';
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import type { ChainTreeNode, ScheduledSession } from '../../types';
 import {
   ArrowDown,
@@ -14,9 +14,9 @@ import {
 } from 'lucide-react';
 import { useChainTagsOf } from '../chain-tags/ChainTagsContext';
 import { TagChips } from '../chain-tags/TagChips';
-import { getTimeRemaining } from '../../domain/scheduling';
+import { formatDuration } from '../../domain/scheduling';
+import { useScheduleCountdown } from '../shared/useScheduleCountdown';
 import { formatChainDuration } from '../../utils/formatChainDuration';
-import { soundManager } from '../../utils/soundManager';
 
 interface UnitCardProps {
   unit: ChainTreeNode;
@@ -55,8 +55,16 @@ export const UnitCard: React.FC<UnitCardProps> = ({
   onOpenRepeatModal,
   onViewDetail,
 }) => {
-  const [timeRemaining, setTimeRemaining] = useState<number>(0);
-  const lastPlayedExpiresAtRef = useRef<number | null>(null);
+  // The group card sends the schedule notifications; a unit only plays the
+  // expiry sound.
+  const { timeRemaining } = useScheduleCountdown({
+    scheduledSession,
+    name: unit.name,
+    warningDurationMinutes: unit.auxiliaryDuration,
+    t,
+    notify: false,
+    playSound: true,
+  });
   const tags = useChainTagsOf(unit);
   const requiredRepeats = unit.taskRepeatCount || 1;
   const isCompleted = unit.currentStreak >= requiredRepeats;
@@ -69,36 +77,6 @@ export const UnitCard: React.FC<UnitCardProps> = ({
   } else if (isNext) {
     badgeClassName = 'bg-primary-500 text-white';
   }
-
-  useEffect(() => {
-    if (!scheduledSession) {
-      lastPlayedExpiresAtRef.current = null;
-      return;
-    }
-
-    const updateTimer = () => {
-      const remaining = getTimeRemaining(scheduledSession.expiresAt);
-      setTimeRemaining(remaining);
-
-      if (
-        remaining <= 0 &&
-        lastPlayedExpiresAtRef.current !== scheduledSession.expiresAt.getTime()
-      ) {
-        soundManager.playTimerFinished();
-        lastPlayedExpiresAtRef.current = scheduledSession.expiresAt.getTime();
-      }
-    };
-    updateTimer();
-    const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
-  }, [scheduledSession]);
-
-  const formatCountdown = (seconds: number) => {
-    if (seconds <= 0) return '00:00';
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
-  };
 
   return (
     <div
@@ -173,7 +151,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
           <div className="flex items-center space-x-2">
             {scheduledSession && timeRemaining > 0 && (
               <span className="animate-pulse rounded-full bg-blue-500/10 px-2 py-1 font-chinese font-mono text-xs text-blue-600 dark:text-blue-400">
-                {formatCountdown(timeRemaining)}
+                {formatDuration(timeRemaining)}
               </span>
             )}
 

@@ -855,7 +855,7 @@ describe('createStartChainHandler', () => {
     );
   });
 
-  it('should log and continue when chains persistence fails after consuming a schedule', async () => {
+  it('reports a failed chain save after consuming a schedule and reloads the stored chains', async () => {
     const chain = createUnitChain({
       id: 'persist-chains-fail',
       name: 'Persist Chains',
@@ -877,6 +877,7 @@ describe('createStartChainHandler', () => {
     const storage = createLocalStorageMock({
       saveActiveSession: vi.fn(async () => undefined),
       saveScheduledSessions: vi.fn(async () => undefined),
+      getActiveChains: vi.fn(async () => [chain]),
     });
     const safelySaveChains = vi.fn(async () => {
       throw new Error('chains save failed');
@@ -901,10 +902,12 @@ describe('createStartChainHandler', () => {
     await flushPromises();
 
     expect(onNavigateToFocus).toHaveBeenCalledTimes(1);
+    // The unsaved streak increment is replaced by what storage holds.
     expect(
       stateRef.getState().chains.find((item) => item.id === chain.id)
         ?.auxiliaryStreak,
-    ).toBe(3);
+    ).toBe(2);
+    expect(toast.error).toHaveBeenCalled();
     expect(logger.error).toHaveBeenCalledWith(
       'SESSIONS',
       expect.any(String),

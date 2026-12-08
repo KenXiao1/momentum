@@ -265,7 +265,8 @@ describe('createSchedulingHandlers', () => {
       'Schedule completed',
     );
     expect(storage.removeScheduledSession).toHaveBeenCalledWith(targetChain.id);
-    expect(safelySaveChains).toHaveBeenCalledWith(nextState.chains);
+    // Only the booked chain is uploaded; the other chain is left alone.
+    expect(safelySaveChains).toHaveBeenCalledWith([nextState.chains[1]]);
     expect(completionTr).toHaveBeenCalledWith(
       'sessions.scheduling.scheduleCompleted',
     );

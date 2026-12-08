@@ -1580,6 +1580,8 @@ const enTranslations = {
     '"{chainName}" schedule has {timeRemaining} left. Get ready to start!',
   'platform.systemNotificationService.chainNameScheduleExpiredAdjudicationRequired':
     '"{chainName}" schedule expired. Adjudication required.',
+  'useSafeSaveChains.saveFailedReloaded':
+    "Couldn't save the change. Your chains were reloaded from storage.",
 } as const;
 
 export type TranslationKey = keyof typeof enTranslations;
@@ -3086,6 +3088,7 @@ const zhTranslations = {
     '"{chainName}"预约还剩{timeRemaining}，请准备开始任务！',
   'platform.systemNotificationService.chainNameScheduleExpiredAdjudicationRequired':
     '"{chainName}"预约时间已到期，需要进行规则判定。',
+  'useSafeSaveChains.saveFailedReloaded': '保存失败，已从存储重新加载任务链。',
 } satisfies Record<TranslationKey, string>;
 
 export const translations = {

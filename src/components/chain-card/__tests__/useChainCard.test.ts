@@ -193,13 +193,19 @@ describe('useChainCard', () => {
     expect(notifyScheduleWarningMock).toHaveBeenCalledWith(
       'Demo chain',
       '1 min',
+      'chain-1',
     );
 
     act(() => {
       vi.advanceTimersByTime(3000);
     });
 
-    expect(notifyScheduleFailedMock).toHaveBeenCalled();
+    // Three ticks after expiry: one notification, not one per second.
+    expect(notifyScheduleFailedMock).toHaveBeenCalledTimes(1);
+    expect(notifyScheduleFailedMock).toHaveBeenCalledWith(
+      'Demo chain',
+      'chain-1',
+    );
     expect(playTimerFinishedMock).toHaveBeenCalledTimes(1);
   });
 

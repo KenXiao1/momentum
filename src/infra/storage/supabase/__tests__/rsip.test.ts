@@ -371,15 +371,16 @@ describe('rsip.ts', () => {
   });
 
   describe('saveRSIPMeta', () => {
-    it('should return early when user is not authenticated', async () => {
+    it('rejects when signed out instead of reporting the meta as saved', async () => {
       const ctx = createMockContext({ user: null });
       const meta: RSIPMeta = {
         lastAddedAt: new Date(),
         allowMultiplePerDay: true,
       };
 
-      await saveRSIPMeta(ctx, meta);
-
+      await expect(saveRSIPMeta(ctx, meta)).rejects.toThrow(
+        'Authentication required',
+      );
       expect(ctx.mockClient.from).not.toHaveBeenCalled();
     });
 

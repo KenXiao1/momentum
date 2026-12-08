@@ -96,7 +96,10 @@ export function usePeriodicCleanup({
         const chain = current.chains.find((c) => c.id === session.chainId);
         if (chain) {
           fireAndForget(
-            systemNotificationService.notifyScheduleFailed(chain.name),
+            systemNotificationService.notifyScheduleFailed(
+              chain.name,
+              chain.id,
+            ),
             { label: 'expired-schedule-notification' },
           );
         }
