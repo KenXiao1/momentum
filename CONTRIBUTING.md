@@ -59,10 +59,13 @@ match the security lane. Local quality commands do not change GitHub settings.
 
 ## Diagnostics
 
-Interface text uses typed keys in `src/i18n/translations.ts` through
+Interface text uses typed keys from `src/i18n/locales/en.ts` through
 `useI18n().t`, or `t` from `src/utils/runtimeI18n.ts` outside React. Add both
-English and Chinese entries with identical named placeholders, for example
-`{count}`. Pass the corresponding named object to `t`; TypeScript requires
+the English entry and the Chinese entry in `src/i18n/locales/zh.ts`, with
+identical named placeholders, for example `{count}`. Each language is a separate
+chunk that `src/i18n/catalog.ts` loads before first render or on a language
+switch, so never call `t` at module load time; use a function that translates
+when it runs. Pass the corresponding named object to `t`; TypeScript requires
 parameters inferred from the English template, and `quality:i18n` checks the
 actual argument names as well as dictionary parity. Use literal semantic keys
 so the gate can identify missing translations. Keep localized strings out of

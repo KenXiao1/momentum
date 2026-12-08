@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { StorageProvider } from './storage/StorageContext';
 import { I18nProvider } from './i18n';
+import { loadLanguage } from './i18n/catalog';
 import './index.css';
 import './styles/editor-responsive.css';
 import './styles/rsip-canvas.css';
@@ -16,6 +17,8 @@ import { captureInitialAuthRedirect } from './utils/authRedirect';
 import { startErrorReportingIfEnabled } from './utils/errorReporting';
 import { fireAndForget } from './utils/fireAndForget';
 import { logger } from './utils/logger';
+import { toError } from './utils/errorMessage';
+import { getCurrentLanguage } from './utils/runtimeI18n';
 import {
   installDiagnosticErrorHandlers,
   recordWebVital,
@@ -44,12 +47,24 @@ installChunkLoadRecovery();
 fireAndForget(purgeCachedApiResponses(), { label: 'purge-api-cache' });
 fireAndForget(startErrorReportingIfEnabled(), { label: 'error-reporting' });
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <I18nProvider>
-      <StorageProvider>
-        <App />
-      </StorageProvider>
-    </I18nProvider>
-  </StrictMode>,
-);
+function render() {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <I18nProvider>
+        <StorageProvider>
+          <App />
+        </StorageProvider>
+      </I18nProvider>
+    </StrictMode>,
+  );
+}
+
+// Only the starting language's text is downloaded; it must be loaded before
+// the first render. If its chunk fails, English is the fallback, and the app
+// renders either way rather than staying blank.
+loadLanguage(getCurrentLanguage())
+  .catch(() => loadLanguage('en'))
+  .then(render, (error: unknown) => {
+    logger.error('I18N', 'Failed to load UI text', undefined, toError(error));
+    render();
+  });

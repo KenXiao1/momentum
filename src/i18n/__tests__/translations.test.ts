@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { translations } from '../translations';
+import { enTranslations } from '../locales/en';
+import { zhTranslations } from '../locales/zh';
+
+const translations = { en: enTranslations, zh: zhTranslations };
 
 describe('translations', () => {
   it('should define the same translation keys for english and chinese', () => {

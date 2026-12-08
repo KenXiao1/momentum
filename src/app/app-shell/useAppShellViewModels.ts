@@ -137,15 +137,31 @@ export function useAppShellViewModels(
     handleAuxiliaryJudgmentAllow: domains.handleAuxiliaryJudgmentAllow,
   };
 
-  const tagSet = state.chainTags ?? domains.chainTagsDomain.defaultChainTags();
-  const tags: AppShellViewProps['tags'] = {
-    tagSet,
-    tagsFor: (chain) => chainTagsFor(tagSet, chain),
-    createTag: domains.chainTagsDomain.createChainTag,
-    updateTag: domains.chainTagsDomain.updateChainTag,
-    deleteTag: domains.chainTagsDomain.deleteChainTag,
-    importTags: domains.chainTagsDomain.importChainTags,
-  };
+  // The tags object is a context value: rebuilding it on every render would
+  // re-render every chain card that reads tags, so keep it stable.
+  const {
+    defaultChainTags,
+    createChainTag,
+    updateChainTag,
+    deleteChainTag,
+    importChainTags,
+  } = domains.chainTagsDomain;
+  const storedTagSet = state.chainTags;
+  const tagSet = useMemo(
+    () => storedTagSet ?? defaultChainTags(),
+    [storedTagSet, defaultChainTags],
+  );
+  const tags = useMemo<AppShellViewProps['tags']>(
+    () => ({
+      tagSet,
+      tagsFor: (chain) => chainTagsFor(tagSet, chain),
+      createTag: createChainTag,
+      updateTag: updateChainTag,
+      deleteTag: deleteChainTag,
+      importTags: importChainTags,
+    }),
+    [tagSet, createChainTag, updateChainTag, deleteChainTag, importChainTags],
+  );
 
   return {
     app,

@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
+import { loadLanguage } from '../i18n/catalog';
+// UI text loads on demand in the app (see i18n/catalog.ts); tests render in
+// either language, so both catalogs are loaded up front.
+await Promise.all([loadLanguage('en'), loadLanguage('zh')]);
 
 // Setup global test environment
 global.console = {

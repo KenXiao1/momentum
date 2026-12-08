@@ -2,7 +2,7 @@ import type { Language, TranslationKey } from '../i18n/translations';
 import { translate, type TranslationArgs } from '../i18n/translate';
 import { localPreferences } from './localPreferences';
 
-const detectBrowserLanguage = (): Language => {
+export const detectBrowserLanguage = (): Language => {
   if (typeof navigator === 'undefined') return 'en';
 
   const browserLanguages: readonly string[] = Array.isArray(navigator.languages)

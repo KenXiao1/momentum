@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createUnitChain } from '../../../test/factories';
+import { loadUiTextCatalogs } from '../../../test/i18n';
 
 const bridge = vi.hoisted(() => ({ invokeCommand: vi.fn(async () => null) }));
 const native = vi.hoisted(() => ({ show: vi.fn(async () => undefined) }));
@@ -31,6 +32,7 @@ async function load({
   notificationsOn = true,
 }: { desktop?: boolean; notificationsOn?: boolean } = {}) {
   vi.resetModules();
+  await loadUiTextCatalogs();
   if (desktop) Object.assign(window, { __TAURI_INTERNALS__: {} });
   localStorage.setItem('language', 'en');
   localStorage.setItem('notifications_enabled', String(notificationsOn));

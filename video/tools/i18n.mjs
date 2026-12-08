@@ -1,7 +1,10 @@
 // Maps an English UI string to the app's Chinese translation, so capture
 // scripts can be written against the English e2e selectors while recording
 // the Chinese interface.
-import { translations } from '../../src/i18n/translations.ts';
+import { enTranslations } from '../../src/i18n/locales/en.ts';
+import { zhTranslations } from '../../src/i18n/locales/zh.ts';
+
+const translations = { en: enTranslations, zh: zhTranslations };
 
 const byEnglish = new Map();
 for (const [key, en] of Object.entries(translations.en)) {

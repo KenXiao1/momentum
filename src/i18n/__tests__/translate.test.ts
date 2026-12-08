@@ -5,7 +5,7 @@ import {
   type TranslationArgs,
   type TranslationValue,
 } from '../translate';
-import { translations } from '../translations';
+import { getCatalog } from '../catalog';
 
 describe('translate', () => {
   it('shares language selection between pure and bound translators', () => {
@@ -37,8 +37,9 @@ describe('translate', () => {
   });
 
   it('falls back to English if a translated entry is absent at runtime', () => {
-    const original = translations.zh['common.back'];
-    Object.defineProperty(translations.zh, 'common.back', {
+    const zh = getCatalog('zh')!;
+    const original = zh['common.back'];
+    Object.defineProperty(zh, 'common.back', {
       configurable: true,
       writable: true,
       value: undefined,
@@ -46,7 +47,7 @@ describe('translate', () => {
     try {
       expect(translate('zh', 'common.back')).toBe('Back');
     } finally {
-      translations.zh['common.back'] = original;
+      zh['common.back'] = original;
     }
   });
 

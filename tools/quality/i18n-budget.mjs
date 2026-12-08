@@ -369,16 +369,18 @@ function main() {
   const root = process.cwd();
   const srcDir = path.join(root, 'src');
   const baselinePath = path.join(root, 'tools/quality/i18n-tr-baseline.json');
-  const translationsPath = path.join(srcDir, 'i18n/translations.ts');
-  const translationSource = ts.createSourceFile(
-    translationsPath,
-    fs.readFileSync(translationsPath, 'utf8'),
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
-  const en = readDictionary(translationSource, 'enTranslations');
-  const zh = readDictionary(translationSource, 'zhTranslations');
+  const readLocale = (language) => {
+    const localePath = path.join(srcDir, `i18n/locales/${language}.ts`);
+    return ts.createSourceFile(
+      localePath,
+      fs.readFileSync(localePath, 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TS,
+    );
+  };
+  const en = readDictionary(readLocale('en'), 'enTranslations');
+  const zh = readDictionary(readLocale('zh'), 'zhTranslations');
   const errors = validateDictionaries(en, zh);
   const trCounts = new Map();
   const usedKeys = new Set();

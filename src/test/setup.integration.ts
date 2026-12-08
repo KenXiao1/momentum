@@ -6,6 +6,10 @@ import {
   supabaseMockHandlers,
   TEST_SUPABASE_URL,
 } from './mocks/supabaseMocks';
+import { loadLanguage } from '../i18n/catalog';
+// UI text loads on demand in the app (see i18n/catalog.ts); tests render in
+// either language, so both catalogs are loaded up front.
+await Promise.all([loadLanguage('en'), loadLanguage('zh')]);
 
 vi.stubEnv('VITE_SUPABASE_URL', TEST_SUPABASE_URL);
 vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'test-anon-key');

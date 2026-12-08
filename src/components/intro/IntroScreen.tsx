@@ -176,10 +176,15 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
             </p>
           </div>
           <button
+            type="button"
             onClick={onSignUp}
+            aria-label={translations.nav.startJourney}
             className="group flex h-12 w-12 items-center justify-center rounded-full border-2 border-violet-200 transition hover:border-transparent hover:bg-linear-to-r hover:from-violet-600 hover:to-purple-600 dark:border-violet-500/30"
           >
-            <ArrowRight className="h-5 w-5 text-violet-600 group-hover:text-white dark:text-violet-400" />
+            <ArrowRight
+              aria-hidden="true"
+              className="h-5 w-5 text-violet-600 group-hover:text-white dark:text-violet-400"
+            />
           </button>
         </div>
       </section>

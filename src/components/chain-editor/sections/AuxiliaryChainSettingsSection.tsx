@@ -60,7 +60,7 @@ export function AuxiliaryChainSettingsSection({
                 value={template.value}
                 className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
               >
-                {template.label[language]}
+                {template.label(language)}
               </option>
             ))}
           </select>

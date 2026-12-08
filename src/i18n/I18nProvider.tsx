@@ -3,23 +3,10 @@ import type { Language } from './translations';
 import { I18nContext, type I18nContextValue } from './context';
 import { createTranslator } from './translate';
 import { localPreferences } from '../utils/localPreferences';
-
-const detectBrowserLanguage = (): Language => {
-  if (typeof navigator === 'undefined') return 'en';
-
-  const browserLanguages: readonly string[] = Array.isArray(navigator.languages)
-    ? navigator.languages
-    : [];
-  const candidates: readonly string[] =
-    browserLanguages.length > 0 ? browserLanguages : [navigator.language];
-
-  for (const candidate of candidates) {
-    if (typeof candidate !== 'string') continue;
-    if (candidate.toLowerCase().startsWith('zh')) return 'zh';
-  }
-
-  return 'en';
-};
+import { detectBrowserLanguage } from '../utils/runtimeI18n';
+import { logger } from '../utils/logger';
+import { toError } from '../utils/errorMessage';
+import { isLanguageLoaded, loadLanguage } from './catalog';
 
 const getLocale = (language: Language): string => {
   return language === 'zh' ? 'zh-CN' : 'en-US';
@@ -35,8 +22,24 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   });
 
   const setLanguage = useCallback((next: Language) => {
-    setLanguageState(next);
-    localPreferences.setLanguage(next);
+    const apply = () => {
+      setLanguageState(next);
+      localPreferences.setLanguage(next);
+    };
+    // Switch only once the language's text is available, so the UI never
+    // shows untranslated keys; a loaded language switches at once.
+    if (isLanguageLoaded(next)) {
+      apply();
+      return;
+    }
+    loadLanguage(next).then(apply, (error: unknown) => {
+      logger.error(
+        'I18N',
+        'Failed to load language',
+        { language: next },
+        toError(error),
+      );
+    });
   }, []);
 
   const locale = useMemo(() => getLocale(language), [language]);

@@ -97,6 +97,36 @@ describe('DialogShell', () => {
     appRoot.remove();
   });
 
+  it('keeps focus in place when the parent re-renders with a new onClose', async () => {
+    const user = userEvent.setup();
+    const closes: string[] = [];
+
+    function TickingParent() {
+      const [tick, setTick] = useState(0);
+      return (
+        <DialogShell
+          titleId="ticking-title"
+          onClose={() => closes.push(`tick ${tick}`)}
+        >
+          <h2 id="ticking-title">Ticking</h2>
+          <button type="button">First action</button>
+          <button type="button" onClick={() => setTick((n) => n + 1)}>
+            Tick
+          </button>
+        </DialogShell>
+      );
+    }
+
+    render(<TickingParent />);
+    const tickButton = screen.getByRole('button', { name: 'Tick' });
+    await user.click(tickButton);
+    await user.click(tickButton);
+
+    expect(tickButton).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(closes).toEqual(['tick 2']);
+  });
+
   it('lets only the topmost nested dialog handle Escape', async () => {
     const user = userEvent.setup();
 

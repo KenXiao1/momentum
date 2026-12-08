@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useEffectEvent,
   useId,
   useRef,
   type ReactNode,
@@ -82,6 +83,10 @@ export function DialogShell({
   const reactId = useId();
   const stackIdRef = useRef(`dialog-${reactId}`);
   const internalRef = useRef<HTMLDivElement | null>(null);
+  // Callers often pass an inline onClose, and some re-render every second
+  // (the focus-mode timer). Reading it through an effect event keeps the
+  // focus setup below from re-running, which would move focus each time.
+  const close = useEffectEvent(onClose);
 
   const setDialogRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -124,7 +129,7 @@ export function DialogShell({
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
-        onClose();
+        close();
         return;
       }
 
@@ -168,7 +173,7 @@ export function DialogShell({
       unlockPage();
       previouslyFocused?.focus();
     };
-  }, [initialFocusDelayMs, initialFocusRef, onClose]);
+  }, [initialFocusDelayMs, initialFocusRef]);
 
   return (
     <Portal>
