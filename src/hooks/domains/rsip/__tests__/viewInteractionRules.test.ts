@@ -80,6 +80,32 @@ describe('RSIP view interaction rules', () => {
     expect(getViolationDescendants(nodes, 'root')).toEqual([child, grandchild]);
   });
 
+  it('also lists the group members a collapse removes, so the dialog count is exact', () => {
+    const group: RSIPNodeGroup = {
+      id: 'fragile-group',
+      title: 'Fragile',
+      faultTolerance: 0,
+      createdAt,
+    };
+    const target = node({ id: 'target', groupId: group.id });
+    const child = node({ id: 'child', parentId: 'target' });
+    const peer = node({ id: 'peer', groupId: group.id });
+    const peerChild = node({ id: 'peer-child', parentId: 'peer' });
+    const outsider = node({ id: 'outsider' });
+    const nodes = [outsider, target, child, peer, peerChild];
+
+    expect(getViolationDescendants(nodes, 'target', [group])).toEqual([
+      child,
+      peer,
+      peerChild,
+    ]);
+    expect(
+      getViolationDescendants(nodes, 'target', [
+        { ...group, faultTolerance: 5 },
+      ]),
+    ).toEqual([child]);
+  });
+
   it('uses reinforcement to absorb a group violation before assessing collapse', () => {
     const group: RSIPNodeGroup = {
       id: 'protected-group',

@@ -24,14 +24,15 @@ RSIP 支持两种运行模式，通过 `allowMultiplePerDay` 设置切换：
 
 ### 模式对比
 
-| 功能         | 自由模式 | 严格模式       |
-| ------------ | -------- | -------------- |
-| 每日添加限制 | 无限制   | 每天最多 1 条  |
-| 定式执行追踪 | ❌       | ✅             |
-| 稳态迁移追踪 | ❌       | ✅             |
-| 堆栈删除机制 | 手动删除 | 违反时自动触发 |
-| 约束力可视化 | ❌       | ✅             |
-| 每日打开提醒 | ❌       | ✅             |
+| 功能           | 自由模式 | 严格模式       |
+| -------------- | -------- | -------------- |
+| 每日添加限制   | 无限制   | 每天最多 1 条  |
+| 定式执行追踪   | ❌       | ✅             |
+| 稳态迁移追踪   | ❌       | ✅             |
+| 堆栈删除机制   | 手动删除 | 违反时自动触发 |
+| 约束力可视化   | ❌       | ✅             |
+| 每日打开记录   | ❌       | ✅（自动）     |
+| 改规则清零阶段 | ❌       | ✅             |
 
 ### 自由模式
 
@@ -50,6 +51,10 @@ RSIP 支持两种运行模式，通过 `allowMultiplePerDay` 设置切换：
 - 稳态阶段可视化（E0/E1/E2）
 - 约束力指标显示
 - 违反时触发堆栈删除
+- 修改一条已有进度的定式的规则，视为一项新的承诺：该定式回到 E0，
+  连续天数和强化层清零（累计执行次数保留）。只改名称、类型等不影响进度。
+  逻辑在 `applyNodeEdit`（`src/domain/rsip.ts`），编辑对话框会提前提示。
+- 从严格切回自由需要确认；从自由切到严格不需要。
 
 ---
 
@@ -70,7 +75,9 @@ E0 (新建) ──[连续7天执行]──> E1 (稳定) ──[连续21天执行
 ```
 
 - **升级**：连续执行达到阈值后自动升级
-- **重置**：违反定式时，该定式及所有子定式被删除
+- **重置**：违反定式时，该定式及所有子定式移入国策库（有强化层时只扣一层）
+- **界面用语**：阶段在界面上只显示名称和图标（🌱 新建、🌿 稳定、🌳 内化），
+  E0/E1/E2 只出现在提示文字里。进度写成「再连续做到 N 天升为「稳定」」。
 
 ### 约束力计算
 
@@ -96,12 +103,13 @@ E0 (新建) ──[连续7天执行]──> E1 (稳定) ──[连续21天执行
 | `src/utils/rsipTree.ts`                                       | RSIP 树结构工具函数                                    |
 | `src/infra/storage/supabase/rsip.ts`                          | Supabase 存储实现                                      |
 | `src/components/RSIPView.tsx`                                 | RSIP 视图组件                                          |
-| `src/components/rsip/RSIPStrictModeCard.tsx`                  | 严格模式定式卡片                                       |
+| `src/components/rsip/RSIPTodayList.tsx`                       | 严格模式「今天的国策」：只列出今天还没记录的定式       |
+| `src/components/rsip/RSIPNodeCard.tsx`                        | 画布上的定式卡片；严格模式下带当天状态和「做到了」按钮 |
 | `src/components/rsip/RSIPPhaseBadge.tsx`                      | 稳态阶段徽章                                           |
-| `src/components/rsip/RSIPPhaseProgress.tsx`                   | 稳态进度条                                             |
-| `src/components/rsip/RSIPConstraintIndicator.tsx`             | 约束力指标                                             |
-| `src/components/rsip/RSIPModeSwitch.tsx`                      | 模式切换组件                                           |
-| `src/components/rsip/RSIPDailyReminder.tsx`                   | 每日提醒横幅                                           |
+| `src/components/rsip/RSIPPhaseProgress.tsx`                   | 距下一阶段还差几天                                     |
+| `src/components/rsip/RSIPModeSwitch.tsx`                      | 模式切换（含说明文字与离开严格模式的确认）             |
+| `src/components/rsip/RSIPIntroCard.tsx`                       | 空树时的入门说明与模板                                 |
+| `src/components/rsip/RSIPGroupDialog.tsx`                     | 新建国策组对话框                                       |
 | `src/components/rsip/RSIPViolationDialog.tsx`                 | 违反确认对话框                                         |
 | `src/components/rsip/RSIPTaskLinkPanel.tsx`                   | RSIP-任务联动管理面板                                  |
 | `src/components/rsip/RSIPInsightsPanel.tsx`                   | 分析与推荐面板                                         |
@@ -464,88 +472,52 @@ await handleImportChains(importedChains, {
 
 ## 严格模式 UI 组件
 
-### RSIPModeSwitch - 模式切换
+国策树页（`RSIPTreeTab`）在严格模式下的结构：
 
-切换自由/严格模式的组件：
+1. **模式切换**（`RSIPModeSwitch`）：按钮旁直接写明当前模式的含义和
+   「已连续 N 天打开国策树」。切到自由模式会先弹出确认。
+2. **每日打开记录**：进入国策树页即自动记录当天打开（每天一次），
+   不再需要用户点「打卡」。
+3. **画布**（`RSIPCanvasContainer` → `RSIPNodeCard`）：每张卡片显示
+   阶段、距升级天数，以及当天状态——未记录时是「做到了」按钮，
+   已记录时显示「今天已做到」或「今天已违反」。
+4. **今天的国策**（`RSIPTodayList`）：只列出今天还没记录的定式，每行写明
+   进度、违反会移除多少条定式（或被强化层吸收），并提供「今天做到了」
+   「违反」，内化后的定式还有「强化 +1」。全部记录完显示完成提示。
+
+国策树为空时，页面顶部显示 `RSIPIntroCard`：三步说明加上拆分模板，
+点模板会展开「把大目标拆成几条小国策」并填好草稿。
 
 ```tsx
 <RSIPModeSwitch
   mode={isStrictMode ? 'strict' : 'free'}
-  onModeChange={(mode) => {
-    saveMeta({ ...meta, allowMultiplePerDay: mode === 'free' });
-  }}
+  onModeChange={handleModeChange}
+  openStreak={meta.treeOpenStreak}
 />
-```
 
-### RSIPPhaseBadge - 稳态徽章
+<RSIPPhaseProgress node={node} now={new Date()} />
+// 显示: 再连续做到 4 天升为「稳定」 · 已连续 3 天
 
-显示定式的稳态阶段：
-
-```tsx
-<RSIPPhaseBadge phase="E1" size="md" />
-// 显示: 🌿 E1 稳定
-```
-
-### RSIPPhaseProgress - 稳态进度条
-
-显示距离下一阶段的进度：
-
-```tsx
-<RSIPPhaseProgress phase="E0" consecutiveDays={5} />
-// 显示: → E1  5/7 天
-```
-
-### RSIPConstraintIndicator - 约束力指标
-
-显示子节点数量和失败代价：
-
-```tsx
-<RSIPConstraintIndicator descendantCount={4} failureCost={15} />
-// 显示: 🌿 4 子节点  ⚠️ 代价 15
-```
-
-### RSIPStrictModeCard - 严格模式卡片
-
-完整的定式卡片，包含所有严格模式功能：
-
-```tsx
-<RSIPStrictModeCard
-  node={node}
-  descendantCount={4}
-  failureCost={15}
-  onMarkExecuted={() => markExecuted(node.id, nodes)}
-  onMarkViolated={() => setViolationDialogNode(node)}
+<RSIPTodayList
+  nodes={nodes}
+  groups={groups}
+  now={new Date()}
+  onMarkExecuted={(id) => handleMarkExecuted(id)}
+  onMarkViolated={(node) => openViolationDialog(node)}
+  onReinforce={(id) => onReinforceNode(id, nodes, 1)}
 />
-```
-
-### RSIPDailyReminder - 每日提醒
-
-显示每日打开国策树的提醒横幅：
-
-```tsx
-{
-  !hasOpenedToday(meta) && (
-    <RSIPDailyReminder
-      treeOpenStreak={meta.treeOpenStreak}
-      onRecordOpened={() => recordTreeOpened(meta)}
-    />
-  );
-}
 ```
 
 ### RSIPViolationDialog - 违反确认对话框
 
-确认违反定式时显示的对话框：
+确认违反定式时显示的对话框，写明会移入国策库的定式和国策组的剩余违反次数。
 
-```tsx
-<RSIPViolationDialog
-  isOpen={!!violationNode}
-  node={violationNode}
-  descendants={getDescendants(nodes, violationNode.id)}
-  onConfirm={() => markViolated(violationNode.id, nodes)}
-  onCancel={() => setViolationNode(null)}
-/>
-```
+### 联动确认与新建国策组
+
+- 「国策带动任务」的联动设为需要确认时，用页面内的确认框询问
+  （`linkedTaskPrompt` / `answerLinkedTask`），不再使用 `window.confirm`。
+- 新建国策组使用 `RSIPGroupDialog`（名称、图标、允许违反次数及其含义），
+  不再使用 `window.prompt`。
 
 ---
 

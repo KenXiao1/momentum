@@ -12,6 +12,7 @@ import type {
 import type { RSIPViewProps } from '../../RSIPView.types';
 import type { SplitDraftItem } from '../rsipViewHelpers';
 import type { RSIPInsightsResult } from '../../../services/rsip-insights/rsipInsightsTypes';
+import type { RSIPFocusRequest } from '../RSIPCanvasContainer';
 
 export interface RSIPViewStateSlice {
   language: string;
@@ -53,12 +54,30 @@ export interface RSIPViewStateSlice {
   setSplitItems: Dispatch<SetStateAction<SplitDraftItem[]>>;
   splitTemplateKeys: string[];
   splitTemplates: Record<string, { goal: string; items: SplitDraftItem[] }>;
+  /** Clears the create form after an add, keeping the selected parent. */
+  resetCreateDraft: () => void;
+  /** The node the canvas should bring into view, such as one just created. */
+  focusRequest: RSIPFocusRequest | null;
+  requestFocus: (nodeId: string) => void;
+}
+
+/** What the new-group form collects. */
+export interface RSIPGroupDraft {
+  title: string;
+  faultTolerance: number;
+  emoji?: string;
+}
+
+/** A linked task waiting for the user's go-ahead after an execution. */
+export interface RSIPLinkedTaskPrompt {
+  chainName: string;
+  effect: RSIPTaskLink['effect'];
 }
 
 export interface RSIPViewActionSlice {
   handleModeChange: (mode: RSIPMode) => Promise<void>;
   handleRecordTreeOpened: () => Promise<void>;
-  handleCreateGroup: () => Promise<void>;
+  handleCreateGroup: (input: RSIPGroupDraft) => Promise<void>;
   handleAddSingle: () => Promise<void>;
   handleApplySplitTemplate: (templateKey: string) => void;
   handleAddSplitRow: () => void;
@@ -87,6 +106,8 @@ export interface RSIPViewActionSlice {
   closeViolationDialog: () => void;
   onSaveNodes: RSIPViewProps['onSaveNodes'];
   onReinforceNode: RSIPViewProps['onReinforceNode'];
+  linkedTaskPrompt: RSIPLinkedTaskPrompt | null;
+  answerLinkedTask: (accepted: boolean) => void;
 }
 
 export interface UseRSIPViewInteractionActionsParams {

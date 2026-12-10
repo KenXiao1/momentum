@@ -1,5 +1,5 @@
 import { createTranslator } from '../../../../i18n/translate';
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RSIPMeta, RSIPNode } from '../../../../types';
 import { useRSIPViewState } from '../useRSIPViewState';
@@ -61,5 +61,48 @@ describe('useRSIPViewState daily creation limit', () => {
 
     expect(oldOnly.result.current.canAddToday).toBe(true);
     expect(freshMeta.result.current.canAddToday).toBe(false);
+  });
+});
+
+describe('useRSIPViewState create draft', () => {
+  it('resets every create field after an add except the chosen parent', () => {
+    const { result } = renderState([], { allowMultiplePerDay: true });
+
+    act(() => {
+      result.current.setSelectedParentId('parent-1');
+      result.current.setSelectedGroupId('group-1');
+      result.current.setTitle('Title');
+      result.current.setRule('Rule');
+      result.current.setCreateUseTimer(true);
+      result.current.setCreateTimerMinutes(45);
+      result.current.setCreateType('habit');
+      result.current.setCreateEmoji('🔄');
+      result.current.setCreateIsPassive(true);
+    });
+    act(() => result.current.resetCreateDraft());
+
+    expect(result.current).toMatchObject({
+      selectedParentId: 'parent-1',
+      selectedGroupId: undefined,
+      title: '',
+      rule: '',
+      createUseTimer: false,
+      createTimerMinutes: 15,
+      createType: 'policy',
+      createEmoji: '📜',
+      createIsPassive: false,
+    });
+  });
+
+  it('issues a fresh focus request even for the same node', () => {
+    const { result } = renderState([], {});
+    expect(result.current.focusRequest).toBeNull();
+
+    act(() => result.current.requestFocus('node-1'));
+    const first = result.current.focusRequest;
+    act(() => result.current.requestFocus('node-1'));
+
+    expect(first).toEqual({ nodeId: 'node-1', nonce: 1 });
+    expect(result.current.focusRequest).toEqual({ nodeId: 'node-1', nonce: 2 });
   });
 });

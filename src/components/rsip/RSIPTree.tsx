@@ -7,10 +7,15 @@ import {
   type ReactZoomPanPinchContentRef,
 } from 'react-zoom-pan-pinch';
 import type { RSIPTreeNode } from '../../types';
+import { getDailyStatus, getPhaseOutlook } from '../../domain/rsip';
 import { RSIPNodeCard } from './RSIPNodeCard';
 import { RSIPControls } from './RSIPControls';
 
 export type RSIPConnector = { id: string; d: string; isHovered: boolean };
+
+function isZoomModifierPressed(keys: string[]): boolean {
+  return keys.includes('Control') || keys.includes('Meta');
+}
 
 interface RSIPTreeProps {
   tree: RSIPTreeNode[];
@@ -51,6 +56,9 @@ interface RSIPTreeProps {
   onCancelReparent: () => void;
   onSetRelationError: (next: string | null) => void;
   onMarkFailed: (nodeId: string) => void;
+  onEditNode: (nodeId: string) => void;
+  /** Strict mode: cards show today's status and a "kept it" button. */
+  onMarkExecuted?: (nodeId: string) => void;
   onStartTimer: (nodeId: string, minutes: number) => void;
   onStopTimer: (nodeId: string) => void;
   setNodeRef: (nodeId: string, el: HTMLDivElement | null) => void;
@@ -86,6 +94,8 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
   onCancelReparent,
   onSetRelationError,
   onMarkFailed,
+  onEditNode,
+  onMarkExecuted,
   onStartTimer,
   onStopTimer,
   setNodeRef,
@@ -93,6 +103,7 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
   formatMinutesLabel,
   t,
 }) => {
+  const today = new Date();
   return (
     <div ref={viewportRef} className="relative h-[60vh] min-h-[400px] w-full">
       {tree.length === 0 ? (
@@ -109,6 +120,9 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
           maxScale={2}
           limitToBounds={false}
           panning={{ excluded: ['rsip-node'] }}
+          // A plain wheel scrolls the page past the canvas; zooming needs
+          // Ctrl/⌘ (trackpad pinches arrive with ctrlKey set).
+          wheel={{ activationKeys: isZoomModifierPressed }}
           onTransform={(_, state) => onTransformed(state)}
         >
           {({ zoomIn, zoomOut }) => (
@@ -201,6 +215,19 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
                         onHoverEnd={onHoverEnd}
                         onToggleReparent={() => onToggleReparent(node.id)}
                         onMarkFailed={() => onMarkFailed(node.id)}
+                        onEdit={() => onEditNode(node.id)}
+                        daily={
+                          onMarkExecuted
+                            ? {
+                                status: getDailyStatus(node, today),
+                                phase: node.stabilityPhase ?? 'E0',
+                                remainingDays:
+                                  getPhaseOutlook(node, today)?.remainingDays ??
+                                  null,
+                                onMarkExecuted: () => onMarkExecuted(node.id),
+                              }
+                            : undefined
+                        }
                         timer={{
                           isRunning,
                           remainingMs: remaining,
@@ -264,6 +291,10 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
                   </div>
                 </div>
               )}
+
+              <p className="pointer-events-none absolute bottom-4 left-4 z-20 hidden rounded-xl bg-white/70 px-3 py-1.5 font-chinese text-xs text-gray-600 backdrop-blur-sm sm:block dark:bg-slate-900/60 dark:text-slate-300">
+                {t('rsip.rsipTree.canvasHint')}
+              </p>
 
               <RSIPControls
                 onZoomIn={() => void zoomIn()}

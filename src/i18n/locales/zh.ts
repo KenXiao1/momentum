@@ -19,42 +19,55 @@ export const zhTranslations = {
   'rsip.splitTemplate.diet.mealPrep.rule': '工作日晚间准备次日午餐。',
   'rsip.splitTemplate.diet.snackCutoff.title': '晚间零食拦截',
   'rsip.splitTemplate.diet.snackCutoff.rule': '21:00 后不摄入高糖零食。',
-  'rsip.interaction.confirmLinkedTask':
-    '国策已执行，是否联动任务「{targetChainName}」？',
   'rsip.interaction.toleranceRemaining':
-    '国策组「{groupTitle}」仍有容错余量，本次违反不会导致整组崩溃。',
+    '国策组「{groupTitle}」还能承受这次违反，组里其他国策不受影响。',
   'rsip.interaction.toleranceExhausted':
-    '国策组「{groupTitle}」容错已耗尽，本次违反会触发整组崩溃。',
+    '国策组「{groupTitle}」的违反次数已用完，这次违反会让整组国策一起移入国策库。',
+  'rsip.interaction.kept': '已记下：今天做到了「{title}」。',
+  'rsip.interaction.promoted': '{icon}「{title}」升为「{phase}」了。',
+  'rsip.interaction.linkedTaskTitle': '接着处理联动的任务？',
+  'rsip.interaction.linkedTaskStart':
+    '已记为做到。这条国策联动了任务「{targetChainName}」，现在开始吗？',
+  'rsip.interaction.linkedTaskSchedule':
+    '已记为做到。这条国策联动了任务「{targetChainName}」，现在安排时间吗？',
+  'rsip.interaction.linkedTaskAccept': '好',
+  'rsip.interaction.linkedTaskDecline': '先不用',
   'rsip.rsipPolicyLibrary.status':
-    '内化进度 {progress}% · 累计执行 {days} 天 · 使用 {times} 次',
-  'rsip.rsipModeSwitch.mode': 'RSIP 模式',
-  'rsip.rsipModeSwitch.strictMode': '严格模式',
-  'rsip.rsipModeSwitch.description':
-    '启用完整的递归稳态迭代协议：定式执行追踪、稳态阶段升级、约束力可视化、每日打卡提醒。',
+    '累计做到 {days} 天（内化进度 {progress}%）· 进出国策库 {times} 次',
+  'rsip.rsipModeSwitch.mode': '模式',
   'rsip.rsipModeSwitch.free': '自由',
   'rsip.rsipModeSwitch.strict': '严格',
-  'rsip.rsipPhaseBadge.new': 'E0 新建',
-  'rsip.rsipPhaseBadge.stable': 'E1 稳定',
-  'rsip.rsipPhaseBadge.internalized': 'E2 内化',
-  'rsip.rsipConstraintIndicator.descendants': '{count} 子节点',
-  'rsip.rsipConstraintIndicator.failureCost': '代价 {cost}',
-  'rsip.rsipDailyReminder.notOpenedToday': '今日尚未查看国策树',
-  'rsip.rsipDailyReminder.streak': '连续 {days} 天打卡',
-  'rsip.rsipDailyReminder.checkInNow': '立即打卡',
-  'rsip.rsipPhaseProgress.internalized': '已内化',
-  'rsip.rsipPhaseProgress.complete': '完成',
-  'rsip.rsipPhaseProgress.days': '{days}/{threshold} 天',
+  'rsip.rsipModeSwitch.strictExplain':
+    '严格：每天最多新增 1 条，每天记录每条是否做到；连续做到会升级。',
+  'rsip.rsipModeSwitch.freeExplain':
+    '自由：随时新增，不限条数；不记录每天是否做到。',
+  'rsip.rsipModeSwitch.openStreak': '已连续 {days} 天打开国策树',
+  'rsip.rsipModeSwitch.leaveStrictTitle': '切到自由模式？',
+  'rsip.rsipModeSwitch.leaveStrictMessage':
+    '严格模式的约束来自「每天只加一条」和每天记录。切到自由模式后可以随意新增，每日记录和升级进度会隐藏，切回来后恢复显示，数据不会丢。',
+  'rsip.rsipModeSwitch.leaveStrictConfirm': '切到自由模式',
+  'rsip.rsipModeSwitch.stayStrict': '留在严格模式',
+  'rsip.rsipPhaseBadge.new': '新建',
+  'rsip.rsipPhaseBadge.stable': '稳定',
+  'rsip.rsipPhaseBadge.internalized': '内化',
+  'rsip.rsipPhaseBadge.newHint': '新建（E0）：连续做到 7 天升为「稳定」',
+  'rsip.rsipPhaseBadge.stableHint': '稳定（E1）：连续做到 21 天升为「内化」',
+  'rsip.rsipPhaseBadge.internalizedHint':
+    '内化（E2）：已经成了习惯，可以加强化层',
+  'rsip.rsipPhaseProgress.internalized': '已内化：这条已经成了习惯',
+  'rsip.rsipPhaseProgress.toNextPhase': '再连续做到 {days} 天升为「{phase}」',
+  'rsip.rsipPhaseProgress.streak': '已连续 {days} 天',
+  'rsip.rsipPhaseProgress.label': '升级进度',
   'rsip.rsipViolationDialog.reinforcementWarning':
-    '当前节点有强化层，违反后将先扣除 1 层（+{currentLevel} -> +{nextLevel}）。',
+    '这条国策有强化层，这次违反只扣掉 1 层（+{currentLevel} → +{nextLevel}），国策本身保留。',
   'rsip.rsipViolationDialog.removalWarning':
-    '将删除 {count} 个节点（当前节点及其子孙）。',
+    '这条国策和下面列出的 {count} 条会一起移出国策树，存入国策库。之后可以在国策库恢复，但稳定阶段和连续天数会从零开始。',
+  'rsip.rsipViolationDialog.removalWarningSingle':
+    '这条国策会移出国策树，存入国策库。之后可以在国策库恢复，但稳定阶段和连续天数会从零开始。',
   'rsip.rsipRunHistory.collapseNodeTitle': '（{title}）',
   'rsip.rsipRunHistory.durationDays': '{days} 天',
   'rsip.rsipRunHistory.runNumber': '第 {number} 轮',
-  'rsip.rsipRunHistory.runSummary': '持续 {days} 天 · 峰值节点 {count}',
-  'rsip.rsipStrictModeCard.reinforce': '强化 +1',
-  'rsip.rsipStrictModeCard.executed': '已执行',
-  'rsip.rsipStrictModeCard.violated': '已违反',
+  'rsip.rsipRunHistory.runSummary': '持续 {days} 天 · 最多 {count} 条国策',
   'errors.detail.databaseReadOnly':
     '数据库处于只读模式，写入被拒绝（可能是 Supabase 免费额度/磁盘空间/项目状态导致）。请到 Supabase Dashboard 检查用量与项目状态。',
   'errors.detail.network':
@@ -71,47 +84,47 @@ export const zhTranslations = {
     'Supabase 项目可能处于暂停/唤醒中，请等待片刻再试。',
   'errors.detail.code': '错误码: {code}',
 
-  'rsipInsights.recommendations.grouping.title': '建立国策组并配置容错',
+  'rsipInsights.recommendations.grouping.title': '把相关的国策分成组',
   'rsipInsights.recommendations.grouping.rationale':
-    '节点多且未分组时，级联风险难以控制。',
+    '国策多又没分组时，一次违反可能连带移除比预想更多的国策。',
   'rsipInsights.recommendations.grouping.createGroups':
     '先为相关分支建立 1-2 个国策组。',
   'rsipInsights.recommendations.grouping.faultTolerance':
-    '每组先从容错 = 1 开始。',
+    '每组先允许违反 1 次。',
   'rsipInsights.recommendations.grouping.relatedNodes':
-    '将高度相关的节点放入同一组。',
-  'rsipInsights.recommendations.reinforcement.title': '强化稳定 E2 节点',
+    '把互相依赖的国策放进同一组。',
+  'rsipInsights.recommendations.reinforcement.title': '给已内化的国策加强化层',
   'rsipInsights.recommendations.reinforcement.rationale':
-    '稳定但未强化的节点，通过少量投入即可显著提高抗回滚能力。',
+    '有了强化层，以后违反只扣一层，国策不会被移除。',
   'rsipInsights.recommendations.reinforcement.prioritizeNodes':
-    '优先强化这些节点：{nodes}',
+    '先强化这些：{nodes}',
   'rsipInsights.recommendations.reinforcement.weeklyLevel':
-    '每成功执行一周增加 1 层强化。',
-  'rsipInsights.recommendations.passive.title': '增加被动护栏',
+    '每连续做到一周，加 1 层强化。',
+  'rsipInsights.recommendations.passive.title': '让环境替你守住一部分',
   'rsipInsights.recommendations.passive.rationale':
-    '近期存在违约且被动国策覆盖率偏低，环境护栏可以降低摩擦。',
+    '最近有违反，而被动国策很少。被动国策靠环境自动做到（比如定时勿扰、手机放客厅），不消耗意志力。',
   'rsipInsights.recommendations.passive.unstableBranches':
-    '每条不稳定分支至少增加 1 条被动国策。',
+    '在经常违反的那条分支下，至少加 1 条被动国策。',
   'rsipInsights.recommendations.passive.preferAutomation':
-    '优先使用自动化/环境改造，降低意志力负担。',
+    '优先改设置、改环境，而不是靠硬撑。',
   'rsipInsights.recommendations.passive.markNodes':
-    '显式标记被动节点，便于追踪。',
-  'rsipInsights.recommendations.automation.title': '启用 RSIP-任务流程联动',
+    '给这类国策打开「被动国策」开关，方便追踪。',
+  'rsipInsights.recommendations.automation.title': '把任务和国策联动起来',
   'rsipInsights.recommendations.automation.rationale':
-    '当前未检测到活动链接，事件驱动同步可提升一致性与执行效率。',
+    '目前还没有联动。联动可以在你完成任务时自动记录国策。',
   'rsipInsights.recommendations.automation.startWithTaskCompleted':
-    '先配置 task_completed -> mark_rsip_executed。',
+    '先设置：任务完成时，把对应的国策记为做到。',
   'rsipInsights.recommendations.automation.addPromptStartChain':
-    '关键任务再加 rsip_mark_executed -> prompt_start_chain。',
+    '关键任务再加：国策记为做到时，提示开始任务。',
   'rsipInsights.recommendations.automation.keepConfirmMode':
-    'RSIP->任务侧初期保持 confirm 模式。',
-  'rsipInsights.recommendations.rebuild.title': '使用国策库辅助重建',
+    '一开始让「国策带动任务」的联动先问你再执行。',
+  'rsipInsights.recommendations.rebuild.title': '从国策库重建',
   'rsipInsights.recommendations.rebuild.rationale':
-    '轮次趋势下滑，优先恢复已验证国策，而不是只新增新国策。',
+    '最近几轮越来越短。先把以前做到过的国策恢复回来，而不是只加新的。',
   'rsipInsights.recommendations.rebuild.restoreLibraryEntries':
-    '从国策库恢复 1-2 条高内化条目。',
+    '从国策库恢复 1–2 条累计做到天数最多的国策。',
   'rsipInsights.recommendations.rebuild.limitNewHighRiskPolicies':
-    '本周避免引入超过 1 条新的高风险国策。',
+    '这周最多加 1 条难做到的新国策。',
   'rsipInsights.recommendations.fallback.sleep':
     '替代方案：先固定起床时间，再逐步提前入睡。',
   'rsipInsights.recommendations.fallback.exercise':
@@ -120,27 +133,26 @@ export const zhTranslations = {
     '替代方案：每天先替换 1 个高糖项目。',
   'rsipInsights.recommendations.fallback.default':
     '替代方案：先降级为 10 分钟版本，持续 7 天。',
-  'rsipInsights.recommendations.ruralFirst.title':
-    '农村包围城市重启：先稳住低成本国策',
+  'rsipInsights.recommendations.ruralFirst.title': '从容易的国策重新开始',
   'rsipInsights.recommendations.ruralFirst.rationale':
-    '近期违约/崩溃表明高成本中心节点不稳定，应从低成本、高成功率的边缘国策重建。',
+    '近期的违反和结束的轮次说明，难度大、位置关键的国策没守住。先从违反损失小、通常能做到的国策重建（「农村包围城市」）。',
   'rsipInsights.recommendations.ruralFirst.freezeNodes':
-    '临时冻结高风险节点：{nodes}',
+    '暂时搁置这些风险高的国策：{nodes}',
   'rsipInsights.recommendations.ruralFirst.freezeUnstablePolicy':
-    '先冻结 1 个不稳定核心国策 3-7 天。',
+    '把 1 条总是违反的难国策暂停 3–7 天。',
   'rsipInsights.recommendations.ruralFirst.prioritizeCandidates':
-    '优先推进这些低成本候选：{nodes}',
+    '先稳住这些：{nodes}',
   'rsipInsights.recommendations.ruralFirst.promoteLowCostPolicies':
-    '优先推进 2-3 个 failure cost <= 2.5 的低成本国策。',
-  'rsipInsights.recommendations.split.title': '拆分高风险国策：{title}',
+    '集中精力做 2–3 条违反损失小的国策。',
+  'rsipInsights.recommendations.split.title': '把「{title}」拆小',
   'rsipInsights.recommendations.split.rationale':
-    '高失败成本叠加高违约频率，说明该国策粒度过大。',
+    '这条违反代价高、又经常违反，说明它可能太大了。',
   'rsipInsights.recommendations.split.microPolicies':
-    '使用拆分流程拆成 3-5 条微国策。',
+    '用「把大目标拆成几条小国策」拆成 3–5 条小国策。',
   'rsipInsights.recommendations.split.passiveGuardrail':
-    '至少包含 1 条被动护栏型国策。',
+    '其中至少包含 1 条被动国策。',
   'rsipInsights.recommendations.split.executionTime':
-    '确保每条子国策能在 10-20 分钟内执行。',
+    '每条小国策最多花 10–20 分钟。',
   'rsipInsights.listSeparator': '、',
   'chainEditor.presets.trigger.headphones': '戴上降噪耳机',
   'chainEditor.presets.trigger.ide': '打开编程软件',
@@ -532,12 +544,21 @@ export const zhTranslations = {
   'importUnitsModal.move': '移动模式',
   'notificationToggle.systemNotifications': '系统通知',
   'notificationToggle.toggleSystemNotifications': '切换系统通知',
-  'rsipView.rsipPolicyTree': '国策树 · RSIP',
-  'rsipView.rsipProcessCollaboration': 'RSIP 流程协同',
+  'rsipView.rsipPolicyTree': '国策树',
+  'rsipView.rsipProcessCollaboration':
+    '每天给自己加一条小规则。做到了，它会逐步升级；没做到，它和挂在下面的规则一起移入国策库。',
   'rsipView.tree': '国策树',
   'rsipView.library': '国策库',
   'rsipView.runs': '轮次历史',
   'rsipView.insights': '高级分析',
+  'rsip.rsipIntroCard.heading': '国策树怎么用',
+  'rsip.rsipIntroCard.stepWrite':
+    '写一条今天就能做到的具体规则，比如「22:30 后手机只留闹钟」。依赖别的规则才成立的，挂在那条下面。',
+  'rsip.rsipIntroCard.stepKeep':
+    '每天回来标记「做到了」。连续 7 天升为「稳定」，连续 21 天升为「内化」。',
+  'rsip.rsipIntroCard.stepBreak':
+    '没做到就记为违反：这条和挂在下面的规则一起移入国策库，可以从那里恢复、重新开始。',
+  'rsip.rsipIntroCard.startFromTemplate': '从模板开始：',
   'ruleItem.pauseOnly': '仅暂停',
   'ruleItem.earlyCompletionOnly': '仅提前完成',
   'ruleItem.neverUsed': '从未使用',
@@ -745,9 +766,9 @@ export const zhTranslations = {
   'chainEditor.chainEditorActions.createChain': '创建链条',
   'chainEditor.chainEditorActions.saveAsCopy': '另存为副本',
   'chainEditor.chainEditorView.rsipIntegration': 'RSIP 流程联动',
-  'chainEditor.chainEditorView.taskSideRsipLinks': '任务侧 RSIP 联动',
+  'chainEditor.chainEditorView.taskSideRsipLinks': '联动的国策',
   'chainEditor.chainEditorView.configureLinksForThisTaskDirectlyInTheEditor':
-    '可在编辑器中直接为该任务配置联动。冲突采用最后写入生效（LWW）。',
+    '把这个任务和国策树里的国策联动起来，比如完成任务时把某条国策记为做到。',
   'chainEditor.chainEditorView.saveThisTaskFirstThenConfigureRsipLinksHere':
     '请先保存任务，再在这里配置 RSIP 联动。',
   'chainEditor.auxiliaryChainSettingsSection.auxiliaryBooking': '辅助链设置',
@@ -1094,19 +1115,13 @@ export const zhTranslations = {
   'rsip.rsipCanvasView.stopTimer': '停止计时',
   'rsip.rsipCanvasView.stopTheTimer': '确定要停止计时吗？',
   'rsip.rsipCanvasView.stop': '停止',
-  'rsip.rsipCanvasView.confirmRollback': '确认回溯',
-  'rsip.rsipCanvasView.childNode': '个子节点',
-  'rsip.rsipCanvasView.childNodes': '个子节点',
-  'rsip.rsipCanvasView.markedAsFailedThisWillDeleteConfirmActionNodeTitle':
-    '判定失败：将删除「{confirmActionNodeTitle}」及其 {confirmActionDescendants} {childNodesLabel}。确认回溯？',
-  'rsip.rsipCanvasView.rollBack': '回溯',
   'rsip.rsipControls.zoomIn': '放大',
   'rsip.rsipControls.zoomOut': '缩小',
   'rsip.rsipControls.fitToContent': '适应内容',
   'rsip.rsipFilters.filterByType': '按类型筛选：',
   'rsip.rsipFilters.clear': '清除',
-  'rsip.rsipForm.parentOptionalEmptyNewBranch': '父节点（可空，表示新分支）',
-  'rsip.rsipForm.noParentCreateNewRoot': '（无父节点，建立新根）',
+  'rsip.rsipForm.parentOptionalEmptyNewBranch': '挂在哪条国策下（可不选）',
+  'rsip.rsipForm.noParentCreateNewRoot': '不挂，放在顶层',
   'rsip.rsipForm.policyTitle': '国策标题',
   'rsip.rsipForm.eGStartShoweringWithin15MinutesOfGettingHome':
     '例如：进门5分钟内开始洗澡',
@@ -1115,19 +1130,29 @@ export const zhTranslations = {
     '例如：回家即启动15分钟计时，计时内进浴室',
   'rsip.rsipForm.enableTimer': '启用计时',
   'rsip.rsipForm.timerMinutes': '计时分钟数',
-  'rsip.rsipForm.nodeType': '节点类型',
+  'rsip.rsipForm.nodeType': '类型',
   'rsip.rsipForm.policyGroup': '所属国策组',
   'rsip.rsipForm.noGroup': '不分组',
-  'rsip.rsipForm.tolerance': '容错',
   'rsip.rsipForm.newGroup': '新建组',
   'rsip.rsipForm.passivePolicy': '被动国策',
+  'rsip.rsipForm.moreSettings': '更多设置：计时、被动、类型、分组',
+  'rsip.rsipForm.summaryTimer': '计时 {minutes} 分钟',
+  'rsip.rsipForm.timerHint':
+    '在卡片上加一个计时按钮，适合「回家 15 分钟内……」这类规则。',
+  'rsip.rsipForm.passiveHint':
+    '靠环境自动做到、不用每天刻意坚持的规则，比如「手机 22:30 自动勿扰」。',
+  'rsip.rsipForm.typeHint': '只影响图标和颜色，可以用来筛选国策树。',
+  'rsip.rsipForm.groupHint':
+    '可不选。同组国策共用违反次数，超过后整组移入国策库。',
+  'rsip.rsipForm.groupOption': '{title}（还可违反 {remaining} 次）',
   'rsip.rsipForm.multiplePerDayIsEnabledYouCanAddMore':
-    '已开启“一天可多条”。今日可继续新增。',
-  'rsip.rsipForm.addAtMostOnePolicyPerDay': '每天最多新增一个国策。',
-  'rsip.rsipForm.youCanAddToday': '今日可新增。',
-  'rsip.rsipForm.alreadyAddedTodayTryAgainTomorrow': '今日已新增，明日继续。',
+    '自由模式：可以继续新增。',
+  'rsip.rsipForm.addAtMostOnePolicyPerDay': '严格模式：每天最多新增一条。',
+  'rsip.rsipForm.youCanAddToday': '今天还可以加一条。',
+  'rsip.rsipForm.alreadyAddedTodayTryAgainTomorrow':
+    '今天已经加过了，明天再来。',
   'rsip.rsipForm.addPolicy': '新增国策',
-  'rsip.rsipinsightsPanel.nA': '无数据',
+  'rsip.rsipinsightsPanel.nA': '—',
   'rsip.rsipinsightsPanel.up': '上升',
   'rsip.rsipinsightsPanel.down': '下降',
   'rsip.rsipinsightsPanel.flat': '持平',
@@ -1135,122 +1160,209 @@ export const zhTranslations = {
   'rsip.rsipinsightsPanel.high': '高',
   'rsip.rsipinsightsPanel.medium': '中',
   'rsip.rsipinsightsPanel.low': '低',
-  'rsip.rsipinsightsPanel.activePolicies': '活跃国策数',
-  'rsip.rsipinsightsPanel.14dSuccessRate': '近14天成功率',
-  'rsip.rsipinsightsPanel.passiveCoverage': '被动覆盖率',
-  'rsip.rsipinsightsPanel.reinforcementCoverage': '强化覆盖率',
-  'rsip.rsipinsightsPanel.maxNodeTrend': '节点规模趋势',
-  'rsip.rsipinsightsPanel.runDurationTrend': '轮次时长趋势',
-  'rsip.rsipinsightsPanel.collapsesIn14Days': '近14天崩溃次数',
-  'rsip.rsipinsightsPanel.ruralFirstCandidateQueue': '农村包围城市候选队列',
+  'rsip.rsipinsightsPanel.activePolicies': '树上的国策',
+  'rsip.rsipinsightsPanel.14dSuccessRate': '近 14 天做到率',
+  'rsip.rsipinsightsPanel.successCounts': '做到 {kept} 次 · 违反 {broken} 次',
+  'rsip.rsipinsightsPanel.noRecords': '近 14 天还没有记录',
+  'rsip.rsipinsightsPanel.passiveCoverage': '被动国策占比',
+  'rsip.rsipinsightsPanel.reinforcementCoverage': '有强化层的国策占比',
+  'rsip.rsipinsightsPanel.maxNodeTrend': '每轮国策数的变化',
+  'rsip.rsipinsightsPanel.runDurationTrend': '每轮持续天数的变化',
+  'rsip.rsipinsightsPanel.collapsesIn14Days': '近 14 天结束的轮数',
+  'rsip.rsipinsightsPanel.ruralFirstCandidateQueue': '适合先稳住的国策',
+  'rsip.rsipinsightsPanel.ruralFirstExplain':
+    '违反了损失小、又很少违反的国策。先把它们稳住，再去挑战难的（「农村包围城市」）。',
   'rsip.rsipinsightsPanel.noLowCostCandidatesDetectedYet':
-    '暂未检测到低成本候选。',
-  'rsip.rsipinsightsPanel.failureCost': '失败成本',
-  'rsip.rsipinsightsPanel.violationRate': '违约率',
-  'rsip.rsipinsightsPanel.recommendationAssistant': '推荐助手',
+    '暂时还没有，继续每天标记就会出现。',
+  'rsip.rsipinsightsPanel.recommendationAssistant': '建议',
   'rsip.rsipinsightsPanel.noRecommendationYetContinueExecutionToCollectMoreSignal':
-    '暂时没有建议，继续执行以积累更多信号。',
-  'rsip.rsipNodeCard.cancelReparent': '取消更改继承',
-  'rsip.rsipNodeCard.changeParent': '更改继承关系',
-  'rsip.rsipNodeCard.markAsFailedDeleteThisNodeAndAllDescendants':
-    '判定失败（删除此节点及其所有子节点）',
+    '暂时没有建议，继续每天标记后会出现。',
+  'rsip.rsipNodeCard.cancelReparent': '取消移动',
+  'rsip.rsipNodeCard.changeParent': '移到其他国策下',
+  'rsip.rsipNodeCard.edit': '编辑',
+  'rsip.rsipNodeCard.editHint': '修改内容、计时或类型；建错了也可以在这里删除',
+  'rsip.rsipNodeCard.violate': '违反',
+  'rsip.rsipNodeCard.violateHint':
+    '没做到：记为违反（这条及下面的分支移入国策库）',
+  'rsip.rsipNodeCard.daysToNext': '再 {days} 天升级',
+  'rsip.rsipNodeCard.kept': '做到了',
+  'rsip.rsipNodeCard.keptHint': '记下今天做到了这条',
+  'rsip.rsipNodeCard.keptToday': '今天已做到',
+  'rsip.rsipNodeCard.violatedToday': '今天已违反',
+  'rsip.rsipTodayList.heading': '今天的国策',
+  'rsip.rsipTodayList.summary': '还有 {pending} 条没标记 · 已做到 {kept} 条',
+  'rsip.rsipTodayList.allDone': '今天的国策都标记完了，明天再来。',
+  'rsip.rsipTodayList.kept': '今天做到了',
+  'rsip.rsipTodayList.violationAbsorbed':
+    '有 {level} 层强化：违反只扣 1 层，国策保留。',
+  'rsip.rsipTodayList.violationRemovesBranch':
+    '违反会移除这条和另外 {count} 条国策。',
+  'rsip.rsipTodayList.violationRemovesOne': '违反会移除这条国策。',
+  'rsip.rsipTodayList.reinforce': '强化 +1',
+  'rsip.rsipTodayList.reinforcementHint':
+    '强化层：违反时先扣一层强化，国策不会被移除。',
   'rsip.rsipPolicyLibrary.policyLibrary': '国策库',
   'rsip.rsipPolicyLibrary.noArchivedPoliciesYetRemovedNodesWillBeStored':
-    '暂无归档国策。违反后删除的节点会保留在这里，可随时恢复。',
+    '国策库还是空的。被违反移除的国策会存到这里，随时可以恢复。',
   'rsip.rsipPolicyLibrary.archivedEntriesPreserveInternalizationProgressAndCanBeRestored':
-    '归档条目会保留内化进度，恢复时可选择挂接到任意父节点。',
-  'rsip.rsipPolicyLibrary.restoreAsNewRoot': '恢复为新根节点',
+    '被违反移除的国策。恢复后从「新建」重新开始，累计做到的天数会保留。',
+  'rsip.rsipPolicyLibrary.restoreAsNewRoot': '顶层',
+  'rsip.rsipPolicyLibrary.restoreTo': '恢复到',
+  'rsip.rsipPolicyLibrary.restored': '已恢复「{title}」，从「新建」重新开始。',
   'rsip.rsipRunHistory.runHistory': '轮次历史',
   'rsip.rsipRunHistory.noCollapseRecordsYetSignificantRollbacksWillBeRecorded':
-    '暂无崩溃轮次记录。出现重大回滚后会在这里沉淀历史数据。',
+    '还没有结束过的轮次。',
+  'rsip.rsipRunHistory.explain':
+    '一轮从开始建树算起，到「违反一条顶层国策」「国策组超过允许的违反次数」或「国策树被清空」时结束。违反挂在别的国策下面的国策，不会结束这一轮。',
+  'rsip.rsipRunHistory.current': '第 {number} 轮进行中 · 第 {days} 天',
   'rsip.rsipRunHistory.totalRuns': '总轮次',
   'rsip.rsipRunHistory.longestDuration': '最长持续',
-  'rsip.rsipRunHistory.avgPeakNodes': '平均峰值节点',
+  'rsip.rsipRunHistory.avgPeakNodes': '每轮最多国策数（平均）',
   'rsip.rsipRunHistory.inProgress': '进行中',
-  'rsip.rsipRunHistory.collapseReason': '崩溃原因：',
+  'rsip.rsipRunHistory.collapseReason': '结束原因：',
   'rsip.rsipSplitModeSection.sleepTemplate': '作息模板',
   'rsip.rsipSplitModeSection.exerciseTemplate': '运动模板',
   'rsip.rsipSplitModeSection.dietTemplate': '饮食模板',
-  'rsip.rsipSplitModeSection.splitModeShatterOversizedPolicies':
-    '拆分模式（零散牛皮糖）',
-  'rsip.rsipSplitModeSection.enable': '启用',
+  'rsip.rsipSplitModeSection.heading': '把大目标拆成几条小国策',
+  'rsip.rsipSplitModeSection.explain':
+    '从模板开始，或者自己写。每一条都应该是当天就能做完的具体动作。',
+  'rsip.rsipSplitModeSection.templates': '模板：',
+  'rsip.rsipSplitModeSection.goalLabel': '目标',
+  'rsip.rsipSplitModeSection.rowTitleLabel': '第 {number} 条的标题',
+  'rsip.rsipSplitModeSection.rowRuleLabel': '第 {number} 条的规则',
+  'rsip.rsipSplitModeSection.removeRow': '移除第 {number} 条',
+  'rsip.rsipSplitModeSection.goesUnder':
+    '这些国策会挂在上方表单选中的「{title}」下面。',
+  'rsip.rsipSplitModeSection.goesTopLevel':
+    '这些国策会放在顶层。想挂在某条国策下面，请在上方表单选择上级国策。',
+  'rsip.rsipSplitModeSection.strictKeepOne':
+    '严格模式每天只能新增一条。先留下一条，其余的之后每天加一条。',
+  'rsip.rsipSplitModeSection.addThese': '添加到国策树（{count} 条）',
   'rsip.rsipSplitModeSection.goalEGSleepEarlyAndWakeEarly':
     '目标，例如：早睡早起',
   'rsip.rsipSplitModeSection.addSubPolicy': '新增子国策',
   'rsip.rsipSplitModeSection.subPolicyTitle': '子国策标题',
   'rsip.rsipSplitModeSection.subPolicyRule': '子国策规则',
   'rsip.rsipSplitModeSection.passive': '被动',
-  'rsip.rsipSplitModeSection.createSplitPolicies': '批量创建拆分国策',
   'rsip.rsipTaskLinkConfirmationDialog.confirmTaskIntegration': '确认任务联动',
   'rsip.rsipTaskLinkConfirmationDialog.markPolicyNodeTitleAsViolatedThisMay':
-    '是否将国策「{nodeTitle}」标记为已违反？这可能移除节点及其子节点，并消耗国策组容错。',
+    '要记下违反了国策「{nodeTitle}」吗？这条和下面的国策可能会移入国策库，也会用掉国策组的违反次数。',
   'rsip.rsipTaskLinkConfirmationDialog.markPolicyNodeTitleAsExecutedToday':
-    '是否将国策「{nodeTitle}」标记为今日已执行？',
+    '要把国策「{nodeTitle}」记为今天做到了吗？',
   'rsip.rsipTaskLinkConfirmationDialog.confirm': '确认联动',
-  'rsip.rsipTaskLinkPanel.rsipTaskIntegration': 'RSIP × 任务流程协同',
+  'rsip.rsipTaskLinkPanel.rsipTaskIntegration': '任务与国策联动',
   'rsip.rsipTaskLinkPanel.taskEventsCanAutoUpdateRsipRsipTaskActionsDefaultTo':
-    '任务事件可自动更新 RSIP；RSIP -> 任务动作默认需确认。冲突采用最后写入生效（LWW）。',
-  'rsip.rsipTaskLinkPanel.taskRsip': '任务 -> RSIP',
-  'rsip.rsipTaskLinkPanel.rsipTask': 'RSIP -> 任务',
+    '让任务和国策互相带动。比如完成某个专注任务时，自动把对应的国策记为做到。',
+  'rsip.rsipTaskLinkPanel.taskRsip': '任务带动国策',
+  'rsip.rsipTaskLinkPanel.rsipTask': '国策带动任务',
+  'rsip.rsipTaskLinkPanel.direction': '由哪一方触发',
+  'rsip.rsipTaskLinkPanel.needsTasks':
+    '有了任务之后，可以在这里设置「完成任务时自动把某条国策记为做到」。',
+  'rsip.rsipTaskLinkPanel.needsPolicies':
+    '先添加一条国策，之后可以在这里把它和任务联动起来。',
   'rsip.rsipTree.noPoliciesYetAddOneFromTheFormAbove':
     '尚无国策，先从上方表单添加一个吧。',
   'rsip.rsipTree.cannotChooseThisNodeAsParentWouldCreateA':
-    '不能选择该节点作为父节点（会形成循环）。',
-  'rsip.rsipTree.selectANewParent': '选择新的父节点',
+    '不能挂到它自己下面的国策上。',
+  'rsip.rsipTree.selectANewParent': '选择挂到哪里',
   'rsip.rsipTree.moving': '正在移动：',
   'rsip.rsipTree.tapANodeToSetAsParentOr':
-    '。点击目标节点作为父节点，或设为根。',
-  'rsip.rsipTree.makeRoot': '设为根',
-  'rsip.rsipTreeTab.policyExecutionTracking': '定式执行追踪',
+    '。点一条国策把它挂到下面，或者放到顶层。',
+  'rsip.rsipTree.makeRoot': '放到顶层',
+  'rsip.rsipTree.canvasHint': '拖动平移 · 按住 Ctrl/⌘ 滚动或双指捏合缩放',
+  'rsip.rsipNodeEditDialog.title': '编辑国策',
+  'rsip.rsipNodeEditDialog.save': '保存',
+  'rsip.rsipNodeEditDialog.close': '关闭',
+  'rsip.rsipNodeEditDialog.required': '标题和规则都不能为空。',
+  'rsip.rsipNodeEditDialog.ruleChangeResets':
+    '严格模式：改了规则就算新的承诺。保存后这条国策回到「新建」阶段，连续天数和强化层清零。',
+  'rsip.rsipNodeEditDialog.saveFailed': '保存失败，请重试。',
+  'rsip.rsipNodeEditDialog.mistakeHeading': '建错了？',
+  'rsip.rsipNodeEditDialog.mistakeExplain':
+    '删除会直接移除这条国策，不记为违反，也不进入国策库。如果是没做到，请用卡片上的「违反」。',
+  'rsip.rsipNodeEditDialog.delete': '删除这条国策',
+  'rsip.rsipNodeEditDialog.confirmDeleteSingle':
+    '确定永久删除「{title}」吗？此操作无法撤销。',
+  'rsip.rsipNodeEditDialog.confirmDeleteWithChildren':
+    '确定永久删除「{title}」及下面的 {count} 条国策吗？此操作无法撤销。',
+  'rsip.rsipNodeEditDialog.confirmDelete': '永久删除',
+  'rsip.rsipNodeEditDialog.deleteFailed': '删除失败，请重试。',
+  'rsip.rsipGroupDialog.title': '新建国策组',
+  'rsip.rsipGroupDialog.explain':
+    '把互相依赖的国策放进一组。组里可以承受一定次数的违反；超过这个次数，整组国策会一起移入国策库。',
+  'rsip.rsipGroupDialog.name': '组名',
+  'rsip.rsipGroupDialog.namePlaceholder': '例如：睡眠',
+  'rsip.rsipGroupDialog.icon': '图标',
+  'rsip.rsipGroupDialog.tolerance': '允许违反几次',
+  'rsip.rsipGroupDialog.toleranceHint':
+    '组里前 {count} 条因违反被移除时，只移除那一条；再多一条，整组都会移入国策库。',
+  'rsip.rsipGroupDialog.toleranceZero':
+    '0：组里任何一条被违反，整组都会移入国策库。',
+  'rsip.rsipGroupDialog.nameRequired': '请填写组名。',
+  'rsip.rsipGroupDialog.createFailed': '创建失败，请重试。',
+  'rsip.rsipGroupDialog.create': '创建国策组',
   'rsip.rsipViolationDialog.closeDialog': '关闭对话框',
   'rsip.rsipViolationDialog.confirmViolation': '确认违反国策',
-  'rsip.rsipViolationDialog.thisActionCannotBeUndone': '该操作不可撤销',
-  'rsip.rsipViolationDialog.impactedDescendants': '受影响的子节点：',
+  'rsip.rsipViolationDialog.recordedInStats': '这次违反会记入统计，无法撤回。',
+  'rsip.rsipViolationDialog.impactedDescendants': '一起移除的国策：',
   'rsip.rsipViolationDialog.violationReasonOptional': '违反原因（可选）',
   'rsip.rsipViolationDialog.repairHintOptional': '修复提示（可选）',
   'rsip.rsipViolationDialog.confirmViolationVariant2': '确认违反',
   'rsip.useRsipreparent.aPreviousReparentSaveIsStillInProgressTry':
-    '上一次父子关系保存仍在进行，请稍后重试。',
+    '上一次移动还在保存，请稍后再试。',
   'rsip.useRsipreparent.theNodeToMoveNoLongerExistsRefreshAnd':
-    '要移动的节点已不存在，请刷新后重试。',
+    '要移动的国策已经不在了，请刷新后重试。',
   'rsip.useRsipreparent.theSelectedParentNoLongerExistsChooseAnotherParent':
-    '所选父节点已不存在，请重新选择。',
+    '选中的国策已经不在了，请换一条。',
   'rsip.useRsipreparent.cannotSelectTheNodeItselfAsParent':
-    '不能选择自身作为父节点。',
+    '不能挂到自己下面。',
   'rsip.useRsipreparent.cannotMoveANodeUnderItsDescendant':
-    '不能把节点移动到自己的后代下面。',
+    '不能挂到它自己下面的国策上。',
   'rsip.useRsipreparent.couldNotSaveTheNewParentTryAgain':
-    '保存父子关系失败，请重试。',
+    '移动没有保存成功，请重试。',
   'rsip.useRsiptimers.timerComplete': '计时完成',
-  'rsip.useRsiptimers.rsipTimerHasEnded': 'RSIP 定式计时已结束',
+  'rsip.useRsiptimers.rsipTimerHasEnded': '国策计时结束了',
   'rsip.useRsiptimers.minutesMin': '{minutes} 分钟',
-  'rsip.useRsipviewCreationActions.enterPolicyGroupName': '请输入国策组名称',
-  'rsip.useRsipviewCreationActions.enterFaultToleranceInteger':
-    '请输入容错值（整数）',
-  'rsip.useRsipviewCreationActions.optionalInputGroupEmoji':
-    '可选：输入国策组 Emoji',
   'rsip.useRsipviewCreationActions.strictModeAllowsOneNewPolicyPerDayKeep':
     '严格模式每天最多新增一条国策，请只保留一条有效条目，或切换自由模式。',
-  'rsip.taskLink.rsipTaskLinkForm.selectRsipNode': '选择 RSIP 节点',
-  'rsip.taskLink.rsipTaskLinkForm.selectTaskGroup': '选择任务/任务组',
+  'rsip.useRsipviewCreationActions.addedOne':
+    '已新增「{title}」，已在下方国策树中标出。',
+  'rsip.useRsipviewCreationActions.addedMany':
+    '已新增 {count} 条国策，已在下方国策树中标出第一条。',
+  'rsip.taskLink.rsipTaskLinkForm.selectRsipNode': '选择国策',
+  'rsip.taskLink.rsipTaskLinkForm.selectTaskGroup': '选择任务',
   'rsip.taskLink.rsipTaskLinkForm.group': '任务组',
   'rsip.taskLink.rsipTaskLinkForm.task': '任务',
   'rsip.taskLink.rsipTaskLinkForm.addLink': '新增联动',
-  'rsip.taskLink.rsipTaskLinkList.noIntegrationLinksYet': '尚未配置任何联动。',
-  'rsip.taskLink.rsipTaskLinkList.node': '节点',
-  'rsip.taskLink.rsipTaskLinkList.target': '目标',
-  'rsip.taskLink.rsipTaskLinkList.enabled': '已启用',
-  'rsip.taskLink.rsipTaskLinkList.disabled': '已禁用',
+  'rsip.taskLink.rsipTaskLinkForm.automation': '是否先问我',
+  'rsip.taskLink.rsipTaskLinkForm.effect': '结果',
+  'rsip.taskLink.rsipTaskLinkForm.event': '时机',
+  'rsip.taskLink.rsipTaskLinkList.noIntegrationLinksYet': '还没有联动。',
+  'rsip.taskLink.rsipTaskLinkList.toggle': '启用这条联动：{sentence}',
+  'rsip.taskLink.rsipTaskLinkList.missingPolicy': '已移除的国策',
+  'rsip.taskLink.rsipTaskLinkList.missingTask': '已删除的任务',
   'rsip.taskLink.taskLinkUi.taskCompleted': '任务完成',
-  'rsip.taskLink.taskLinkUi.taskInterrupted': '任务中断',
-  'rsip.taskLink.taskLinkUi.groupCycleCompleted': '任务组周期完成',
-  'rsip.taskLink.taskLinkUi.rsipMarkedExecuted': 'RSIP 标记已执行',
-  'rsip.taskLink.taskLinkUi.markRsipExecuted': '标记国策已执行',
-  'rsip.taskLink.taskLinkUi.markRsipViolated': '标记国策已违反',
-  'rsip.taskLink.taskLinkUi.promptStartTask': '提示立即开始任务',
-  'rsip.taskLink.taskLinkUi.promptScheduleTask': '提示安排任务',
-  'rsip.taskLink.taskLinkUi.auto': '自动',
-  'rsip.taskLink.taskLinkUi.confirm': '需确认',
+  'rsip.taskLink.words.completed': '完成',
+  'rsip.taskLink.words.interrupted': '被中断',
+  'rsip.taskLink.words.cycleCompleted': '完成一整轮（任务组）',
+  'rsip.taskLink.words.policyKept': '记为做到',
+  'rsip.taskLink.words.kept': '做到',
+  'rsip.taskLink.words.broken': '违反',
+  'rsip.taskLink.words.start': '开始',
+  'rsip.taskLink.words.schedule': '安排',
+  'rsip.taskLink.words.automatically': '自动',
+  'rsip.taskLink.words.afterAsking': '先问我，再',
+  'rsip.taskLink.form.whenTask': '当任务',
+  'rsip.taskLink.form.then': '时，',
+  'rsip.taskLink.form.markPolicy': '把国策',
+  'rsip.taskLink.form.as': '记为',
+  'rsip.taskLink.form.whenPolicy': '当国策',
+  'rsip.taskLink.form.isKeptThen': '记为做到时，',
+  'rsip.taskLink.form.task': '任务',
+  'rsip.taskLink.sentence.taskToPolicy':
+    '任务「{task}」{event}时，{automation}把「{policy}」记为{effect}。',
+  'rsip.taskLink.sentence.policyToTask':
+    '「{policy}」记为做到时，{automation}{effect}任务「{task}」。',
   'ruleManager.ruleManagerViewView.loadingRules': '加载规则中...',
   'ruleManager.ruleManagerViewView.confirmDeletion': '确认删除',
   'ruleManager.ruleManagerViewView.deleteRuleDeleteConfirmationRuleName':

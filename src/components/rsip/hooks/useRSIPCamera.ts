@@ -3,6 +3,8 @@ import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import type { CanvasState } from '../../../hooks/useCanvasState';
 import type { NodePosition } from './useRSIPLayout';
 
+const NODE_WIDTH = 256;
+
 interface UseRSIPCameraParams {
   nodePositions: Record<string, NodePosition>;
   layoutNodeHeight: number;
@@ -28,6 +30,8 @@ interface UseRSIPCameraResult {
     positionY: number;
   }) => void;
   fitToContent: () => void;
+  /** Centers a laid-out node at readable zoom; false when it is not laid out. */
+  focusNode: (nodeId: string) => boolean;
 }
 
 export function useRSIPCamera({
@@ -51,7 +55,6 @@ export function useRSIPCamera({
     const entries = Object.values(nodePositions);
     if (entries.length === 0) return null;
 
-    const NODE_WIDTH = 256;
     const NODE_HEIGHT = layoutNodeHeight;
 
     let minX = Number.POSITIVE_INFINITY;
@@ -119,6 +122,32 @@ export function useRSIPCamera({
     api.setTransform(translateX, translateY, scale, 250, 'easeOut');
   }, [contentBounds, saveCanvasState]);
 
+  const focusNode = useCallback(
+    (nodeId: string) => {
+      const viewport = viewportRef.current;
+      const api = transformRef.current;
+      const position = nodePositions[nodeId];
+      if (!viewport || !api || !position) return false;
+
+      const rect = viewport.getBoundingClientRect();
+      const scale = 1;
+      const x = Number(position.style.left) || 0;
+      const y = Number(position.style.top) || 0;
+      const next: CanvasState = {
+        scale,
+        positionX: rect.width / 2 - (x + NODE_WIDTH / 2) * scale,
+        positionY: rect.height / 2 - (y + layoutNodeHeight / 2) * scale,
+      };
+      latestTransformRef.current = next;
+      saveCanvasState(next);
+      // No animation: a new node grows the canvas, and the library cancels a
+      // running animation on resize, which would strand the camera mid-way.
+      api.setTransform(next.positionX, next.positionY, scale, 0);
+      return true;
+    },
+    [layoutNodeHeight, nodePositions, saveCanvasState],
+  );
+
   useEffect(() => {
     if (didInitCameraRef.current) return;
     if (!isLoaded) return;
@@ -149,5 +178,6 @@ export function useRSIPCamera({
     contentBounds,
     handleTransformed,
     fitToContent,
+    focusNode,
   };
 }

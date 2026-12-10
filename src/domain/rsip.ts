@@ -45,6 +45,46 @@ function nextExecutionStreak(node: RSIPNode, now: Date): number {
   return (node.consecutiveExecutions ?? 0) + 1;
 }
 
+export type RSIPDailyStatus = 'executed' | 'violated' | 'pending';
+
+/** What the node has on record for the day of `now`. */
+export function getDailyStatus(node: RSIPNode, now: Date): RSIPDailyStatus {
+  if (hasExecutedToday(node, now)) return 'executed';
+  if (node.lastViolatedAt?.toDateString() === now.toDateString())
+    return 'violated';
+  return 'pending';
+}
+
+/**
+ * The streak as it stands at `now`. The stored count is only updated on the
+ * next execution, so a missed day has to be read off the last execution date.
+ */
+export function getCurrentStreak(node: RSIPNode, now: Date): number {
+  if (!node.lastExecutedAt) return 0;
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const last = node.lastExecutedAt.toDateString();
+  return last === now.toDateString() || last === yesterday.toDateString()
+    ? (node.consecutiveExecutions ?? 0)
+    : 0;
+}
+
+/** Consecutive days still needed for the next phase; null once internalized. */
+export function getPhaseOutlook(
+  node: RSIPNode,
+  now: Date,
+): { nextPhase: RSIPStabilityPhase; remainingDays: number } | null {
+  const phase = phaseOf(node);
+  if (phase === 'E2') return null;
+  return {
+    nextPhase: NEXT_PHASE[phase],
+    remainingDays: Math.max(
+      1,
+      PHASE_PROMOTION[phase] - getCurrentStreak(node, now),
+    ),
+  };
+}
+
 /** Strict mode allows one new node per day; free mode allows any number. */
 export function canCreateRSIPNodes(
   meta: RSIPMeta,
@@ -94,6 +134,39 @@ export function applyExecution(
       node.maxReinforcementLevel ?? 0,
       reinforcementLevel,
     ),
+  };
+}
+
+/** Whether the node has built up stage progress that a reset would take away. */
+export function hasStabilityProgress(node: RSIPNode): boolean {
+  return (
+    phaseOf(node) !== 'E0' ||
+    (node.consecutiveExecutions ?? 0) > 0 ||
+    (node.reinforcementLevel ?? 0) > 0
+  );
+}
+
+/**
+ * Applies an edit. In strict mode a changed rule is a new commitment, so the
+ * node starts over at E0 with no streak and no reinforcement; its history
+ * totals stay. Other edits, and every edit in free mode, keep progress.
+ */
+export function applyNodeEdit(
+  node: RSIPNode,
+  patch: Partial<RSIPNode>,
+  options: { strict: boolean; now: Date },
+): RSIPNode {
+  const edited = { ...node, ...patch };
+  const ruleChanged = edited.rule.trim() !== node.rule.trim();
+  if (!options.strict || !ruleChanged || !hasStabilityProgress(node)) {
+    return edited;
+  }
+  return {
+    ...edited,
+    stabilityPhase: 'E0',
+    phaseStartedAt: options.now,
+    consecutiveExecutions: 0,
+    reinforcementLevel: 0,
   };
 }
 

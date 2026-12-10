@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { RSIPViewProps } from './RSIPView.types';
 import { BackButton } from './BackButton';
+import { ConfirmationDialog } from './ConfirmationDialog';
 import { RSIPInsightsPanel } from './rsip/RSIPInsightsPanel';
 import { RSIPPolicyLibrary } from './rsip/RSIPPolicyLibrary';
 import { RSIPRunHistory } from './rsip/RSIPRunHistory';
@@ -94,7 +95,7 @@ export function RSIPView(props: RSIPViewProps) {
         )}
 
         {activeTab === 'history' && (
-          <RSIPRunHistory records={props.runHistory ?? []} />
+          <RSIPRunHistory records={props.runHistory ?? []} meta={model.meta} />
         )}
 
         {activeTab === 'insights' && (
@@ -111,6 +112,25 @@ export function RSIPView(props: RSIPViewProps) {
             onCancel={model.closeViolationDialog}
           />
         )}
+
+        <ConfirmationDialog
+          isOpen={model.linkedTaskPrompt !== null}
+          title={model.t('rsip.interaction.linkedTaskTitle')}
+          message={
+            model.linkedTaskPrompt?.effect === 'prompt_schedule_chain'
+              ? model.t('rsip.interaction.linkedTaskSchedule', {
+                  targetChainName: model.linkedTaskPrompt.chainName,
+                })
+              : model.t('rsip.interaction.linkedTaskStart', {
+                  targetChainName: model.linkedTaskPrompt?.chainName ?? '',
+                })
+          }
+          confirmText={model.t('rsip.interaction.linkedTaskAccept')}
+          cancelText={model.t('rsip.interaction.linkedTaskDecline')}
+          confirmButtonClass="bg-emerald-600 hover:bg-emerald-700"
+          onConfirm={() => model.answerLinkedTask(true)}
+          onCancel={() => model.answerLinkedTask(false)}
+        />
       </div>
     </div>
   );

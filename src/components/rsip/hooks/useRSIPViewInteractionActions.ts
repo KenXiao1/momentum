@@ -2,6 +2,8 @@ import { translate } from '../../../i18n/translate';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { RSIPNode, RSIPTaskLink } from '../../../types';
 import { logger } from '../../../utils/logger';
+import { toast } from '../../../utils/toast';
+import { getPhaseLabel, RSIP_PHASE_ICON } from '../rsipUi';
 import type { RSIPViewProps } from '../../RSIPView.types';
 import { calculateConstraintPower as calculateConstraintPowerRule } from '../../../domain/rsip';
 import {
@@ -9,28 +11,11 @@ import {
   getViolationDescendants,
 } from '../../../hooks/domains/rsip/viewInteractionRules';
 import type {
+  RSIPLinkedTaskPrompt,
   RSIPViewActionSlice,
   RSIPViewStateSlice,
   UseRSIPViewInteractionActionsParams,
 } from './useRSIPViewModel.types';
-
-function confirmLinkedTaskAction(params: {
-  automation: RSIPTaskLink['automation'];
-  language: string;
-  targetChainName: string;
-}) {
-  if (params.automation === 'auto') {
-    return true;
-  }
-
-  return window.confirm(
-    translate(
-      params.language.startsWith('zh') ? 'zh' : 'en',
-      'rsip.interaction.confirmLinkedTask',
-      { targetChainName: params.targetChainName },
-    ),
-  );
-}
 
 async function executeLinkedTaskEffect(params: {
   link: RSIPTaskLink;
@@ -53,7 +38,7 @@ async function executeLinkedTaskEffect(params: {
 async function runLinkedTaskActions(params: {
   linkedActions: RSIPTaskLink[];
   chains: RSIPViewStateSlice['chains'];
-  language: string;
+  confirmLinkedTask: (prompt: RSIPLinkedTaskPrompt) => Promise<boolean>;
   onStartChain?: RSIPViewProps['onStartChain'];
   onScheduleChain?: RSIPViewProps['onScheduleChain'];
 }) {
@@ -70,11 +55,11 @@ async function runLinkedTaskActions(params: {
     }
 
     if (
-      !confirmLinkedTaskAction({
-        automation: link.automation,
-        language: params.language,
-        targetChainName: targetChain.name,
-      })
+      link.automation !== 'auto' &&
+      !(await params.confirmLinkedTask({
+        chainName: targetChain.name,
+        effect: link.effect,
+      }))
     ) {
       continue;
     }
@@ -85,6 +70,29 @@ async function runLinkedTaskActions(params: {
       onScheduleChain: params.onScheduleChain,
     });
   }
+}
+
+/** Confirms a recorded execution, and says so when it moved up a stage. */
+function announceExecution(
+  before: RSIPNode | undefined,
+  after: RSIPNode | undefined,
+  t: RSIPViewStateSlice['t'],
+) {
+  if (!before || !after || after.lastExecutedAt === before.lastExecutedAt) {
+    return;
+  }
+  const phase = after.stabilityPhase ?? 'E0';
+  if (phase !== (before.stabilityPhase ?? 'E0')) {
+    toast.success(
+      t('rsip.interaction.promoted', {
+        title: after.title,
+        icon: RSIP_PHASE_ICON[phase],
+        phase: getPhaseLabel(t, phase),
+      }),
+    );
+    return;
+  }
+  toast.success(t('rsip.interaction.kept', { title: after.title }));
 }
 
 export function useRSIPViewInteractionActions({
@@ -104,9 +112,12 @@ export function useRSIPViewInteractionActions({
   | 'closeViolationDialog'
   | 'onSaveNodes'
   | 'onReinforceNode'
+  | 'linkedTaskPrompt'
+  | 'answerLinkedTask'
 > {
-  const { language, nodes, groups, chains } = state;
+  const { language, nodes, groups, chains, t } = state;
   const {
+    policyLibrary,
     onSaveNodes,
     onMarkExecuted,
     onMarkViolated,
@@ -121,6 +132,11 @@ export function useRSIPViewInteractionActions({
   const [violationDialogNode, setViolationDialogNode] =
     useState<RSIPNode | null>(null);
   const [violationGroupMessage, setViolationGroupMessage] = useState<string>();
+  const [linkedTaskPrompt, setLinkedTaskPrompt] =
+    useState<RSIPLinkedTaskPrompt | null>(null);
+  const linkedTaskAnswerRef = useRef<((accepted: boolean) => void) | null>(
+    null,
+  );
   const executionPendingIdsRef = useRef(new Set<string>());
   const executionQueueRef = useRef<Promise<void>>(Promise.resolve());
   const latestNodesRef = useRef(nodes);
@@ -130,6 +146,25 @@ export function useRSIPViewInteractionActions({
   useEffect(() => {
     latestNodesRef.current = nodes;
   }, [nodes]);
+
+  // Asks in the page rather than with window.confirm; the execution queue
+  // waits for the answer, as it did for the native prompt.
+  const confirmLinkedTask = useCallback(
+    (prompt: RSIPLinkedTaskPrompt) =>
+      new Promise<boolean>((resolve) => {
+        linkedTaskAnswerRef.current?.(false);
+        linkedTaskAnswerRef.current = resolve;
+        setLinkedTaskPrompt(prompt);
+      }),
+    [],
+  );
+  const answerLinkedTask = useCallback((accepted: boolean) => {
+    const answer = linkedTaskAnswerRef.current;
+    linkedTaskAnswerRef.current = null;
+    setLinkedTaskPrompt(null);
+    answer?.(accepted);
+  }, []);
+  useEffect(() => () => linkedTaskAnswerRef.current?.(false), []);
 
   const handleMarkExecuted = useCallback(
     (nodeId: string, reinforce = false) => {
@@ -149,11 +184,16 @@ export function useRSIPViewInteractionActions({
             { reinforce },
           );
           latestNodesRef.current = updatedNodes;
+          announceExecution(
+            currentNodes.find((node) => node.id === nodeId),
+            updatedNodes.find((node) => node.id === nodeId),
+            t,
+          );
           const linkedActions = onGetTaskActions(nodeId);
           await runLinkedTaskActions({
             linkedActions,
             chains,
-            language,
+            confirmLinkedTask,
             onStartChain,
             onScheduleChain,
           });
@@ -171,11 +211,12 @@ export function useRSIPViewInteractionActions({
     },
     [
       chains,
-      language,
+      confirmLinkedTask,
       onGetTaskActions,
       onMarkExecuted,
       onScheduleChain,
       onStartChain,
+      t,
     ],
   );
 
@@ -245,9 +286,15 @@ export function useRSIPViewInteractionActions({
 
   const handleRestoreFromLibrary = useCallback(
     async (entryId: string, parentId?: string) => {
+      const entry = policyLibrary?.find((item) => item.id === entryId);
       await onRestoreFromLibrary(entryId, parentId);
+      if (entry) {
+        toast.success(
+          t('rsip.rsipPolicyLibrary.restored', { title: entry.title }),
+        );
+      }
     },
-    [onRestoreFromLibrary],
+    [onRestoreFromLibrary, policyLibrary, t],
   );
 
   const handleTaskLinkUpsert = useCallback(
@@ -267,8 +314,8 @@ export function useRSIPViewInteractionActions({
       return [];
     }
 
-    return getViolationDescendants(nodes, violationDialogNode.id);
-  }, [nodes, violationDialogNode]);
+    return getViolationDescendants(nodes, violationDialogNode.id, groups);
+  }, [groups, nodes, violationDialogNode]);
 
   return {
     handleMarkExecuted,
@@ -283,5 +330,7 @@ export function useRSIPViewInteractionActions({
     closeViolationDialog,
     onSaveNodes,
     onReinforceNode,
+    linkedTaskPrompt,
+    answerLinkedTask,
   };
 }

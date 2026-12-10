@@ -27,7 +27,6 @@ export function RSIPViolationDialog({
   const [reasonCode, setReasonCode] = useState('');
   const [repairHint, setRepairHint] = useState('');
 
-  const totalCount = descendants.length + 1;
   const reinforcementLevel = node.reinforcementLevel ?? 0;
 
   const dangerMessage = useMemo(() => {
@@ -37,9 +36,13 @@ export function RSIPViolationDialog({
         nextLevel: Math.max(0, reinforcementLevel - 1),
       });
     }
-
-    return t('rsip.rsipViolationDialog.removalWarning', { count: totalCount });
-  }, [t, reinforcementLevel, totalCount]);
+    if (descendants.length === 0) {
+      return t('rsip.rsipViolationDialog.removalWarningSingle');
+    }
+    return t('rsip.rsipViolationDialog.removalWarning', {
+      count: descendants.length,
+    });
+  }, [t, reinforcementLevel, descendants.length]);
 
   if (!isOpen) return null;
 
@@ -69,7 +72,7 @@ export function RSIPViolationDialog({
             {t('rsip.rsipViolationDialog.confirmViolation')}
           </h3>
           <p id={descriptionId} className="text-sm text-red-300/70">
-            {t('rsip.rsipViolationDialog.thisActionCannotBeUndone')}
+            {t('rsip.rsipViolationDialog.recordedInStats')}
           </p>
         </div>
       </div>

@@ -1,10 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { RSIPCanvasContainer } from './RSIPCanvasContainer';
-import { RSIPDailyReminder } from './RSIPDailyReminder';
 import { RSIPForm } from './RSIPForm';
+import { RSIPIntroCard } from './RSIPIntroCard';
 import { RSIPModeSwitch } from './RSIPModeSwitch';
 import { RSIPSplitModeSection } from './RSIPSplitModeSection';
-import { RSIPStrictModeCard } from './RSIPStrictModeCard';
 import { RSIPTaskLinkPanel } from './RSIPTaskLinkPanel';
+import { RSIPTodayList } from './RSIPTodayList';
 import type { RSIPViewModel } from './hooks/useRSIPViewModel';
 import { fireAndForget } from '../../utils/fireAndForget';
 
@@ -13,11 +14,46 @@ interface RSIPTreeTabProps {
 }
 
 export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
+  const splitSectionRef = useRef<HTMLElement>(null);
+  const parentTitle = model.selectedParentId
+    ? model.nodes.find((node) => node.id === model.selectedParentId)?.title
+    : undefined;
+
+  // Being on this page is the daily check-in; there is nothing to click.
+  const { isStrictMode, hasOpenedToday, handleRecordTreeOpened } = model;
+  const recordedOpenOnRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isStrictMode || hasOpenedToday) return;
+    const today = new Date().toDateString();
+    if (recordedOpenOnRef.current === today) return;
+    recordedOpenOnRef.current = today;
+    fireAndForget(handleRecordTreeOpened(), {
+      label: 'record-rsip-tree-opened',
+    });
+  }, [handleRecordTreeOpened, hasOpenedToday, isStrictMode]);
+
+  const markExecuted = (nodeId: string) =>
+    fireAndForget(model.handleMarkExecuted(nodeId), {
+      label: 'mark-rsip-node-executed',
+    });
+
+  const startFromTemplate = (templateKey: string) => {
+    model.setSplitMode(true);
+    model.handleApplySplitTemplate(templateKey);
+    requestAnimationFrame(() =>
+      splitSectionRef.current?.scrollIntoView?.({
+        behavior: 'smooth',
+        block: 'start',
+      }),
+    );
+  };
+
   return (
     <>
       <div className="mb-6">
         <RSIPModeSwitch
           mode={model.currentMode}
+          openStreak={model.meta.treeOpenStreak}
           onModeChange={(mode) =>
             fireAndForget(model.handleModeChange(mode), {
               label: 'change-rsip-mode',
@@ -26,15 +62,11 @@ export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
         />
       </div>
 
-      {model.isStrictMode && (
-        <RSIPDailyReminder
-          hasOpenedToday={model.hasOpenedToday}
-          treeOpenStreak={model.meta.treeOpenStreak ?? 0}
-          onRecordOpened={() =>
-            fireAndForget(model.handleRecordTreeOpened(), {
-              label: 'record-rsip-tree-opened',
-            })
-          }
+      {model.nodes.length === 0 && (
+        <RSIPIntroCard
+          templateKeys={model.splitTemplateKeys}
+          onStartFromTemplate={startFromTemplate}
+          t={model.t}
         />
       )}
 
@@ -60,11 +92,7 @@ export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
         setSelectedGroupId={model.setSelectedGroupId}
         createIsPassive={model.createIsPassive}
         setCreateIsPassive={model.setCreateIsPassive}
-        onCreateGroup={() =>
-          fireAndForget(model.handleCreateGroup(), {
-            label: 'create-rsip-group',
-          })
-        }
+        onCreateGroup={model.handleCreateGroup}
         onAdd={() =>
           fireAndForget(model.handleAddSingle(), {
             label: 'add-rsip-node',
@@ -75,6 +103,9 @@ export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
       />
 
       <RSIPSplitModeSection
+        ref={splitSectionRef}
+        isStrictMode={model.isStrictMode}
+        parentTitle={parentTitle}
         splitMode={model.splitMode}
         setSplitMode={model.setSplitMode}
         splitGoal={model.splitGoal}
@@ -96,7 +127,11 @@ export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
       <RSIPCanvasContainer
         nodes={model.nodes}
         tree={model.tree}
+        groups={model.groups}
+        focusRequest={model.focusRequest}
+        isStrictMode={model.isStrictMode}
         onSaveNodes={model.onSaveNodes}
+        onMarkExecutedNode={markExecuted}
         onMarkFailedNode={(nodeId: string) => {
           const target = model.nodes.find((item) => item.id === nodeId);
           if (target) {
@@ -108,45 +143,24 @@ export function RSIPTreeTab({ model }: RSIPTreeTabProps) {
       />
 
       {model.isStrictMode && model.nodes.length > 0 && (
-        <div className="mt-8">
-          <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">
-            {model.t('rsip.rsipTreeTab.policyExecutionTracking')}
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {model.nodes.map((node) => {
-              const { descendantCount, failureCost } =
-                model.calculateConstraintPower(node.id);
-              return (
-                <RSIPStrictModeCard
-                  key={node.id}
-                  node={node}
-                  descendantCount={descendantCount}
-                  failureCost={failureCost}
-                  onMarkExecuted={() =>
-                    fireAndForget(model.handleMarkExecuted(node.id), {
-                      label: 'mark-rsip-node-executed',
-                    })
-                  }
-                  onMarkViolated={() => model.openViolationDialog(node)}
-                  onReinforce={
-                    model.onReinforceNode
-                      ? () => {
-                          const reinforceNode = model.onReinforceNode;
-                          if (!reinforceNode) {
-                            return;
-                          }
-                          fireAndForget(
-                            reinforceNode(node.id, model.nodes, 1),
-                            { label: 'reinforce-rsip-node' },
-                          );
-                        }
-                      : undefined
-                  }
-                />
-              );
-            })}
-          </div>
-        </div>
+        <RSIPTodayList
+          nodes={model.nodes}
+          groups={model.groups}
+          now={new Date()}
+          onMarkExecuted={markExecuted}
+          onMarkViolated={model.openViolationDialog}
+          onReinforce={
+            model.onReinforceNode
+              ? (nodeId) => {
+                  const reinforceNode = model.onReinforceNode;
+                  if (!reinforceNode) return;
+                  fireAndForget(reinforceNode(nodeId, model.nodes, 1), {
+                    label: 'reinforce-rsip-node',
+                  });
+                }
+              : undefined
+          }
+        />
       )}
 
       <div className="mt-8">

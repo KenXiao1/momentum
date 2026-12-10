@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Chain, RSIPNode, RSIPTaskLink } from '../../../types';
-import type { TaskLinkMode, Tr } from './taskLinkUi';
+import type { TaskLinkMode } from './taskLinkUi';
 
 export function useRSIPTaskLinkEditor(params: {
   links: RSIPTaskLink[];
@@ -8,7 +8,6 @@ export function useRSIPTaskLinkEditor(params: {
   chains: Chain[];
   fixedChainId?: string;
   onUpsertLinks: (links: RSIPTaskLink[]) => void | Promise<unknown>;
-  t: Tr;
 }) {
   const [mode, setMode] = useState<TaskLinkMode>('task_to_rsip');
   const [selectedNodeId, setSelectedNodeId] = useState('');
@@ -106,10 +105,7 @@ export function useRSIPTaskLinkEditor(params: {
       }),
     ),
     chainLabelById: new Map(
-      params.chains.map((chain) => [
-        chain.id,
-        `${chain.type === 'group' ? params.t('rsip.taskLink.rsipTaskLinkForm.group') : params.t('rsip.taskLink.rsipTaskLinkForm.task')}: ${chain.name}`,
-      ]),
+      params.chains.map((chain) => [chain.id, chain.name]),
     ),
     handleModeChange,
     handleCreate,

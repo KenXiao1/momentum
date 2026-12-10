@@ -18,6 +18,7 @@ function priorityClass(priority: 'high' | 'medium' | 'low'): string {
 export function RSIPInsightsPanel({ insights }: RSIPInsightsPanelProps) {
   const { t } = useI18n();
 
+  const hasNodes = insights.summary.activeNodeCount > 0;
   const toPercent = (value: number | null): string => {
     if (value == null) return t('rsip.rsipinsightsPanel.nA');
     return `${Math.round(value * 100)}%`;
@@ -56,13 +57,21 @@ export function RSIPInsightsPanel({ insights }: RSIPInsightsPanelProps) {
           <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-slate-100">
             {toPercent(insights.summary.successRate14d)}
           </p>
+          <p className="mt-1 font-chinese text-xs text-gray-500 dark:text-slate-400">
+            {insights.summary.successRate14d === null
+              ? t('rsip.rsipinsightsPanel.noRecords')
+              : t('rsip.rsipinsightsPanel.successCounts', {
+                  kept: insights.summary.executionCount14d,
+                  broken: insights.summary.violationCount14d,
+                })}
+          </p>
         </div>
         <div className="bento-card">
           <p className="text-xs tracking-wide text-gray-500 uppercase dark:text-slate-400">
             {t('rsip.rsipinsightsPanel.passiveCoverage')}
           </p>
           <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-slate-100">
-            {toPercent(insights.summary.passiveNodeRatio)}
+            {toPercent(hasNodes ? insights.summary.passiveNodeRatio : null)}
           </p>
         </div>
         <div className="bento-card">
@@ -70,7 +79,9 @@ export function RSIPInsightsPanel({ insights }: RSIPInsightsPanelProps) {
             {t('rsip.rsipinsightsPanel.reinforcementCoverage')}
           </p>
           <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-slate-100">
-            {toPercent(insights.summary.reinforcementCoverage)}
+            {toPercent(
+              hasNodes ? insights.summary.reinforcementCoverage : null,
+            )}
           </p>
         </div>
       </div>
@@ -103,9 +114,14 @@ export function RSIPInsightsPanel({ insights }: RSIPInsightsPanelProps) {
       </div>
 
       <div className="bento-card space-y-3">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
-          {t('rsip.rsipinsightsPanel.ruralFirstCandidateQueue')}
-        </h3>
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
+            {t('rsip.rsipinsightsPanel.ruralFirstCandidateQueue')}
+          </h3>
+          <p className="mt-1 font-chinese text-sm text-gray-600 dark:text-slate-400">
+            {t('rsip.rsipinsightsPanel.ruralFirstExplain')}
+          </p>
+        </div>
         {insights.ruralFirstCandidates.length === 0 ? (
           <p className="text-sm text-gray-600 dark:text-slate-300">
             {t('rsip.rsipinsightsPanel.noLowCostCandidatesDetectedYet')}
@@ -121,9 +137,10 @@ export function RSIPInsightsPanel({ insights }: RSIPInsightsPanelProps) {
                   {node.title}
                 </p>
                 <p className="text-xs text-gray-500 dark:text-slate-400">
-                  {t('rsip.rsipinsightsPanel.failureCost')} {node.failureCost} |{' '}
-                  {t('rsip.rsipinsightsPanel.violationRate')}{' '}
-                  {toPercent(node.violationRate)}
+                  {t('rsip.rsipinsightsPanel.successCounts', {
+                    kept: node.executed,
+                    broken: node.violated,
+                  })}
                 </p>
               </div>
             ))}

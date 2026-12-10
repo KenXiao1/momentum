@@ -25,11 +25,7 @@ describe('useRSIPViewInteractionActions execution actions', () => {
     vi.useRealTimers();
   });
 
-  it('honors confirmation, schedules accepted links, and logs missing chains', async () => {
-    const confirm = vi
-      .spyOn(window, 'confirm')
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(true);
+  it('asks in the page before linked tasks, acts on the answers, and logs missing chains', async () => {
     const warn = vi.spyOn(logger, 'warn');
     const onStartChain = vi.fn(async () => undefined);
     const onScheduleChain = vi.fn();
@@ -65,8 +61,28 @@ describe('useRSIPViewInteractionActions execution actions', () => {
       }),
     );
 
+    let execution!: Promise<unknown>;
+    act(() => {
+      execution = result.current.handleMarkExecuted('node-1');
+    });
+
+    await vi.waitFor(() =>
+      expect(result.current.linkedTaskPrompt).toEqual({
+        chainName: 'Start task',
+        effect: 'prompt_start_chain',
+      }),
+    );
+    act(() => result.current.answerLinkedTask(false));
+
+    await vi.waitFor(() =>
+      expect(result.current.linkedTaskPrompt).toEqual({
+        chainName: 'Scheduled task',
+        effect: 'prompt_schedule_chain',
+      }),
+    );
     await act(async () => {
-      await result.current.handleMarkExecuted('node-1');
+      result.current.answerLinkedTask(true);
+      await execution;
     });
 
     expect(warn).toHaveBeenCalledWith(
@@ -74,14 +90,7 @@ describe('useRSIPViewInteractionActions execution actions', () => {
       'RSIP->task link skipped: missing target chain',
       { linkId: 'missing', chainId: 'missing-chain' },
     );
-    expect(confirm).toHaveBeenNthCalledWith(
-      1,
-      'Policy executed. Trigger linked task "Start task"?',
-    );
-    expect(confirm).toHaveBeenNthCalledWith(
-      2,
-      'Policy executed. Trigger linked task "Scheduled task"?',
-    );
+    expect(result.current.linkedTaskPrompt).toBeNull();
     expect(onStartChain).not.toHaveBeenCalled();
     expect(onScheduleChain).toHaveBeenCalledWith('schedule-chain');
   });

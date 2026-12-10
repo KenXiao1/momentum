@@ -1,16 +1,12 @@
 import { useI18n } from '../../i18n';
-import type { RSIPStabilityPhase } from '../../types';
+import type { RSIPNode, RSIPStabilityPhase } from '../../types';
+import { getCurrentStreak, getPhaseOutlook } from '../../domain/rsip';
+import { getPhaseLabel } from './rsipUi';
 
 interface RSIPPhaseProgressProps {
-  phase: RSIPStabilityPhase;
-  consecutiveDays: number;
+  node: RSIPNode;
+  now: Date;
 }
-
-const PHASE_THRESHOLDS: Record<RSIPStabilityPhase, number> = {
-  E0: 7,
-  E1: 21,
-  E2: 0,
-};
 
 const PHASE_GRADIENT_CLASS: Record<RSIPStabilityPhase, string> = {
   E0: 'bg-linear-to-r from-slate-400 to-blue-500',
@@ -18,47 +14,41 @@ const PHASE_GRADIENT_CLASS: Record<RSIPStabilityPhase, string> = {
   E2: 'bg-linear-to-r from-emerald-500 to-emerald-400',
 };
 
-export function RSIPPhaseProgress({
-  phase,
-  consecutiveDays,
-}: RSIPPhaseProgressProps) {
+/** "N more days in a row to reach <phase>", with a bar for the streak so far. */
+export function RSIPPhaseProgress({ node, now }: RSIPPhaseProgressProps) {
   const { t } = useI18n();
-  const threshold = PHASE_THRESHOLDS[phase];
-  const isMaxPhase = phase === 'E2';
-  const progress = isMaxPhase
-    ? 100
-    : Math.min((consecutiveDays / threshold) * 100, 100);
-
-  const gradientClass = PHASE_GRADIENT_CLASS[phase];
-
-  let phaseStatusText: string;
-  if (isMaxPhase) {
-    phaseStatusText = t('rsip.rsipPhaseProgress.internalized');
-  } else if (phase === 'E0') {
-    phaseStatusText = '→ E1';
-  } else {
-    phaseStatusText = '→ E2';
-  }
+  const phase = node.stabilityPhase ?? 'E0';
+  const outlook = getPhaseOutlook(node, now);
+  const streak = getCurrentStreak(node, now);
+  const goal = outlook ? streak + outlook.remainingDays : 1;
+  const progress = outlook ? Math.round((streak / goal) * 100) : 100;
 
   return (
     <div className="space-y-1.5">
-      <div className="flex justify-between text-xs">
-        <span className="text-slate-600 dark:text-white/50">
-          {phaseStatusText}
-        </span>
-        <span className="font-medium text-slate-800 dark:text-white/70">
-          {isMaxPhase
-            ? t('rsip.rsipPhaseProgress.complete')
-            : t('rsip.rsipPhaseProgress.days', {
-                days: consecutiveDays,
-                threshold,
-              })}
-        </span>
-      </div>
-
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+      <p className="font-chinese text-xs text-slate-600 dark:text-white/60">
+        {outlook
+          ? t('rsip.rsipPhaseProgress.toNextPhase', {
+              days: outlook.remainingDays,
+              phase: getPhaseLabel(t, outlook.nextPhase),
+            })
+          : t('rsip.rsipPhaseProgress.internalized')}
+        {outlook && streak > 0 && (
+          <span className="text-slate-500 dark:text-white/40">
+            {' '}
+            · {t('rsip.rsipPhaseProgress.streak', { days: streak })}
+          </span>
+        )}
+      </p>
+      <div
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={progress}
+        aria-label={t('rsip.rsipPhaseProgress.label')}
+        className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
+      >
         <div
-          className={`h-full rounded-full transition-[width] duration-500 ${gradientClass}`}
+          className={`h-full rounded-full transition-[width] duration-500 ${PHASE_GRADIENT_CLASS[phase]}`}
           style={{ width: `${progress}%` }}
         />
       </div>

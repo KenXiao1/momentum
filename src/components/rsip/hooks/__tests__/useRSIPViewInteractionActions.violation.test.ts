@@ -39,7 +39,7 @@ describe('useRSIPViewInteractionActions violation actions', () => {
     expect(result.current.violationDialogNode).toBe(root);
     expect(result.current.violationDescendants).toEqual([child, grandchild]);
     expect(result.current.violationGroupMessage).toBe(
-      'Group "Core policies" still has tolerance remaining. This violation will not collapse the whole group.',
+      'Group “Core policies” can absorb this violation; the rest of the group is not affected.',
     );
   });
 
@@ -61,7 +61,7 @@ describe('useRSIPViewInteractionActions violation actions', () => {
     });
 
     expect(result.current.violationGroupMessage).toBe(
-      '国策组「核心国策」容错已耗尽，本次违反会触发整组崩溃。',
+      '国策组「核心国策」的违反次数已用完，这次违反会让整组国策一起移入国策库。',
     );
 
     act(() => {
@@ -90,7 +90,7 @@ describe('useRSIPViewInteractionActions violation actions', () => {
       result.current.openViolationDialog(grouped);
     });
     expect(result.current.violationGroupMessage).toContain(
-      'still has tolerance remaining',
+      'can absorb this violation',
     );
 
     act(() => {

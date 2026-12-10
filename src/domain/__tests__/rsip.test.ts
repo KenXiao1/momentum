@@ -8,6 +8,10 @@ import type {
 import {
   absorbViolation,
   applyExecution,
+  applyNodeEdit,
+  getCurrentStreak,
+  getDailyStatus,
+  getPhaseOutlook,
   applyReinforcement,
   calculateConstraintPower,
   calculatePhaseDistribution,
@@ -311,5 +315,98 @@ describe('constraint power and phase distribution', () => {
         node({ stabilityPhase: 'E2' }),
       ]),
     ).toEqual({ E0: 2, E1: 1, E2: 1 });
+  });
+});
+
+describe('applyNodeEdit', () => {
+  const stable = node({
+    stabilityPhase: 'E2',
+    phaseStartedAt: PHASE_START,
+    consecutiveExecutions: 25,
+    reinforcementLevel: 2,
+    totalExecutions: 30,
+    cumulativeExecutionDays: 30,
+    lastExecutedAt: YESTERDAY,
+  });
+
+  it('restarts a strict-mode policy at E0 when its rule changes, keeping history', () => {
+    const edited = applyNodeEdit(
+      stable,
+      { rule: 'A stricter rule' },
+      { strict: true, now: NOW },
+    );
+
+    expect(edited).toMatchObject({
+      rule: 'A stricter rule',
+      stabilityPhase: 'E0',
+      phaseStartedAt: NOW,
+      consecutiveExecutions: 0,
+      reinforcementLevel: 0,
+      totalExecutions: 30,
+      cumulativeExecutionDays: 30,
+      lastExecutedAt: YESTERDAY,
+    });
+  });
+
+  it('keeps progress for other edits, whitespace-only rule edits and free mode', () => {
+    const strict = { strict: true, now: NOW };
+
+    expect(applyNodeEdit(stable, { title: 'Renamed' }, strict)).toMatchObject({
+      title: 'Renamed',
+      stabilityPhase: 'E2',
+      consecutiveExecutions: 25,
+    });
+    expect(applyNodeEdit(stable, { rule: ' Rule ' }, strict)).toMatchObject({
+      stabilityPhase: 'E2',
+      reinforcementLevel: 2,
+    });
+    expect(
+      applyNodeEdit(stable, { rule: 'Changed' }, { strict: false, now: NOW }),
+    ).toMatchObject({ rule: 'Changed', stabilityPhase: 'E2' });
+  });
+});
+
+describe('daily status and phase outlook', () => {
+  it('reports what today already has on record', () => {
+    expect(getDailyStatus(node({ lastExecutedAt: NOW }), NOW)).toBe('executed');
+    expect(getDailyStatus(node({ lastViolatedAt: NOW }), NOW)).toBe('violated');
+    expect(getDailyStatus(node({ lastExecutedAt: YESTERDAY }), NOW)).toBe(
+      'pending',
+    );
+  });
+
+  it('treats a streak whose last execution is older than yesterday as broken', () => {
+    expect(
+      getCurrentStreak(
+        node({ lastExecutedAt: YESTERDAY, consecutiveExecutions: 5 }),
+        NOW,
+      ),
+    ).toBe(5);
+    expect(
+      getCurrentStreak(
+        node({ lastExecutedAt: LAST_WEEK, consecutiveExecutions: 5 }),
+        NOW,
+      ),
+    ).toBe(0);
+  });
+
+  it('counts the days left to the next phase from the live streak', () => {
+    expect(
+      getPhaseOutlook(
+        node({ lastExecutedAt: YESTERDAY, consecutiveExecutions: 3 }),
+        NOW,
+      ),
+    ).toEqual({ nextPhase: 'E1', remainingDays: 4 });
+    expect(
+      getPhaseOutlook(
+        node({
+          stabilityPhase: 'E1',
+          lastExecutedAt: LAST_WEEK,
+          consecutiveExecutions: 10,
+        }),
+        NOW,
+      ),
+    ).toEqual({ nextPhase: 'E2', remainingDays: 21 });
+    expect(getPhaseOutlook(node({ stabilityPhase: 'E2' }), NOW)).toBeNull();
   });
 });

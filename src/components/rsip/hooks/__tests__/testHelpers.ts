@@ -122,6 +122,9 @@ export function createState(
     setSplitItems: noop,
     splitTemplateKeys: [],
     splitTemplates: {},
+    resetCreateDraft: noop,
+    focusRequest: null,
+    requestFocus: noop,
     ...overrides,
   };
 }

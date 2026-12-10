@@ -1,3 +1,4 @@
+import type { Translator } from '../../i18n';
 import { translate } from '../../i18n/translate';
 export interface SplitDraftItem {
   id: string;
@@ -76,4 +77,20 @@ export function getSplitTemplates(
       ],
     },
   };
+}
+
+export function getSplitTemplateLabel(
+  templateKey: string,
+  t: Translator,
+): string {
+  switch (templateKey) {
+    case 'sleep':
+      return t('rsip.rsipSplitModeSection.sleepTemplate');
+    case 'exercise':
+      return t('rsip.rsipSplitModeSection.exerciseTemplate');
+    case 'diet':
+      return t('rsip.rsipSplitModeSection.dietTemplate');
+    default:
+      return templateKey;
+  }
 }

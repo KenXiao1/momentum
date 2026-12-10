@@ -25,43 +25,60 @@ export const enTranslations = {
   'rsip.splitTemplate.diet.snackCutoff.title': 'Night snack cutoff',
   'rsip.splitTemplate.diet.snackCutoff.rule':
     'No high-sugar snacks after 21:00.',
-  'rsip.interaction.confirmLinkedTask':
-    'Policy executed. Trigger linked task "{targetChainName}"?',
   'rsip.interaction.toleranceRemaining':
-    'Group "{groupTitle}" still has tolerance remaining. This violation will not collapse the whole group.',
+    'Group “{groupTitle}” can absorb this violation; the rest of the group is not affected.',
   'rsip.interaction.toleranceExhausted':
-    'Group "{groupTitle}" has exhausted tolerance. This violation will collapse the group.',
+    'Group “{groupTitle}” has used up its allowed violations: this one moves the whole group to the library.',
+  'rsip.interaction.kept': 'Recorded: you kept “{title}” today.',
+  'rsip.interaction.promoted': '{icon} “{title}” moved up to {phase}.',
+  'rsip.interaction.linkedTaskTitle': 'Continue with the linked task?',
+  'rsip.interaction.linkedTaskStart':
+    'Recorded as kept. This policy is linked to “{targetChainName}”. Start it now?',
+  'rsip.interaction.linkedTaskSchedule':
+    'Recorded as kept. This policy is linked to “{targetChainName}”. Schedule it now?',
+  'rsip.interaction.linkedTaskAccept': 'Yes',
+  'rsip.interaction.linkedTaskDecline': 'Not now',
   'rsip.rsipPolicyLibrary.status':
-    'Internalization {progress}% · Executed {days} days · Used {times} times',
-  'rsip.rsipModeSwitch.mode': 'RSIP mode',
-  'rsip.rsipModeSwitch.strictMode': 'Strict mode',
-  'rsip.rsipModeSwitch.description':
-    'Enable the full Recursive Stabilization and Iteration Protocol: policy execution tracking, stability phase upgrades, constraint visualization, and daily check-in reminders.',
+    'Kept {days} days in total ({progress}% to internalized) · in and out of the library {times} times',
+  'rsip.rsipModeSwitch.mode': 'Mode',
   'rsip.rsipModeSwitch.free': 'Free',
   'rsip.rsipModeSwitch.strict': 'Strict',
-  'rsip.rsipPhaseBadge.new': 'E0 New',
-  'rsip.rsipPhaseBadge.stable': 'E1 Stable',
-  'rsip.rsipPhaseBadge.internalized': 'E2 Internalized',
-  'rsip.rsipConstraintIndicator.descendants': '{count} descendants',
-  'rsip.rsipConstraintIndicator.failureCost': 'Cost {cost}',
-  'rsip.rsipDailyReminder.notOpenedToday':
-    'You have not viewed the policy tree today',
-  'rsip.rsipDailyReminder.streak': '{days} consecutive check-in days',
-  'rsip.rsipDailyReminder.checkInNow': 'Check in now',
-  'rsip.rsipPhaseProgress.internalized': 'Internalized',
-  'rsip.rsipPhaseProgress.complete': 'Complete',
-  'rsip.rsipPhaseProgress.days': '{days}/{threshold} days',
+  'rsip.rsipModeSwitch.strictExplain':
+    'Strict: at most one new policy a day, and each day you record whether you kept each one. Streaks move policies up a stage.',
+  'rsip.rsipModeSwitch.freeExplain':
+    'Free: add as many policies as you like; nothing is recorded day to day.',
+  'rsip.rsipModeSwitch.openStreak': 'Tree opened {days} days in a row',
+  'rsip.rsipModeSwitch.leaveStrictTitle': 'Switch to free mode?',
+  'rsip.rsipModeSwitch.leaveStrictMessage':
+    'Strict mode holds you to one new policy a day and a daily record. In free mode you can add freely, and daily records and stage progress are hidden until you come back. Your data is kept.',
+  'rsip.rsipModeSwitch.leaveStrictConfirm': 'Switch to free',
+  'rsip.rsipModeSwitch.stayStrict': 'Stay strict',
+  'rsip.rsipPhaseBadge.new': 'New',
+  'rsip.rsipPhaseBadge.stable': 'Stable',
+  'rsip.rsipPhaseBadge.internalized': 'Internalized',
+  'rsip.rsipPhaseBadge.newHint':
+    'New (E0): keep it 7 days in a row to make it Stable',
+  'rsip.rsipPhaseBadge.stableHint':
+    'Stable (E1): keep it 21 days in a row to make it Internalized',
+  'rsip.rsipPhaseBadge.internalizedHint':
+    'Internalized (E2): it is a habit now, and you can add reinforcement',
+  'rsip.rsipPhaseProgress.internalized':
+    'Internalized: this one is a habit now',
+  'rsip.rsipPhaseProgress.toNextPhase':
+    '{days} more days in a row to reach {phase}',
+  'rsip.rsipPhaseProgress.streak': '{days}-day streak',
+  'rsip.rsipPhaseProgress.label': 'Progress to the next stage',
   'rsip.rsipViolationDialog.reinforcementWarning':
-    'This node has reinforcement. Violation will remove 1 layer first (+{currentLevel} -> +{nextLevel}).',
+    'This policy has reinforcement, so this violation only removes one layer (+{currentLevel} → +{nextLevel}). The policy stays.',
   'rsip.rsipViolationDialog.removalWarning':
-    'This will remove {count} node(s), including descendants.',
+    'This policy and the {count} listed below leave the tree and move to the policy library. You can restore them there, but their stability phase and streak restart from zero.',
+  'rsip.rsipViolationDialog.removalWarningSingle':
+    'This policy leaves the tree and moves to the policy library. You can restore it there, but its stability phase and streak restart from zero.',
   'rsip.rsipRunHistory.collapseNodeTitle': ' ({title})',
   'rsip.rsipRunHistory.durationDays': '{days} days',
   'rsip.rsipRunHistory.runNumber': 'Run #{number}',
-  'rsip.rsipRunHistory.runSummary': 'Duration {days} days · Peak nodes {count}',
-  'rsip.rsipStrictModeCard.reinforce': 'Reinforce +1',
-  'rsip.rsipStrictModeCard.executed': 'Executed',
-  'rsip.rsipStrictModeCard.violated': 'Violated',
+  'rsip.rsipRunHistory.runSummary':
+    'Lasted {days} days · up to {count} policies',
   'errors.detail.databaseReadOnly':
     'The database is read-only and rejected the write (possibly due to Supabase quota, disk space, or project status). Check usage and project status in the Supabase Dashboard.',
   'errors.detail.network':
@@ -80,50 +97,49 @@ export const enTranslations = {
     'The Supabase project may be paused or waking up. Wait a moment and try again.',
   'errors.detail.code': 'Error code: {code}',
 
-  'rsipInsights.recommendations.grouping.title':
-    'Create policy groups with fault tolerance',
+  'rsipInsights.recommendations.grouping.title': 'Group related policies',
   'rsipInsights.recommendations.grouping.rationale':
-    'Many independent nodes without grouping make cascade risk harder to control.',
+    'With many ungrouped policies, one violation can take out more of the tree than you expect.',
   'rsipInsights.recommendations.grouping.createGroups':
     'Create 1-2 policy groups for related branches.',
   'rsipInsights.recommendations.grouping.faultTolerance':
-    'Start with fault tolerance = 1 for each group.',
+    'Start each group at one allowed violation.',
   'rsipInsights.recommendations.grouping.relatedNodes':
-    'Move high-correlation nodes into the same group.',
+    'Put policies that depend on each other in the same group.',
   'rsipInsights.recommendations.reinforcement.title':
-    'Reinforce stable E2 nodes',
+    'Reinforce internalized policies',
   'rsipInsights.recommendations.reinforcement.rationale':
-    'Stable nodes without reinforcement can improve rollback resilience with small extra effort.',
+    'A reinforcement layer turns a future violation into a lost layer instead of a lost policy.',
   'rsipInsights.recommendations.reinforcement.prioritizeNodes':
-    'Reinforce these nodes first: {nodes}',
+    'Reinforce these first: {nodes}',
   'rsipInsights.recommendations.reinforcement.weeklyLevel':
-    'Increase one reinforcement level per successful week.',
-  'rsipInsights.recommendations.passive.title': 'Add passive guardrails',
+    'Add one layer for each full week you keep it.',
+  'rsipInsights.recommendations.passive.title':
+    'Let your surroundings do some of the work',
   'rsipInsights.recommendations.passive.rationale':
-    'Passive policy coverage is low while recent violations exist. Environment guardrails can reduce friction.',
+    'You have broken policies recently, and few of your policies are passive. A passive policy is kept by your setup (an app limit, a phone left in another room), so it costs no willpower.',
   'rsipInsights.recommendations.passive.unstableBranches':
-    'Add at least one passive policy for each unstable branch.',
+    'Add at least one passive policy under each branch you keep breaking.',
   'rsipInsights.recommendations.passive.preferAutomation':
-    'Prefer automation/environment changes over willpower-heavy actions.',
+    'Prefer settings and changes to your space over plain resolve.',
   'rsipInsights.recommendations.passive.markNodes':
-    'Mark passive nodes explicitly for tracking.',
-  'rsipInsights.recommendations.automation.title':
-    'Enable RSIP-task process links',
+    'Turn on “Passive” for those policies so you can track them.',
+  'rsipInsights.recommendations.automation.title': 'Link tasks and policies',
   'rsipInsights.recommendations.automation.rationale':
-    'No active links detected. Event-driven synchronization improves consistency and execution speed.',
+    'Nothing is linked yet. A link records a policy for you when you finish a task.',
   'rsipInsights.recommendations.automation.startWithTaskCompleted':
-    'Start with task_completed -> mark_rsip_executed.',
+    'Start with: when a task is completed, mark its policy as kept.',
   'rsipInsights.recommendations.automation.addPromptStartChain':
-    'Add rsip_mark_executed -> prompt_start_chain for key tasks.',
+    'For key tasks, add: when a policy is kept, offer to start the task.',
   'rsipInsights.recommendations.automation.keepConfirmMode':
-    'Keep RSIP->task side in confirm mode initially.',
-  'rsipInsights.recommendations.rebuild.title': 'Use library-assisted rebuild',
+    'At first, have policy-to-task links ask before acting.',
+  'rsipInsights.recommendations.rebuild.title': 'Rebuild from the library',
   'rsipInsights.recommendations.rebuild.rationale':
-    'Run trends are declining. Reintroduce proven policies from library instead of adding only new ones.',
+    'Your recent runs are getting shorter. Bring back policies you have kept before instead of only adding new ones.',
   'rsipInsights.recommendations.rebuild.restoreLibraryEntries':
-    'Restore 1-2 high-internalization entries from policy library.',
+    'Restore 1–2 library policies with the most days kept.',
   'rsipInsights.recommendations.rebuild.limitNewHighRiskPolicies':
-    'Avoid introducing more than one new high-risk policy this week.',
+    'This week, add at most one new policy that is hard to keep.',
   'rsipInsights.recommendations.fallback.sleep':
     'Fallback: lock wake-up time first, then shift bedtime.',
   'rsipInsights.recommendations.fallback.exercise':
@@ -132,27 +148,26 @@ export const enTranslations = {
     'Fallback: replace one high-sugar item per day.',
   'rsipInsights.recommendations.fallback.default':
     'Fallback: reduce to a 10-minute version for 7 days.',
-  'rsipInsights.recommendations.ruralFirst.title':
-    'Rural-first reboot: stabilize low-cost policies first',
+  'rsipInsights.recommendations.ruralFirst.title': 'Restart from the easy wins',
   'rsipInsights.recommendations.ruralFirst.rationale':
-    'Recent violations/collapses suggest central high-cost nodes are unstable. Rebuild from low-cost, high-success edge policies.',
+    'Recent violations and ended runs show the hard, central policies are not holding. Rebuild from cheap policies you usually keep (“surround the cities from the countryside”).',
   'rsipInsights.recommendations.ruralFirst.freezeNodes':
-    'Temporarily freeze high-risk nodes: {nodes}',
+    'Pause these risky policies for now: {nodes}',
   'rsipInsights.recommendations.ruralFirst.freezeUnstablePolicy':
-    'Freeze one unstable central policy for 3-7 days.',
+    'Pause one hard policy you keep breaking for 3–7 days.',
   'rsipInsights.recommendations.ruralFirst.prioritizeCandidates':
-    'Prioritize these low-cost candidates: {nodes}',
+    'Lock these in first: {nodes}',
   'rsipInsights.recommendations.ruralFirst.promoteLowCostPolicies':
-    'Promote 2-3 low-cost policies with failure cost <= 2.5.',
-  'rsipInsights.recommendations.split.title': 'Split high-risk policy: {title}',
+    'Focus on 2–3 policies that cost little to break.',
+  'rsipInsights.recommendations.split.title': 'Break up “{title}”',
   'rsipInsights.recommendations.split.rationale':
-    'High failure cost combined with frequent violations indicates this policy is oversized.',
+    'It is costly to break and you break it often: it is probably too big.',
   'rsipInsights.recommendations.split.microPolicies':
-    'Use split workflow to break into 3-5 micro policies.',
+    'Use “Break a big goal into small policies” to turn it into 3–5 small ones.',
   'rsipInsights.recommendations.split.passiveGuardrail':
-    'Ensure at least one passive guardrail is included.',
+    'Include at least one passive policy.',
   'rsipInsights.recommendations.split.executionTime':
-    'Keep each sub-policy executable within 10-20 minutes.',
+    'Each small policy should take 10–20 minutes at most.',
   'rsipInsights.listSeparator': ', ',
   'chainEditor.presets.trigger.headphones':
     'Put on noise-cancelling headphones',
@@ -568,12 +583,21 @@ export const enTranslations = {
   'importUnitsModal.move': 'Move',
   'notificationToggle.systemNotifications': 'System notifications',
   'notificationToggle.toggleSystemNotifications': 'Toggle system notifications',
-  'rsipView.rsipPolicyTree': 'RSIP Policy Tree',
-  'rsipView.rsipProcessCollaboration': 'RSIP PROCESS COLLABORATION',
+  'rsipView.rsipPolicyTree': 'Policy tree',
+  'rsipView.rsipProcessCollaboration':
+    'Add one small rule a day. Keep it and it grows stronger; break it and it goes to the library with every rule under it.',
   'rsipView.tree': 'Tree',
   'rsipView.library': 'Library',
   'rsipView.runs': 'Runs',
   'rsipView.insights': 'Insights',
+  'rsip.rsipIntroCard.heading': 'How the policy tree works',
+  'rsip.rsipIntroCard.stepWrite':
+    'Write one concrete rule you can keep today, such as “phone on alarm-only after 22:30”. A rule that depends on another goes under it.',
+  'rsip.rsipIntroCard.stepKeep':
+    'Come back each day and mark it kept. 7 days in a row makes it Stable; 21 makes it Internalized.',
+  'rsip.rsipIntroCard.stepBreak':
+    'If you break it, mark a violation: it and the rules under it move to the library, where you can restore them and start again.',
+  'rsip.rsipIntroCard.startFromTemplate': 'Start from a template:',
   'ruleItem.pauseOnly': 'Pause only',
   'ruleItem.earlyCompletionOnly': 'Early completion only',
   'ruleItem.neverUsed': 'Never used',
@@ -790,9 +814,9 @@ export const enTranslations = {
   'chainEditor.chainEditorActions.createChain': 'Create chain',
   'chainEditor.chainEditorActions.saveAsCopy': 'Save as copy',
   'chainEditor.chainEditorView.rsipIntegration': 'RSIP Integration',
-  'chainEditor.chainEditorView.taskSideRsipLinks': 'Task-side RSIP links',
+  'chainEditor.chainEditorView.taskSideRsipLinks': 'Linked policies',
   'chainEditor.chainEditorView.configureLinksForThisTaskDirectlyInTheEditor':
-    'Configure links for this task directly in the editor. Conflicts use last-write-wins.',
+    'Link this task to policies in your policy tree, for example to mark one as kept when you finish this task.',
   'chainEditor.chainEditorView.saveThisTaskFirstThenConfigureRsipLinksHere':
     'Save this task first, then configure RSIP links here.',
   'chainEditor.auxiliaryChainSettingsSection.auxiliaryBooking':
@@ -1153,20 +1177,13 @@ export const enTranslations = {
   'rsip.rsipCanvasView.stopTimer': 'Stop timer',
   'rsip.rsipCanvasView.stopTheTimer': 'Stop the timer?',
   'rsip.rsipCanvasView.stop': 'Stop',
-  'rsip.rsipCanvasView.confirmRollback': 'Confirm rollback',
-  'rsip.rsipCanvasView.childNode': 'child node',
-  'rsip.rsipCanvasView.childNodes': 'child nodes',
-  'rsip.rsipCanvasView.markedAsFailedThisWillDeleteConfirmActionNodeTitle':
-    'Marked as failed: this will delete "{confirmActionNodeTitle}" and its {confirmActionDescendants} {childNodesLabel}. Roll back?',
-  'rsip.rsipCanvasView.rollBack': 'Roll back',
   'rsip.rsipControls.zoomIn': 'Zoom in',
   'rsip.rsipControls.zoomOut': 'Zoom out',
   'rsip.rsipControls.fitToContent': 'Fit to content',
   'rsip.rsipFilters.filterByType': 'Filter by type:',
   'rsip.rsipFilters.clear': 'Clear',
-  'rsip.rsipForm.parentOptionalEmptyNewBranch':
-    'Parent (optional; empty = new branch)',
-  'rsip.rsipForm.noParentCreateNewRoot': '(No parent; create new root)',
+  'rsip.rsipForm.parentOptionalEmptyNewBranch': 'Under which policy (optional)',
+  'rsip.rsipForm.noParentCreateNewRoot': 'None: put it at the top level',
   'rsip.rsipForm.policyTitle': 'Policy title',
   'rsip.rsipForm.eGStartShoweringWithin15MinutesOfGettingHome':
     'e.g. Start showering within 15 minutes of getting home',
@@ -1175,20 +1192,31 @@ export const enTranslations = {
     'e.g. Start a 15-minute timer when home; enter the bathroom before it ends',
   'rsip.rsipForm.enableTimer': 'Enable timer',
   'rsip.rsipForm.timerMinutes': 'Timer minutes',
-  'rsip.rsipForm.nodeType': 'Node type',
+  'rsip.rsipForm.nodeType': 'Type',
   'rsip.rsipForm.policyGroup': 'Policy group',
   'rsip.rsipForm.noGroup': 'No group',
-  'rsip.rsipForm.tolerance': 'Tolerance',
   'rsip.rsipForm.newGroup': 'New group',
   'rsip.rsipForm.passivePolicy': 'Passive policy',
+  'rsip.rsipForm.moreSettings': 'More settings: timer, passive, type, group',
+  'rsip.rsipForm.summaryTimer': 'Timer {minutes} min',
+  'rsip.rsipForm.timerHint':
+    'Adds a start button to the card, for rules like “within 15 minutes of getting home”.',
+  'rsip.rsipForm.passiveHint':
+    'Kept by your surroundings rather than effort, such as a phone that silences itself at 22:30.',
+  'rsip.rsipForm.typeHint':
+    'Only changes the icon and colour, and lets you filter the tree.',
+  'rsip.rsipForm.groupHint':
+    'Optional. Policies in a group share a violation allowance; past it, the whole group goes to the library.',
+  'rsip.rsipForm.groupOption': '{title} ({remaining} violations left)',
   'rsip.rsipForm.multiplePerDayIsEnabledYouCanAddMore':
-    'Multiple per day is enabled. You can add more today.',
-  'rsip.rsipForm.addAtMostOnePolicyPerDay': 'Add at most one policy per day.',
-  'rsip.rsipForm.youCanAddToday': 'You can add today.',
+    'Free mode: you can keep adding.',
+  'rsip.rsipForm.addAtMostOnePolicyPerDay':
+    'Strict mode: one new policy a day.',
+  'rsip.rsipForm.youCanAddToday': 'You can add one today.',
   'rsip.rsipForm.alreadyAddedTodayTryAgainTomorrow':
-    'Already added today. Try again tomorrow.',
+    'You added one today. Come back tomorrow.',
   'rsip.rsipForm.addPolicy': 'Add policy',
-  'rsip.rsipinsightsPanel.nA': 'N/A',
+  'rsip.rsipinsightsPanel.nA': '—',
   'rsip.rsipinsightsPanel.up': 'Up',
   'rsip.rsipinsightsPanel.down': 'Down',
   'rsip.rsipinsightsPanel.flat': 'Flat',
@@ -1196,128 +1224,216 @@ export const enTranslations = {
   'rsip.rsipinsightsPanel.high': 'High',
   'rsip.rsipinsightsPanel.medium': 'Medium',
   'rsip.rsipinsightsPanel.low': 'Low',
-  'rsip.rsipinsightsPanel.activePolicies': 'Active Policies',
-  'rsip.rsipinsightsPanel.14dSuccessRate': '14d Success Rate',
-  'rsip.rsipinsightsPanel.passiveCoverage': 'Passive Coverage',
-  'rsip.rsipinsightsPanel.reinforcementCoverage': 'Reinforcement Coverage',
-  'rsip.rsipinsightsPanel.maxNodeTrend': 'Max-node trend',
-  'rsip.rsipinsightsPanel.runDurationTrend': 'Run-duration trend',
-  'rsip.rsipinsightsPanel.collapsesIn14Days': 'Collapses in 14 days',
+  'rsip.rsipinsightsPanel.activePolicies': 'Policies in the tree',
+  'rsip.rsipinsightsPanel.14dSuccessRate': 'Kept rate, last 14 days',
+  'rsip.rsipinsightsPanel.successCounts': 'Kept {kept} · broken {broken}',
+  'rsip.rsipinsightsPanel.noRecords': 'Nothing recorded in the last 14 days',
+  'rsip.rsipinsightsPanel.passiveCoverage': 'Passive policies',
+  'rsip.rsipinsightsPanel.reinforcementCoverage': 'Reinforced policies',
+  'rsip.rsipinsightsPanel.maxNodeTrend': 'Tree size, run to run',
+  'rsip.rsipinsightsPanel.runDurationTrend': 'Run length, run to run',
+  'rsip.rsipinsightsPanel.collapsesIn14Days': 'Runs ended in the last 14 days',
   'rsip.rsipinsightsPanel.ruralFirstCandidateQueue':
-    'Rural-first candidate queue',
+    'Easy wins to lock in first',
+  'rsip.rsipinsightsPanel.ruralFirstExplain':
+    'Policies that cost little to break and that you rarely break. Make these solid before taking on the hard ones (“surround the cities from the countryside”).',
   'rsip.rsipinsightsPanel.noLowCostCandidatesDetectedYet':
-    'No low-cost candidates detected yet.',
-  'rsip.rsipinsightsPanel.failureCost': 'Failure cost',
-  'rsip.rsipinsightsPanel.violationRate': 'Violation rate',
-  'rsip.rsipinsightsPanel.recommendationAssistant': 'Recommendation assistant',
+    'None yet. Keep marking your policies each day.',
+  'rsip.rsipinsightsPanel.recommendationAssistant': 'Suggestions',
   'rsip.rsipinsightsPanel.noRecommendationYetContinueExecutionToCollectMoreSignal':
-    'No recommendation yet. Continue execution to collect more signal.',
-  'rsip.rsipNodeCard.cancelReparent': 'Cancel reparent',
-  'rsip.rsipNodeCard.changeParent': 'Change parent',
-  'rsip.rsipNodeCard.markAsFailedDeleteThisNodeAndAllDescendants':
-    'Mark as failed (delete this node and all descendants)',
+    'No suggestions yet. They appear as you keep marking your policies.',
+  'rsip.rsipNodeCard.cancelReparent': 'Cancel move',
+  'rsip.rsipNodeCard.changeParent': 'Move under another policy',
+  'rsip.rsipNodeCard.edit': 'Edit',
+  'rsip.rsipNodeCard.editHint':
+    'Edit the wording, timer or type, or delete a policy created by mistake',
+  'rsip.rsipNodeCard.violate': 'Violate',
+  'rsip.rsipNodeCard.violateHint':
+    'I broke this rule: record a violation (the policy and its branch move to the policy library)',
+  'rsip.rsipNodeCard.daysToNext': '{days} days to next',
+  'rsip.rsipNodeCard.kept': 'Kept',
+  'rsip.rsipNodeCard.keptHint': 'Record that you kept this today',
+  'rsip.rsipNodeCard.keptToday': 'Kept today',
+  'rsip.rsipNodeCard.violatedToday': 'Broken today',
+  'rsip.rsipTodayList.heading': "Today's policies",
+  'rsip.rsipTodayList.summary': '{pending} left to mark · {kept} kept',
+  'rsip.rsipTodayList.allDone':
+    'Everything is marked for today. See you tomorrow.',
+  'rsip.rsipTodayList.kept': 'Kept it today',
+  'rsip.rsipTodayList.violationAbsorbed':
+    'Reinforced ×{level}: a violation uses up one layer and the policy stays.',
+  'rsip.rsipTodayList.violationRemovesBranch':
+    'A violation removes this and {count} other policies.',
+  'rsip.rsipTodayList.violationRemovesOne': 'A violation removes this policy.',
+  'rsip.rsipTodayList.reinforce': 'Reinforce +1',
+  'rsip.rsipTodayList.reinforcementHint':
+    'Reinforcement: a violation uses up a layer instead of removing the policy.',
   'rsip.rsipPolicyLibrary.policyLibrary': 'Policy Library',
   'rsip.rsipPolicyLibrary.noArchivedPoliciesYetRemovedNodesWillBeStored':
-    'No archived policies yet. Removed nodes will be stored here and can be restored anytime.',
+    'The library is empty. Policies removed by a violation are kept here, and you can restore them any time.',
   'rsip.rsipPolicyLibrary.archivedEntriesPreserveInternalizationProgressAndCanBeRestored':
-    'Archived entries preserve internalization progress and can be restored under any parent.',
-  'rsip.rsipPolicyLibrary.restoreAsNewRoot': 'Restore as new root',
+    'Policies removed by a violation. A restored policy starts again at New, and keeps the days you have kept it so far.',
+  'rsip.rsipPolicyLibrary.restoreAsNewRoot': 'Top level',
+  'rsip.rsipPolicyLibrary.restoreTo': 'Restore to',
+  'rsip.rsipPolicyLibrary.restored':
+    'Restored “{title}”. It starts again at New.',
   'rsip.rsipRunHistory.runHistory': 'Run History',
   'rsip.rsipRunHistory.noCollapseRecordsYetSignificantRollbacksWillBeRecorded':
-    'No collapse records yet. Significant rollbacks will be recorded here.',
+    'No run has ended yet.',
+  'rsip.rsipRunHistory.explain':
+    'A run lasts from the start of your tree until you break a top-level policy, a group goes past its allowed violations, or the tree is emptied. Breaking a policy that sits under another one does not end the run.',
+  'rsip.rsipRunHistory.current': 'Run #{number} in progress · day {days}',
   'rsip.rsipRunHistory.totalRuns': 'Total runs',
   'rsip.rsipRunHistory.longestDuration': 'Longest duration',
-  'rsip.rsipRunHistory.avgPeakNodes': 'Avg. peak nodes',
+  'rsip.rsipRunHistory.avgPeakNodes': 'Avg. most policies per run',
   'rsip.rsipRunHistory.inProgress': 'In progress',
-  'rsip.rsipRunHistory.collapseReason': 'Collapse reason:',
+  'rsip.rsipRunHistory.collapseReason': 'Ended by:',
   'rsip.rsipSplitModeSection.sleepTemplate': 'Sleep template',
   'rsip.rsipSplitModeSection.exerciseTemplate': 'Exercise template',
   'rsip.rsipSplitModeSection.dietTemplate': 'Diet template',
-  'rsip.rsipSplitModeSection.splitModeShatterOversizedPolicies':
-    'Split mode (shatter oversized policies)',
-  'rsip.rsipSplitModeSection.enable': 'Enable',
+  'rsip.rsipSplitModeSection.heading': 'Break a big goal into small policies',
+  'rsip.rsipSplitModeSection.explain':
+    'Start from a template or write your own. Each one should be a concrete action you can finish today.',
+  'rsip.rsipSplitModeSection.templates': 'Templates:',
+  'rsip.rsipSplitModeSection.goalLabel': 'Goal',
+  'rsip.rsipSplitModeSection.rowTitleLabel': 'Policy {number} title',
+  'rsip.rsipSplitModeSection.rowRuleLabel': 'Policy {number} rule',
+  'rsip.rsipSplitModeSection.removeRow': 'Remove policy {number}',
+  'rsip.rsipSplitModeSection.goesUnder':
+    'These go under “{title}”, the parent chosen in the form above.',
+  'rsip.rsipSplitModeSection.goesTopLevel':
+    'These go at the top level. To put them under a policy, choose a parent in the form above.',
+  'rsip.rsipSplitModeSection.strictKeepOne':
+    'Strict mode adds one policy a day. Keep one row now and add the others on the following days.',
+  'rsip.rsipSplitModeSection.addThese': 'Add to the tree ({count})',
   'rsip.rsipSplitModeSection.goalEGSleepEarlyAndWakeEarly':
     'Goal, e.g. Sleep early and wake early',
   'rsip.rsipSplitModeSection.addSubPolicy': 'Add sub-policy',
   'rsip.rsipSplitModeSection.subPolicyTitle': 'Sub-policy title',
   'rsip.rsipSplitModeSection.subPolicyRule': 'Sub-policy rule',
   'rsip.rsipSplitModeSection.passive': 'Passive',
-  'rsip.rsipSplitModeSection.createSplitPolicies': 'Create split policies',
   'rsip.rsipTaskLinkConfirmationDialog.confirmTaskIntegration':
     'Confirm task integration',
   'rsip.rsipTaskLinkConfirmationDialog.markPolicyNodeTitleAsViolatedThisMay':
-    'Mark policy "{nodeTitle}" as violated? This may remove nodes and their descendants and consume group tolerance.',
+    "Record a violation of “{nodeTitle}”? It and the policies under it may move to the library, and it uses up its group's allowed violations.",
   'rsip.rsipTaskLinkConfirmationDialog.markPolicyNodeTitleAsExecutedToday':
-    'Mark policy "{nodeTitle}" as executed today?',
+    'Mark “{nodeTitle}” as kept today?',
   'rsip.rsipTaskLinkConfirmationDialog.confirm': 'Confirm',
-  'rsip.rsipTaskLinkPanel.rsipTaskIntegration': 'RSIP <-> Task Integration',
+  'rsip.rsipTaskLinkPanel.rsipTaskIntegration': 'Link tasks and policies',
   'rsip.rsipTaskLinkPanel.taskEventsCanAutoUpdateRsipRsipTaskActionsDefaultTo':
-    'Task events can auto-update RSIP. RSIP->task actions default to confirmation. Link conflicts use last-write-wins (latest update).',
-  'rsip.rsipTaskLinkPanel.taskRsip': 'Task -> RSIP',
-  'rsip.rsipTaskLinkPanel.rsipTask': 'RSIP -> Task',
+    'Let tasks and policies move each other along. For example, finishing a focus task can mark the matching policy as kept.',
+  'rsip.rsipTaskLinkPanel.taskRsip': 'Task updates a policy',
+  'rsip.rsipTaskLinkPanel.rsipTask': 'Policy prompts a task',
+  'rsip.rsipTaskLinkPanel.direction': 'Which side starts it',
+  'rsip.rsipTaskLinkPanel.needsTasks':
+    'Once you have a task, you can set it to mark a policy as kept when you finish it.',
+  'rsip.rsipTaskLinkPanel.needsPolicies':
+    'Add a policy first; then you can link it to a task here.',
   'rsip.rsipTree.noPoliciesYetAddOneFromTheFormAbove':
     'No policies yet. Add one from the form above.',
   'rsip.rsipTree.cannotChooseThisNodeAsParentWouldCreateA':
-    'Cannot choose this node as parent (would create a cycle).',
-  'rsip.rsipTree.selectANewParent': 'Select a new parent',
+    "It can't go under a policy that sits below it.",
+  'rsip.rsipTree.selectANewParent': 'Choose where it goes',
   'rsip.rsipTree.moving': 'Moving: ',
   'rsip.rsipTree.tapANodeToSetAsParentOr':
-    '. Tap a node to set as parent, or make it a root.',
-  'rsip.rsipTree.makeRoot': 'Make root',
-  'rsip.rsipTreeTab.policyExecutionTracking': 'Policy Execution Tracking',
+    '. Tap a policy to put it under that one, or move it to the top level.',
+  'rsip.rsipTree.makeRoot': 'Top level',
+  'rsip.rsipTree.canvasHint': 'Drag to pan · Ctrl/⌘ + scroll or pinch to zoom',
+  'rsip.rsipNodeEditDialog.title': 'Edit policy',
+  'rsip.rsipNodeEditDialog.save': 'Save',
+  'rsip.rsipNodeEditDialog.close': 'Close',
+  'rsip.rsipNodeEditDialog.required': 'Title and rule are both required.',
+  'rsip.rsipNodeEditDialog.ruleChangeResets':
+    'Strict mode: a new rule is a new commitment. Saving sends this policy back to New, with its streak and reinforcement cleared.',
+  'rsip.rsipNodeEditDialog.saveFailed': 'Could not save. Try again.',
+  'rsip.rsipNodeEditDialog.mistakeHeading': 'Created by mistake?',
+  'rsip.rsipNodeEditDialog.mistakeExplain':
+    'Deleting removes the policy without recording a violation or keeping it in the policy library. If you broke the rule, use Violate on the card instead.',
+  'rsip.rsipNodeEditDialog.delete': 'Delete this policy',
+  'rsip.rsipNodeEditDialog.confirmDeleteSingle':
+    'Permanently delete “{title}”? This cannot be undone.',
+  'rsip.rsipNodeEditDialog.confirmDeleteWithChildren':
+    'Permanently delete “{title}” and the {count} policies under it? This cannot be undone.',
+  'rsip.rsipNodeEditDialog.confirmDelete': 'Delete permanently',
+  'rsip.rsipNodeEditDialog.deleteFailed': 'Could not delete. Try again.',
+  'rsip.rsipGroupDialog.title': 'New policy group',
+  'rsip.rsipGroupDialog.explain':
+    'Group policies that depend on each other. The group can absorb a set number of violations; once a violation goes past that, every policy in the group moves to the library together.',
+  'rsip.rsipGroupDialog.name': 'Group name',
+  'rsip.rsipGroupDialog.namePlaceholder': 'e.g. Sleep',
+  'rsip.rsipGroupDialog.icon': 'Icon',
+  'rsip.rsipGroupDialog.tolerance': 'Violations allowed',
+  'rsip.rsipGroupDialog.toleranceHint':
+    'The first {count} policies of this group lost to violations go to the library one by one. The next one takes the whole group with it.',
+  'rsip.rsipGroupDialog.toleranceZero':
+    '0: any violation in this group moves the whole group to the library.',
+  'rsip.rsipGroupDialog.nameRequired': 'Give the group a name.',
+  'rsip.rsipGroupDialog.createFailed': 'Could not create the group. Try again.',
+  'rsip.rsipGroupDialog.create': 'Create group',
   'rsip.rsipViolationDialog.closeDialog': 'Close dialog',
   'rsip.rsipViolationDialog.confirmViolation': 'Confirm violation',
-  'rsip.rsipViolationDialog.thisActionCannotBeUndone':
-    'This action cannot be undone',
-  'rsip.rsipViolationDialog.impactedDescendants': 'Impacted descendants:',
+  'rsip.rsipViolationDialog.recordedInStats':
+    'The violation is recorded in your stats and cannot be withdrawn.',
+  'rsip.rsipViolationDialog.impactedDescendants': 'Also removed:',
   'rsip.rsipViolationDialog.violationReasonOptional':
     'Violation reason (optional)',
   'rsip.rsipViolationDialog.repairHintOptional': 'Repair hint (optional)',
   'rsip.rsipViolationDialog.confirmViolationVariant2': 'Confirm violation',
   'rsip.useRsipreparent.aPreviousReparentSaveIsStillInProgressTry':
-    'A previous reparent save is still in progress. Try again when it finishes.',
+    'The previous move is still saving. Try again in a moment.',
   'rsip.useRsipreparent.theNodeToMoveNoLongerExistsRefreshAnd':
-    'The node to move no longer exists. Refresh and try again.',
+    'That policy no longer exists. Refresh and try again.',
   'rsip.useRsipreparent.theSelectedParentNoLongerExistsChooseAnotherParent':
-    'The selected parent no longer exists. Choose another parent.',
+    'That policy no longer exists. Choose another one.',
   'rsip.useRsipreparent.cannotSelectTheNodeItselfAsParent':
-    'Cannot select the node itself as parent.',
+    "A policy can't go under itself.",
   'rsip.useRsipreparent.cannotMoveANodeUnderItsDescendant':
-    'Cannot move a node under its descendant.',
+    "It can't go under a policy that sits below it.",
   'rsip.useRsipreparent.couldNotSaveTheNewParentTryAgain':
-    'Could not save the new parent. Try again.',
+    'Could not save the move. Try again.',
   'rsip.useRsiptimers.timerComplete': 'Timer complete',
-  'rsip.useRsiptimers.rsipTimerHasEnded': 'RSIP timer has ended',
+  'rsip.useRsiptimers.rsipTimerHasEnded': 'Your policy timer has ended',
   'rsip.useRsiptimers.minutesMin': '{minutes} min',
-  'rsip.useRsipviewCreationActions.enterPolicyGroupName':
-    'Enter policy group name',
-  'rsip.useRsipviewCreationActions.enterFaultToleranceInteger':
-    'Enter fault tolerance (integer)',
-  'rsip.useRsipviewCreationActions.optionalInputGroupEmoji':
-    'Optional: input group emoji',
   'rsip.useRsipviewCreationActions.strictModeAllowsOneNewPolicyPerDayKeep':
     'Strict mode allows one new policy per day. Keep one valid item or switch to free mode.',
-  'rsip.taskLink.rsipTaskLinkForm.selectRsipNode': 'Select RSIP node',
-  'rsip.taskLink.rsipTaskLinkForm.selectTaskGroup': 'Select task/group',
+  'rsip.useRsipviewCreationActions.addedOne':
+    'Added “{title}”. It is highlighted in the tree below.',
+  'rsip.useRsipviewCreationActions.addedMany':
+    'Added {count} policies. The first is highlighted in the tree below.',
+  'rsip.taskLink.rsipTaskLinkForm.selectRsipNode': 'Choose a policy',
+  'rsip.taskLink.rsipTaskLinkForm.selectTaskGroup': 'Choose a task',
   'rsip.taskLink.rsipTaskLinkForm.group': 'Group',
   'rsip.taskLink.rsipTaskLinkForm.task': 'Task',
   'rsip.taskLink.rsipTaskLinkForm.addLink': 'Add link',
-  'rsip.taskLink.rsipTaskLinkList.noIntegrationLinksYet':
-    'No integration links yet.',
-  'rsip.taskLink.rsipTaskLinkList.node': 'Node',
-  'rsip.taskLink.rsipTaskLinkList.target': 'Target',
-  'rsip.taskLink.rsipTaskLinkList.enabled': 'Enabled',
-  'rsip.taskLink.rsipTaskLinkList.disabled': 'Disabled',
+  'rsip.taskLink.rsipTaskLinkForm.automation': 'Ask first or not',
+  'rsip.taskLink.rsipTaskLinkForm.effect': 'What happens',
+  'rsip.taskLink.rsipTaskLinkForm.event': 'When',
+  'rsip.taskLink.rsipTaskLinkList.noIntegrationLinksYet': 'No links yet.',
+  'rsip.taskLink.rsipTaskLinkList.toggle': 'Link active: {sentence}',
+  'rsip.taskLink.rsipTaskLinkList.missingPolicy': 'a removed policy',
+  'rsip.taskLink.rsipTaskLinkList.missingTask': 'a deleted task',
   'rsip.taskLink.taskLinkUi.taskCompleted': 'Task completed',
-  'rsip.taskLink.taskLinkUi.taskInterrupted': 'Task interrupted',
-  'rsip.taskLink.taskLinkUi.groupCycleCompleted': 'Group cycle completed',
-  'rsip.taskLink.taskLinkUi.rsipMarkedExecuted': 'RSIP marked executed',
-  'rsip.taskLink.taskLinkUi.markRsipExecuted': 'Mark RSIP executed',
-  'rsip.taskLink.taskLinkUi.markRsipViolated': 'Mark RSIP violated',
-  'rsip.taskLink.taskLinkUi.promptStartTask': 'Prompt start task',
-  'rsip.taskLink.taskLinkUi.promptScheduleTask': 'Prompt schedule task',
-  'rsip.taskLink.taskLinkUi.auto': 'Auto',
-  'rsip.taskLink.taskLinkUi.confirm': 'Confirm',
+  'rsip.taskLink.words.completed': 'is completed',
+  'rsip.taskLink.words.interrupted': 'is interrupted',
+  'rsip.taskLink.words.cycleCompleted': 'finishes a full cycle (task groups)',
+  'rsip.taskLink.words.policyKept': 'is marked kept',
+  'rsip.taskLink.words.kept': 'kept',
+  'rsip.taskLink.words.broken': 'broken (a violation)',
+  'rsip.taskLink.words.start': 'start',
+  'rsip.taskLink.words.schedule': 'schedule',
+  'rsip.taskLink.words.automatically': 'automatically',
+  'rsip.taskLink.words.afterAsking': 'after asking me,',
+  'rsip.taskLink.form.whenTask': 'When task',
+  'rsip.taskLink.form.then': ',',
+  'rsip.taskLink.form.markPolicy': 'mark policy',
+  'rsip.taskLink.form.as': 'as',
+  'rsip.taskLink.form.whenPolicy': 'When policy',
+  'rsip.taskLink.form.isKeptThen': 'is marked kept,',
+  'rsip.taskLink.form.task': 'task',
+  'rsip.taskLink.sentence.taskToPolicy':
+    'When task “{task}” {event}, {automation} mark “{policy}” as {effect}.',
+  'rsip.taskLink.sentence.policyToTask':
+    'When “{policy}” is marked kept, {automation} {effect} task “{task}”.',
   'ruleManager.ruleManagerViewView.loadingRules': 'Loading rules...',
   'ruleManager.ruleManagerViewView.confirmDeletion': 'Confirm deletion',
   'ruleManager.ruleManagerViewView.deleteRuleDeleteConfirmationRuleName':

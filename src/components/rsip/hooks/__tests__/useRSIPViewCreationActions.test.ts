@@ -10,6 +10,7 @@ import {
   createLocalStorageMock,
 } from '../../../../test/factories';
 import { createGroup, createNode, createState } from './testHelpers';
+import { toast, type ToastMessage } from '../../../../utils/toast';
 
 const NOW = new Date('2026-07-14T10:20:30.000Z');
 const UUID_1 = '00000000-0000-4000-8000-000000000001';
@@ -263,8 +264,10 @@ describe('useRSIPViewCreationActions', () => {
     const existing = createNode({ id: 'existing' });
     const onCreateNodes = vi.fn(async () => undefined);
     const onSaveMeta = vi.fn(async () => undefined);
-    const setTitle = vi.fn();
-    const setRule = vi.fn();
+    const resetCreateDraft = vi.fn();
+    const requestFocus = vi.fn();
+    const toasts: ToastMessage[] = [];
+    const unsubscribe = toast.subscribe((message) => toasts.push(message));
     const { result } = renderCreationActions(
       {
         nodes: [existing],
@@ -278,13 +281,14 @@ describe('useRSIPViewCreationActions', () => {
         createType: 'routine',
         createEmoji: '🌅',
         createIsPassive: true,
-        setTitle,
-        setRule,
+        resetCreateDraft,
+        requestFocus,
       },
       { onCreateNodes, onSaveMeta },
     );
 
     await act(() => result.current.handleAddSingle());
+    unsubscribe();
 
     const expectedNode: RSIPNode = {
       id: UUID_1,
@@ -302,8 +306,15 @@ describe('useRSIPViewCreationActions', () => {
     };
     expect(onCreateNodes).toHaveBeenCalledWith([expectedNode]);
     expect(onSaveMeta).not.toHaveBeenCalled();
-    expect(setTitle).toHaveBeenCalledWith('');
-    expect(setRule).toHaveBeenCalledWith('');
+    // Timer, type and passive must not carry over into the next policy.
+    expect(resetCreateDraft).toHaveBeenCalledOnce();
+    expect(requestFocus).toHaveBeenCalledWith(UUID_1);
+    expect(toasts).toEqual([
+      expect.objectContaining({
+        kind: 'success',
+        message: 'Added “Morning policy”. It is highlighted in the tree below.',
+      }),
+    ]);
   });
 
   it('waits for the node-save callback before clearing the form', async () => {
@@ -311,10 +322,10 @@ describe('useRSIPViewCreationActions', () => {
     const deferred = createDeferred();
     const onCreateNodes = vi.fn(() => deferred.promise);
     const onSaveMeta = vi.fn(async () => undefined);
-    const setTitle = vi.fn();
-    const setRule = vi.fn();
+    const resetCreateDraft = vi.fn();
+    const requestFocus = vi.fn();
     const { result } = renderCreationActions(
-      { title: 'Policy', rule: 'Rule', setTitle, setRule },
+      { title: 'Policy', rule: 'Rule', resetCreateDraft, requestFocus },
       { onCreateNodes, onSaveMeta },
     );
 
@@ -325,7 +336,8 @@ describe('useRSIPViewCreationActions', () => {
 
     expect(onCreateNodes).toHaveBeenCalledOnce();
     expect(onSaveMeta).not.toHaveBeenCalled();
-    expect(setTitle).not.toHaveBeenCalled();
+    expect(resetCreateDraft).not.toHaveBeenCalled();
+    expect(requestFocus).not.toHaveBeenCalled();
 
     await act(async () => {
       deferred.resolve();
@@ -333,8 +345,8 @@ describe('useRSIPViewCreationActions', () => {
     });
 
     expect(onSaveMeta).not.toHaveBeenCalled();
-    expect(setTitle).toHaveBeenCalledWith('');
-    expect(setRule).toHaveBeenCalledWith('');
+    expect(resetCreateDraft).toHaveBeenCalledOnce();
+    expect(requestFocus).toHaveBeenCalledWith(UUID_1);
   });
 
   it('coalesces repeated single-node submissions while the atomic save is pending', async () => {
@@ -369,10 +381,10 @@ describe('useRSIPViewCreationActions', () => {
   it('surfaces a node-save failure without falsely marking or clearing the draft', async () => {
     const failure = new Error('save failed');
     const onSaveMeta = vi.fn();
-    const setTitle = vi.fn();
-    const setRule = vi.fn();
+    const resetCreateDraft = vi.fn();
+    const requestFocus = vi.fn();
     const { result } = renderCreationActions(
-      { title: 'Policy', rule: 'Rule', setTitle, setRule },
+      { title: 'Policy', rule: 'Rule', resetCreateDraft, requestFocus },
       {
         onCreateNodes: vi.fn(() => Promise.reject(failure)),
         onSaveMeta,
@@ -386,8 +398,8 @@ describe('useRSIPViewCreationActions', () => {
 
     await expect(submission).rejects.toBe(failure);
     expect(onSaveMeta).not.toHaveBeenCalled();
-    expect(setTitle).not.toHaveBeenCalled();
-    expect(setRule).not.toHaveBeenCalled();
+    expect(resetCreateDraft).not.toHaveBeenCalled();
+    expect(requestFocus).not.toHaveBeenCalled();
   });
 
   it('applies a split template with fresh row identities and leaves its source unchanged', () => {
@@ -499,10 +511,14 @@ describe('useRSIPViewCreationActions', () => {
     const onSaveMeta = vi.fn(async () => undefined);
     const setSplitItems = vi.fn();
     const setSplitGoal = vi.fn();
+    const requestFocus = vi.fn();
+    const toasts: ToastMessage[] = [];
+    const unsubscribe = toast.subscribe((message) => toasts.push(message));
     const { result } = renderCreationActions(
       {
         nodes: [existing],
         meta: { allowMultiplePerDay: true },
+        requestFocus,
         selectedParentId: 'parent-1',
         selectedGroupId: 'group-1',
         createType: 'policy',
@@ -530,6 +546,7 @@ describe('useRSIPViewCreationActions', () => {
     );
 
     await act(() => result.current.handleSubmitSplit());
+    unsubscribe();
 
     const baseSort = Math.floor(NOW.getTime() / 1000);
     expect(onCreateNodes).toHaveBeenCalledWith([
@@ -563,6 +580,10 @@ describe('useRSIPViewCreationActions', () => {
     expect(onSaveMeta).not.toHaveBeenCalled();
     expect(setSplitItems).toHaveBeenCalledWith([]);
     expect(setSplitGoal).toHaveBeenCalledWith('');
+    expect(requestFocus).toHaveBeenCalledWith(UUID_1);
+    expect(toasts.map((message) => message.message)).toEqual([
+      'Added 2 policies. The first is highlighted in the tree below.',
+    ]);
   });
 
   it('prevents duplicate split submissions until the first save has settled', async () => {
@@ -625,16 +646,18 @@ describe('useRSIPViewCreationActions', () => {
     const onCreateGroup = vi.fn(async () => group);
     const onSaveGroups = vi.fn();
     const setSelectedGroupId = vi.fn();
-    vi.spyOn(window, 'prompt')
-      .mockReturnValueOnce('  Remote group  ')
-      .mockReturnValueOnce('-2.7')
-      .mockReturnValueOnce('  🛰️  ');
     const { result } = renderCreationActions(
       { setSelectedGroupId },
       { onCreateGroup, onSaveGroups },
     );
 
-    await act(() => result.current.handleCreateGroup());
+    await act(() =>
+      result.current.handleCreateGroup({
+        title: '  Remote group  ',
+        faultTolerance: -2.7,
+        emoji: '  🛰️  ',
+      }),
+    );
 
     expect(onCreateGroup).toHaveBeenCalledWith('Remote group', 0, '🛰️');
     expect(onSaveGroups).not.toHaveBeenCalled();
@@ -643,10 +666,6 @@ describe('useRSIPViewCreationActions', () => {
 
   it('falls back to local group creation with safe defaults and awaits its save callback', async () => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(UUID_1);
-    vi.spyOn(window, 'prompt')
-      .mockReturnValueOnce('  Local group  ')
-      .mockReturnValueOnce('not-a-number')
-      .mockReturnValueOnce('   ');
     const existing = createGroup({ id: 'existing' });
     const deferred = createDeferred();
     const onSaveGroups = vi.fn(() => deferred.promise);
@@ -658,7 +677,11 @@ describe('useRSIPViewCreationActions', () => {
 
     let creation!: Promise<void>;
     act(() => {
-      creation = result.current.handleCreateGroup();
+      creation = result.current.handleCreateGroup({
+        title: '  Local group  ',
+        faultTolerance: Number.NaN,
+        emoji: '   ',
+      });
     });
 
     expect(onSaveGroups).toHaveBeenCalledWith([
@@ -681,26 +704,21 @@ describe('useRSIPViewCreationActions', () => {
     expect(setSelectedGroupId).toHaveBeenCalledWith(UUID_1);
   });
 
-  it('does not open another group prompt while group persistence is pending', async () => {
+  it('ignores a second submission while group persistence is pending', async () => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(UUID_1);
-    const prompt = vi
-      .spyOn(window, 'prompt')
-      .mockReturnValueOnce('Group')
-      .mockReturnValueOnce('1')
-      .mockReturnValueOnce('🧱');
     const deferred = createDeferred();
     const onSaveGroups = vi.fn(() => deferred.promise);
     const { result } = renderCreationActions({}, { onSaveGroups });
+    const draft = { title: 'Group', faultTolerance: 1, emoji: '🧱' };
 
     let firstCreation!: Promise<void>;
     let duplicateCreation!: Promise<void>;
     act(() => {
-      firstCreation = result.current.handleCreateGroup();
-      duplicateCreation = result.current.handleCreateGroup();
+      firstCreation = result.current.handleCreateGroup(draft);
+      duplicateCreation = result.current.handleCreateGroup(draft);
     });
 
     await duplicateCreation;
-    expect(prompt).toHaveBeenCalledTimes(3);
     expect(onSaveGroups).toHaveBeenCalledOnce();
 
     await act(async () => {
@@ -709,8 +727,7 @@ describe('useRSIPViewCreationActions', () => {
     });
   });
 
-  it('cancels group creation without prompting for extra fields or saving', async () => {
-    const prompt = vi.spyOn(window, 'prompt').mockReturnValueOnce('   ');
+  it('saves nothing for a group without a name', async () => {
     const onCreateGroup = vi.fn();
     const onSaveGroups = vi.fn();
     const { result } = renderCreationActions(
@@ -718,12 +735,14 @@ describe('useRSIPViewCreationActions', () => {
       { onCreateGroup, onSaveGroups },
     );
 
-    await act(() => result.current.handleCreateGroup());
+    await act(() =>
+      result.current.handleCreateGroup({ title: '   ', faultTolerance: 1 }),
+    );
 
-    expect(prompt).toHaveBeenCalledOnce();
     expect(onCreateGroup).not.toHaveBeenCalled();
     expect(onSaveGroups).not.toHaveBeenCalled();
   });
+
   it('B05 refuses a strict-mode template batch without saving any nodes', async () => {
     const { result, props } = renderCreationActions({
       meta: { allowMultiplePerDay: false },

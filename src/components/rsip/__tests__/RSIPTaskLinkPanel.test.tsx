@@ -33,13 +33,18 @@ function renderPanel(
 }
 
 describe('RSIPTaskLinkPanel', () => {
-  it('creates a task-to-RSIP link from the editor selections', () => {
+  it('builds a task-to-policy link as a sentence', () => {
     const onUpsertLinks = renderPanel();
-    const selects = screen.getAllByRole('combobox');
-    fireEvent.change(selects[0], { target: { value: node.id } });
-    fireEvent.change(selects[1], { target: { value: chain.id } });
+
+    fireEvent.change(screen.getByLabelText('Choose a task'), {
+      target: { value: chain.id },
+    });
+    fireEvent.change(screen.getByLabelText('Choose a policy'), {
+      target: { value: node.id },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Add link' }));
 
+    expect(screen.getByText('When task')).toBeVisible();
     expect(onUpsertLinks).toHaveBeenCalledWith([
       expect.objectContaining({
         rsipNodeId: node.id,
@@ -52,7 +57,7 @@ describe('RSIPTaskLinkPanel', () => {
     ]);
   });
 
-  it('toggles and deletes existing links while fixed to a chain', () => {
+  it('describes, toggles and deletes existing links while fixed to a chain', () => {
     const link: RSIPTaskLink = {
       id: 'link-1',
       rsipNodeId: node.id,
@@ -66,13 +71,35 @@ describe('RSIPTaskLinkPanel', () => {
     };
     const onUpsertLinks = vi.fn();
     renderPanel({ links: [link], fixedChainId: chain.id, onUpsertLinks });
-    expect(screen.getAllByRole('combobox')).toHaveLength(4);
+    const sentence =
+      'When task “Task” is completed, automatically mark “Policy” as kept.';
+    expect(screen.getByText(sentence)).toBeVisible();
+    expect(screen.queryByLabelText('Choose a task')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Enabled' }));
+    fireEvent.click(
+      screen.getByRole('switch', { name: `Link active: ${sentence}` }),
+    );
     expect(onUpsertLinks).toHaveBeenCalledWith([
       expect.objectContaining({ id: link.id, isActive: false }),
     ]);
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     expect(onUpsertLinks).toHaveBeenLastCalledWith([]);
+  });
+
+  it('replaces empty menus with one line when there is nothing to link', () => {
+    renderPanel({ chains: [] });
+
+    expect(
+      screen.getByText(/Once you have a task, you can set it to mark a policy/),
+    ).toBeVisible();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByText('No links yet.')).not.toBeInTheDocument();
+  });
+
+  it('asks for a policy first when the tree is empty', () => {
+    renderPanel({ nodes: [] });
+
+    expect(screen.getByText(/Add a policy first/)).toBeVisible();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 });

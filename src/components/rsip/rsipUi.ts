@@ -1,6 +1,24 @@
+import type { Translator } from '../../i18n';
 import { translate } from '../../i18n/translate';
+import type { RSIPNodeGroup, RSIPStabilityPhase } from '../../types';
+
+/** Growth stages, matching the stage table in docs/features/DOMAIN_RSIP.md. */
+export const RSIP_PHASE_ICON: Record<RSIPStabilityPhase, string> = {
+  E0: '🌱',
+  E1: '🌿',
+  E2: '🌳',
+};
+
+export function getPhaseLabel(t: Translator, phase: RSIPStabilityPhase) {
+  if (phase === 'E2') return t('rsip.rsipPhaseBadge.internalized');
+  if (phase === 'E1') return t('rsip.rsipPhaseBadge.stable');
+  return t('rsip.rsipPhaseBadge.new');
+}
+
+export const DEFAULT_RSIP_TYPE = 'policy';
+
 export const rsipTypeEmojiMap: Record<string, string> = {
-  policy: '📝',
+  policy: '📜',
   habit: '🔄',
   reward: '🌟',
   penalty: '❌',
@@ -9,6 +27,19 @@ export const rsipTypeEmojiMap: Record<string, string> = {
   trigger: '➡️',
   reminder: '⏰',
 };
+
+/** A group as a choice: its name and how many violations it can still take. */
+export function groupOptionLabel(group: RSIPNodeGroup, t: Translator): string {
+  const remaining = Math.max(
+    0,
+    group.faultTolerance - (group.faultToleranceUsed ?? 0),
+  );
+  const label = t('rsip.rsipForm.groupOption', {
+    title: group.title,
+    remaining,
+  });
+  return group.emoji ? `${group.emoji} ${label}` : label;
+}
 
 export function getRsipTypeLabel(language: string, type: string): string {
   const locale = language === 'zh' ? 'zh' : 'en';

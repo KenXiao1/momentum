@@ -2,7 +2,8 @@
 .rsip-canvas-wrapper {
   position: relative;
   touch-action: none; /* let react-zoom-pan-pinch handle gestures */
-  overscroll-behavior: contain;
+  /* No overscroll-behavior here: a plain wheel must reach the page. Wheel zoom
+     needs Ctrl/⌘, and the library cancels those wheels itself. */
 
   /* Override library defaults (fit-content) so the viewport size is stable */
   width: 100% !important;

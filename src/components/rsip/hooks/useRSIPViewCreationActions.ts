@@ -3,6 +3,7 @@ import type { RSIPNode, RSIPNodeGroup } from '../../../types';
 import type { RSIPViewProps } from '../../RSIPView.types';
 import { toast } from '../../../utils/toast';
 import type {
+  RSIPGroupDraft,
   RSIPViewActionSlice,
   RSIPViewStateSlice,
 } from './useRSIPViewModel.types';
@@ -45,10 +46,10 @@ export function useRSIPViewCreationActions({
     splitGoal,
     splitItems,
     setSelectedGroupId,
-    setTitle,
-    setRule,
     setSplitGoal,
     setSplitItems,
+    resetCreateDraft,
+    requestFocus,
     t,
   } = state;
   const { onSaveMeta, onCreateNodes, onSaveGroups, onCreateGroup } = props;
@@ -72,8 +73,10 @@ export function useRSIPViewCreationActions({
           })),
         };
       }
-      await onCreateNodes(pendingCreationRef.current.nodes);
+      const created = pendingCreationRef.current.nodes;
+      await onCreateNodes(created);
       pendingCreationRef.current = null;
+      return created;
     },
     [onCreateNodes],
   );
@@ -108,67 +111,52 @@ export function useRSIPViewCreationActions({
     });
   }, [onSaveMeta]);
 
-  const handleCreateGroup = useCallback(async () => {
-    if (groupCreationInFlightRef.current) {
-      return;
-    }
-    const titleInput = window.prompt(
-      t('rsip.useRsipviewCreationActions.enterPolicyGroupName'),
-    );
-    if (!titleInput?.trim()) {
-      return;
-    }
+  const handleCreateGroup = useCallback(
+    async (input: RSIPGroupDraft) => {
+      if (groupCreationInFlightRef.current) {
+        return;
+      }
+      const groupTitle = input.title.trim();
+      if (!groupTitle) {
+        return;
+      }
+      const faultTolerance = Number.isFinite(input.faultTolerance)
+        ? Math.max(0, Math.floor(input.faultTolerance))
+        : 1;
+      const emoji = input.emoji?.trim() || undefined;
 
-    const toleranceInput = window.prompt(
-      t('rsip.useRsipviewCreationActions.enterFaultToleranceInteger'),
-      '1',
-    );
-    const parsedFaultTolerance = Number(toleranceInput ?? '1');
-    const faultTolerance = Number.isFinite(parsedFaultTolerance)
-      ? Math.max(0, Math.floor(parsedFaultTolerance))
-      : 1;
-    const emoji =
-      window
-        .prompt(
-          t('rsip.useRsipviewCreationActions.optionalInputGroupEmoji'),
-          '🧱',
-        )
-        ?.trim() || undefined;
+      if (onCreateGroup) {
+        groupCreationInFlightRef.current = true;
+        try {
+          const group = await onCreateGroup(groupTitle, faultTolerance, emoji);
+          setSelectedGroupId(group.id);
+        } finally {
+          groupCreationInFlightRef.current = false;
+        }
+        return;
+      }
 
-    if (onCreateGroup) {
+      if (!onSaveGroups) {
+        return;
+      }
+
+      const nextGroup: RSIPNodeGroup = {
+        id: crypto.randomUUID(),
+        title: groupTitle,
+        faultTolerance,
+        emoji,
+        createdAt: new Date(),
+      };
       groupCreationInFlightRef.current = true;
       try {
-        const group = await onCreateGroup(
-          titleInput.trim(),
-          faultTolerance,
-          emoji,
-        );
-        setSelectedGroupId(group.id);
+        await onSaveGroups([...groups, nextGroup]);
+        setSelectedGroupId(nextGroup.id);
       } finally {
         groupCreationInFlightRef.current = false;
       }
-      return;
-    }
-
-    if (!onSaveGroups) {
-      return;
-    }
-
-    const nextGroup: RSIPNodeGroup = {
-      id: crypto.randomUUID(),
-      title: titleInput.trim(),
-      faultTolerance,
-      emoji,
-      createdAt: new Date(),
-    };
-    groupCreationInFlightRef.current = true;
-    try {
-      await onSaveGroups([...groups, nextGroup]);
-      setSelectedGroupId(nextGroup.id);
-    } finally {
-      groupCreationInFlightRef.current = false;
-    }
-  }, [groups, onCreateGroup, onSaveGroups, setSelectedGroupId, t]);
+    },
+    [groups, onCreateGroup, onSaveGroups, setSelectedGroupId],
+  );
 
   const handleAddSingle = useCallback(async () => {
     if (
@@ -193,9 +181,12 @@ export function useRSIPViewCreationActions({
     };
     nodeCreationInFlightRef.current = true;
     try {
-      await submitDraft([newNode]);
-      setTitle('');
-      setRule('');
+      const [created] = await submitDraft([newNode]);
+      resetCreateDraft();
+      requestFocus(created.id);
+      toast.success(
+        t('rsip.useRsipviewCreationActions.addedOne', { title: created.title }),
+      );
     } finally {
       nodeCreationInFlightRef.current = false;
     }
@@ -210,8 +201,9 @@ export function useRSIPViewCreationActions({
     rule,
     selectedGroupId,
     selectedParentId,
-    setRule,
-    setTitle,
+    resetCreateDraft,
+    requestFocus,
+    t,
     title,
   ]);
 
@@ -273,9 +265,19 @@ export function useRSIPViewCreationActions({
 
     nodeCreationInFlightRef.current = true;
     try {
-      await submitDraft(newNodes);
+      const created = await submitDraft(newNodes);
       setSplitItems([]);
       setSplitGoal('');
+      requestFocus(created[0].id);
+      toast.success(
+        created.length === 1
+          ? t('rsip.useRsipviewCreationActions.addedOne', {
+              title: created[0].title,
+            })
+          : t('rsip.useRsipviewCreationActions.addedMany', {
+              count: created.length,
+            }),
+      );
     } finally {
       nodeCreationInFlightRef.current = false;
     }
@@ -286,6 +288,7 @@ export function useRSIPViewCreationActions({
     createEmoji,
     createType,
     submitDraft,
+    requestFocus,
     selectedGroupId,
     selectedParentId,
     setSplitGoal,

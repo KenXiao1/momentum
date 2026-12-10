@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { RSIPLibraryEntry, RSIPTreeNode } from '../../types';
 import { useI18n } from '../../i18n';
 
@@ -32,6 +32,7 @@ export function RSIPPolicyLibrary({
   onRestore,
 }: RSIPPolicyLibraryProps) {
   const { t } = useI18n();
+  const selectIdPrefix = useId();
   const [parentSelections, setParentSelections] = useState<
     Record<string, string | undefined>
   >({});
@@ -111,8 +112,15 @@ export function RSIPPolicyLibrary({
                 {statusText}
               </p>
 
+              <label
+                htmlFor={`${selectIdPrefix}-${entry.id}`}
+                className="mb-1 block text-xs text-gray-600 dark:text-slate-400"
+              >
+                {t('rsip.rsipPolicyLibrary.restoreTo')}
+              </label>
               <div className="flex items-center gap-2">
                 <select
+                  id={`${selectIdPrefix}-${entry.id}`}
                   value={parentSelections[entry.id] ?? ''}
                   onChange={(event) =>
                     setParentSelections((prev) => ({
@@ -120,7 +128,7 @@ export function RSIPPolicyLibrary({
                       [entry.id]: event.target.value || undefined,
                     }))
                   }
-                  className="flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                  className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <option value="">
                     {t('rsip.rsipPolicyLibrary.restoreAsNewRoot')}
@@ -137,7 +145,7 @@ export function RSIPPolicyLibrary({
                   onClick={() =>
                     void onRestore(entry.id, parentSelections[entry.id])
                   }
-                  className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
+                  className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-emerald-700"
                 >
                   {t('deletedChainCard.restore')}
                 </button>

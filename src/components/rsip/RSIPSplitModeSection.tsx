@@ -1,6 +1,7 @@
 import { type Translator } from '../../i18n';
-import type { Dispatch, SetStateAction } from 'react';
-import type { SplitDraftItem } from './rsipViewHelpers';
+import { useId, type Dispatch, type Ref, type SetStateAction } from 'react';
+import { ChevronDown, X } from 'lucide-react';
+import { getSplitTemplateLabel, type SplitDraftItem } from './rsipViewHelpers';
 
 interface RSIPSplitModeSectionProps {
   splitMode: boolean;
@@ -14,20 +15,19 @@ interface RSIPSplitModeSectionProps {
   onAddSplitRow: () => void;
   onSubmitSplit: () => void;
   canAddToday: boolean;
+  /** Strict mode accepts one new policy a day. */
+  isStrictMode: boolean;
+  /** The parent chosen in the form above, which these policies go under. */
+  parentTitle?: string;
   t: Translator;
+  ref?: Ref<HTMLElement>;
 }
 
-function getTemplateLabel(templateKey: string, t: Translator): string {
-  if (templateKey === 'sleep') {
-    return t('rsip.rsipSplitModeSection.sleepTemplate');
-  }
-  if (templateKey === 'exercise') {
-    return t('rsip.rsipSplitModeSection.exerciseTemplate');
-  }
-  if (templateKey === 'diet') {
-    return t('rsip.rsipSplitModeSection.dietTemplate');
-  }
-  return templateKey;
+const fieldClass =
+  'rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+
+function isFilled(item: SplitDraftItem): boolean {
+  return item.title.trim().length > 0 && item.rule.trim().length > 0;
 }
 
 export function RSIPSplitModeSection({
@@ -42,8 +42,17 @@ export function RSIPSplitModeSection({
   onAddSplitRow,
   onSubmitSplit,
   canAddToday,
+  isStrictMode,
+  parentTitle,
   t,
+  ref,
 }: RSIPSplitModeSectionProps) {
+  const panelId = useId();
+  const headingId = useId();
+  const filledCount = splitItems.filter(isFilled).length;
+  const overStrictLimit = isStrictMode && filledCount > 1;
+  const canSubmit = canAddToday && filledCount > 0 && !overStrictLimit;
+
   const updateSplitItem = (itemId: string, patch: Partial<SplitDraftItem>) => {
     setSplitItems((currentItems) =>
       currentItems.map((item) =>
@@ -51,55 +60,68 @@ export function RSIPSplitModeSection({
       ),
     );
   };
+  const removeSplitItem = (itemId: string) => {
+    setSplitItems((currentItems) =>
+      currentItems.filter((item) => item.id !== itemId),
+    );
+  };
 
   return (
-    <div className="bento-card mb-8">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
-          {t('rsip.rsipSplitModeSection.splitModeShatterOversizedPolicies')}
-        </h3>
-        <label className="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
-          <input
-            type="checkbox"
-            checked={splitMode}
-            onChange={(event) => setSplitMode(event.target.checked)}
-          />
-          {t('rsip.rsipSplitModeSection.enable')}
-        </label>
-      </div>
+    <section ref={ref} aria-labelledby={headingId} className="bento-card mb-8">
+      <button
+        type="button"
+        onClick={() => setSplitMode(!splitMode)}
+        aria-expanded={splitMode}
+        aria-controls={panelId}
+        className="focus-ring flex w-full items-start justify-between gap-4 rounded-xl text-left"
+      >
+        <span>
+          <span
+            id={headingId}
+            className="block text-lg font-semibold text-gray-900 dark:text-slate-100"
+          >
+            {t('rsip.rsipSplitModeSection.heading')}
+          </span>
+          <span className="mt-1 block font-chinese text-sm text-gray-600 dark:text-slate-400">
+            {t('rsip.rsipSplitModeSection.explain')}
+          </span>
+        </span>
+        <ChevronDown
+          size={20}
+          aria-hidden="true"
+          className={`mt-1 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${splitMode ? 'rotate-180' : ''}`}
+        />
+      </button>
 
       {splitMode && (
-        <div className="space-y-3">
-          <input
-            value={splitGoal}
-            onChange={(event) => setSplitGoal(event.target.value)}
-            placeholder={t(
-              'rsip.rsipSplitModeSection.goalEGSleepEarlyAndWakeEarly',
-            )}
-            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
-          />
-
-          <div className="flex gap-2">
+        <div id={panelId} className="mt-4 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-gray-600 dark:text-slate-400">
+              {t('rsip.rsipSplitModeSection.templates')}
+            </span>
             {splitTemplateKeys.map((templateKey) => (
               <button
                 key={templateKey}
                 type="button"
                 onClick={() => onApplySplitTemplate(templateKey)}
-                className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-700 dark:bg-slate-700 dark:text-slate-200"
+                className="focus-ring rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
               >
-                {getTemplateLabel(templateKey, t)}
+                {getSplitTemplateLabel(templateKey, t)}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={onAddSplitRow}
-              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs text-white"
-            >
-              {t('rsip.rsipSplitModeSection.addSubPolicy')}
-            </button>
           </div>
 
-          {splitItems.map((item) => (
+          <input
+            value={splitGoal}
+            onChange={(event) => setSplitGoal(event.target.value)}
+            aria-label={t('rsip.rsipSplitModeSection.goalLabel')}
+            placeholder={t(
+              'rsip.rsipSplitModeSection.goalEGSleepEarlyAndWakeEarly',
+            )}
+            className={`w-full ${fieldClass}`}
+          />
+
+          {splitItems.map((item, index) => (
             <div
               key={item.id}
               className="grid grid-cols-1 gap-2 rounded-xl border border-gray-200 p-3 md:grid-cols-12 dark:border-slate-700"
@@ -109,18 +131,24 @@ export function RSIPSplitModeSection({
                 onChange={(event) =>
                   updateSplitItem(item.id, { title: event.target.value })
                 }
+                aria-label={t('rsip.rsipSplitModeSection.rowTitleLabel', {
+                  number: index + 1,
+                })}
                 placeholder={t('rsip.rsipSplitModeSection.subPolicyTitle')}
-                className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm md:col-span-4 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                className={`md:col-span-4 ${fieldClass}`}
               />
               <input
                 value={item.rule}
                 onChange={(event) =>
                   updateSplitItem(item.id, { rule: event.target.value })
                 }
+                aria-label={t('rsip.rsipSplitModeSection.rowRuleLabel', {
+                  number: index + 1,
+                })}
                 placeholder={t('rsip.rsipSplitModeSection.subPolicyRule')}
-                className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm md:col-span-6 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                className={`md:col-span-5 ${fieldClass}`}
               />
-              <label className="inline-flex items-center justify-center gap-2 text-xs text-gray-600 md:col-span-2 dark:text-slate-300">
+              <label className="inline-flex items-center gap-2 text-xs text-gray-600 md:col-span-2 md:justify-center dark:text-slate-300">
                 <input
                   type="checkbox"
                   checked={item.isPassive}
@@ -132,23 +160,59 @@ export function RSIPSplitModeSection({
                 />
                 {t('rsip.rsipSplitModeSection.passive')}
               </label>
+              <button
+                type="button"
+                onClick={() => removeSplitItem(item.id)}
+                aria-label={t('rsip.rsipSplitModeSection.removeRow', {
+                  number: index + 1,
+                })}
+                className="focus-ring flex h-9 w-9 items-center justify-center justify-self-end rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 md:col-span-1 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
             </div>
           ))}
 
           <button
             type="button"
+            onClick={onAddSplitRow}
+            className="focus-ring rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {t('rsip.rsipSplitModeSection.addSubPolicy')}
+          </button>
+
+          <p className="font-chinese text-xs text-gray-600 dark:text-slate-400">
+            {parentTitle
+              ? t('rsip.rsipSplitModeSection.goesUnder', {
+                  title: parentTitle,
+                })
+              : t('rsip.rsipSplitModeSection.goesTopLevel')}
+          </p>
+          {overStrictLimit && (
+            <p
+              role="status"
+              className="rounded-xl bg-amber-50 px-3 py-2 font-chinese text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
+            >
+              {t('rsip.rsipSplitModeSection.strictKeepOne')}
+            </p>
+          )}
+
+          <button
+            type="button"
             onClick={onSubmitSplit}
-            disabled={!canAddToday || splitItems.length === 0}
+            disabled={!canSubmit}
             className={`rounded-xl px-4 py-2 text-sm font-medium ${
-              !canAddToday || splitItems.length === 0
-                ? 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-slate-700 dark:text-slate-500'
-                : 'bg-emerald-600 text-white hover:bg-emerald-700'
+              canSubmit
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-slate-700 dark:text-slate-500'
             }`}
           >
-            {t('rsip.rsipSplitModeSection.createSplitPolicies')}
+            {t('rsip.rsipSplitModeSection.addThese', {
+              count: Math.max(filledCount, 1),
+            })}
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }

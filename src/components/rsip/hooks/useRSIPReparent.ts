@@ -21,6 +21,7 @@ interface UseRSIPReparentResult {
   pinnedId: string | null;
   hoveredId: string | null;
   togglePinned: (nodeId: string) => void;
+  pinNode: (nodeId: string) => void;
   handleHoverStart: (nodeId: string) => void;
   handleHoverEnd: () => void;
   toggleReparenting: (nodeId: string) => void;
@@ -51,6 +52,10 @@ export function useRSIPReparent({
 
   const togglePinned = useCallback((nodeId: string) => {
     setPinnedId((prev) => (prev === nodeId ? null : nodeId));
+  }, []);
+
+  const pinNode = useCallback((nodeId: string) => {
+    setPinnedId(nodeId);
   }, []);
 
   const handleHoverStart = useCallback(
@@ -239,6 +244,7 @@ export function useRSIPReparent({
     pinnedId,
     hoveredId,
     togglePinned,
+    pinNode,
     handleHoverStart,
     handleHoverEnd,
     toggleReparenting,

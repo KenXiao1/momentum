@@ -171,7 +171,7 @@ describe('useRSIPReparent', () => {
     expect(onSaveNodes).not.toHaveBeenCalled();
     expect(result.current.reparentingId).toBe('child');
     expect(result.current.relationError).toBe(
-      'Cannot select the node itself as parent.',
+      "A policy can't go under itself.",
     );
   });
 
@@ -185,7 +185,7 @@ describe('useRSIPReparent', () => {
     expect(onSaveNodes).not.toHaveBeenCalled();
     expect(result.current.reparentingId).toBe('root-a');
     expect(result.current.relationError).toBe(
-      'Cannot move a node under its descendant.',
+      "It can't go under a policy that sits below it.",
     );
   });
 
@@ -196,13 +196,13 @@ describe('useRSIPReparent', () => {
     act(() => result.current.commitReparent('missing-child', 'root-b'));
 
     expect(result.current.relationError).toBe(
-      'The node to move no longer exists. Refresh and try again.',
+      'That policy no longer exists. Refresh and try again.',
     );
 
     act(() => result.current.commitReparent('child', 'missing-parent'));
 
     expect(result.current.relationError).toBe(
-      'The selected parent no longer exists. Choose another parent.',
+      'That policy no longer exists. Choose another one.',
     );
     expect(onSaveNodes).not.toHaveBeenCalled();
   });
@@ -224,7 +224,7 @@ describe('useRSIPReparent', () => {
     expect(nodes.find((item) => item.id === 'child')?.parentId).toBe('root-a');
     expect(result.current.reparentingId).toBe('child');
     expect(result.current.relationError).toBe(
-      'Could not save the new parent. Try again.',
+      'Could not save the move. Try again.',
     );
   });
 
@@ -293,7 +293,7 @@ describe('useRSIPReparent', () => {
     expect(onSaveNodes).toHaveBeenCalledTimes(1);
     expect(result.current.reparentingId).toBe('target-child');
     expect(result.current.relationError).toBe(
-      'A previous reparent save is still in progress. Try again when it finishes.',
+      'The previous move is still saving. Try again in a moment.',
     );
 
     await act(async () => {
@@ -375,7 +375,7 @@ describe('useRSIPReparent', () => {
 
     await waitFor(() => {
       expect(result.current.relationError).toBe(
-        'Could not save the new parent. Try again.',
+        'Could not save the move. Try again.',
       );
     });
     expect(result.current.reparentingId).toBe('child');

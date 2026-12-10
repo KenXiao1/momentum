@@ -43,7 +43,7 @@ describe('useRSIPTimers', () => {
 
     expect(notifyTimerCompletedMock).toHaveBeenCalledWith(
       'Timer complete',
-      'RSIP timer has ended',
+      'Your policy timer has ended',
     );
   });
 });

@@ -8,14 +8,7 @@ import { RSIPFilters } from './RSIPFilters';
 import { RSIPTree } from './RSIPTree';
 import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 
-export type ConfirmAction =
-  | { kind: 'stopTimer'; nodeId: string }
-  | {
-      kind: 'rollbackFailure';
-      nodeId: string;
-      nodeTitle: string;
-      descendants: number;
-    };
+export type ConfirmAction = { kind: 'stopTimer'; nodeId: string };
 
 interface RSIPCanvasViewProps {
   tree: RSIPTreeNode[];
@@ -60,6 +53,8 @@ interface RSIPCanvasViewProps {
   onCancelReparent: () => void;
   onSetRelationError: (next: string | null) => void;
   onMarkFailed: (nodeId: string) => void;
+  onEditNode: (nodeId: string) => void;
+  onMarkExecuted?: (nodeId: string) => void;
   onStartTimer: (nodeId: string, minutes: number) => void;
   onStopTimer: (nodeId: string) => void;
   setNodeRef: (nodeId: string, el: HTMLDivElement | null) => void;
@@ -101,47 +96,23 @@ export const RSIPCanvasView: React.FC<RSIPCanvasViewProps> = ({
   onCancelReparent,
   onSetRelationError,
   onMarkFailed,
+  onEditNode,
+  onMarkExecuted,
   onStartTimer,
   onStopTimer,
   setNodeRef,
   formatRemaining,
   formatMinutesLabel,
 }) => {
-  const isRollbackFailure = confirmAction?.kind === 'rollbackFailure';
-
-  let confirmationTitle = t('rsip.rsipCanvasView.stopTimer');
-  let confirmationMessage = t('rsip.rsipCanvasView.stopTheTimer');
-  let confirmationConfirmText = t('rsip.rsipCanvasView.stop');
-  let confirmationConfirmButtonClass = 'bg-amber-500 hover:bg-amber-600';
-
-  if (isRollbackFailure && confirmAction) {
-    confirmationTitle = t('rsip.rsipCanvasView.confirmRollback');
-
-    const childNodesLabel =
-      confirmAction.descendants === 1
-        ? t('rsip.rsipCanvasView.childNode')
-        : t('rsip.rsipCanvasView.childNodes');
-    confirmationMessage = t(
-      'rsip.rsipCanvasView.markedAsFailedThisWillDeleteConfirmActionNodeTitle',
-      {
-        confirmActionNodeTitle: confirmAction.nodeTitle,
-        confirmActionDescendants: confirmAction.descendants,
-        childNodesLabel: childNodesLabel,
-      },
-    );
-    confirmationConfirmText = t('rsip.rsipCanvasView.rollBack');
-    confirmationConfirmButtonClass = 'bg-red-500 hover:bg-red-600';
-  }
-
   return (
     <>
       <ConfirmationDialog
         isOpen={confirmAction !== null}
-        title={confirmationTitle}
-        message={confirmationMessage}
-        confirmText={confirmationConfirmText}
+        title={t('rsip.rsipCanvasView.stopTimer')}
+        message={t('rsip.rsipCanvasView.stopTheTimer')}
+        confirmText={t('rsip.rsipCanvasView.stop')}
         cancelText={t('bettingModal.bettingFormSections.cancel')}
-        confirmButtonClass={confirmationConfirmButtonClass}
+        confirmButtonClass="bg-amber-500 hover:bg-amber-600"
         onConfirm={onConfirmAction}
         onCancel={onCancelConfirm}
       />
@@ -180,6 +151,8 @@ export const RSIPCanvasView: React.FC<RSIPCanvasViewProps> = ({
         onCancelReparent={onCancelReparent}
         onSetRelationError={onSetRelationError}
         onMarkFailed={onMarkFailed}
+        onEditNode={onEditNode}
+        onMarkExecuted={onMarkExecuted}
         onStartTimer={onStartTimer}
         onStopTimer={onStopTimer}
         setNodeRef={setNodeRef}
