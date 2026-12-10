@@ -474,6 +474,8 @@ export interface Database {
           use_timer: boolean;
           timer_minutes: number | null;
           is_passive: boolean;
+          original_parent_id: string | null;
+          original_parent_title: string | null;
           updated_at: string;
         };
         Insert: {
@@ -490,6 +492,8 @@ export interface Database {
           use_timer?: boolean;
           timer_minutes?: number | null;
           is_passive?: boolean;
+          original_parent_id?: string | null;
+          original_parent_title?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -506,6 +510,8 @@ export interface Database {
           use_timer?: boolean;
           timer_minutes?: number | null;
           is_passive?: boolean;
+          original_parent_id?: string | null;
+          original_parent_title?: string | null;
           updated_at?: string;
         };
         Relationships: [];

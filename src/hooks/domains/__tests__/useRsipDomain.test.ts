@@ -927,6 +927,100 @@ describe('useRsipDomain', () => {
     });
   });
 
+  it('records where an archived policy sat, and updates it on the next archive', async () => {
+    const sleep = createNode({ id: 'sleep', title: 'Sleep early' });
+    const phone = createNode({
+      id: 'phone',
+      title: 'No phone in bed',
+      parentId: sleep.id,
+    });
+    const stateRef = createStateContainer(
+      createBaseState({ rsipNodes: [sleep, phone], rsipPolicyLibrary: [] }),
+    );
+    const storage = createLocalStorageMock();
+    const domain = useRsipDomain({
+      setState: stateRef.setState,
+      storage,
+      getState: stateRef.getState,
+    });
+
+    const archived = await domain.archiveToLibrary(phone);
+    expect(archived[0]).toMatchObject({
+      id: 'phone',
+      originalParentId: 'sleep',
+      originalParentTitle: 'Sleep early',
+    });
+    expect(storage.upsertRSIPLibraryEntry).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'phone',
+        originalParentId: 'sleep',
+        originalParentTitle: 'Sleep early',
+      }),
+    );
+
+    // Restored at the top level and archived again: the old parent is stale.
+    const archivedAgain = await domain.archiveToLibrary(
+      { ...phone, parentId: undefined },
+      archived,
+    );
+    expect(archivedAgain[0].originalParentId).toBeUndefined();
+    expect(archivedAgain[0].originalParentTitle).toBeUndefined();
+    expect(archivedAgain[0].timesUsed).toBe(2);
+  });
+
+  it('keeps the parent id even when its title is not known', async () => {
+    const domain = useRsipDomain({
+      setState: vi.fn(),
+      storage: createLocalStorageMock(),
+    });
+
+    const [entry] = await domain.archiveToLibrary(
+      createNode({ id: 'orphan', parentId: 'gone-parent' }),
+      [],
+      [],
+    );
+
+    expect(entry.originalParentId).toBe('gone-parent');
+    expect(entry.originalParentTitle).toBeUndefined();
+  });
+
+  it('records each original parent when a violation archives a subtree', async () => {
+    const sleep = createNode({ id: 'sleep', title: 'Sleep early' });
+    const phone = createNode({
+      id: 'phone',
+      title: 'No phone in bed',
+      parentId: sleep.id,
+    });
+    const charger = createNode({
+      id: 'charger',
+      title: 'Charger in the kitchen',
+      parentId: phone.id,
+    });
+    const nodes = [sleep, phone, charger];
+    const stateRef = createStateContainer(
+      createBaseState({ rsipNodes: nodes, rsipPolicyLibrary: [] }),
+    );
+    const domain = useRsipDomain({
+      setState: stateRef.setState,
+      storage: createLocalStorageMock(),
+      getState: stateRef.getState,
+    });
+
+    const remaining = await domain.markViolated(phone.id, nodes);
+
+    expect(remaining).toEqual([sleep]);
+    const library = stateRef.getState().rsipPolicyLibrary ?? [];
+    expect(library).toHaveLength(2);
+    expect(library.find((entry) => entry.id === 'phone')).toMatchObject({
+      originalParentId: 'sleep',
+      originalParentTitle: 'Sleep early',
+    });
+    expect(library.find((entry) => entry.id === 'charger')).toMatchObject({
+      originalParentId: 'phone',
+      originalParentTitle: 'No phone in bed',
+    });
+  });
+
   it('restores nodes from library entries and updates usage metadata', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-03-07T17:00:00.000Z'));

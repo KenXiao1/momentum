@@ -140,6 +140,23 @@ Otherwise the RPC fails with SQLSTATE `42501` and hint
 `reauthentication_required`, and the client asks the user to sign in again. The
 database test fixture provides Supabase's `auth.jwt()` for this check.
 
+## December 2026 policy library original parent
+
+`20261210010000_add_rsip_library_original_parent.sql` adds the nullable
+`original_parent_id` (uuid, no foreign key) and `original_parent_title` columns
+to `rsip_policy_library`. It also replaces `archive_rsip_nodes_and_remove` so the
+server-side archive records them, with the same signature, caller checks and
+grants. It can be applied before or after deploying the matching client.
+
+Clients from before it never send the columns. Their direct upserts leave the
+stored values alone, and their collection saves copy each row's current values
+from the snapshot they read. The new client sends the columns. If a write fails
+because they are missing (PostgREST `PGRST204`/`42703`, or `Unknown collection
+field` from `commit_storage_operation`), it repeats the write once without
+them and leaves them out of later writes. Library entries then
+restore to the top level by default. Imports never send the columns, because
+imported entries get new IDs.
+
 ## Applying migrations to an existing installation
 
 After reconciling the existing migration ledger, use the Supabase CLI with the

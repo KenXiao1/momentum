@@ -87,6 +87,8 @@ export interface SerializedRSIPLibraryEntry {
   useTimer?: unknown;
   timerMinutes?: unknown;
   isPassive?: unknown;
+  originalParentId?: unknown;
+  originalParentTitle?: unknown;
 }
 
 export interface SerializedRSIPRunRecord {
@@ -208,6 +210,8 @@ export function decodeRSIPLibraryEntry(
     useTimer: toOptionalBoolean(raw.useTimer),
     timerMinutes: toOptionalNumber(raw.timerMinutes),
     isPassive: toOptionalBoolean(raw.isPassive),
+    originalParentId: toOptionalString(raw.originalParentId),
+    originalParentTitle: toOptionalString(raw.originalParentTitle),
   };
 }
 

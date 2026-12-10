@@ -10,6 +10,11 @@ import {
   mapRSIPRunRecordRow,
   mapRSIPTaskLinkRow,
 } from './rsipMapper';
+import {
+  buildRSIPLibraryRow,
+  RSIP_LIBRARY_TABLE,
+  writeWithOriginalParentFallback,
+} from './rsipLibraryRows';
 import { getUserScopedOrderedRows, replaceUserScopedRows } from './rsipShared';
 import type { SupabaseStorageContext } from './types';
 
@@ -52,7 +57,7 @@ export async function getRSIPPolicyLibrary(
   ctx: SupabaseStorageContext,
 ): Promise<RSIPLibraryEntry[]> {
   const { rows } = await getUserScopedOrderedRows(ctx, {
-    table: 'rsip_policy_library',
+    table: RSIP_LIBRARY_TABLE,
     orderBy: 'updated_at',
     ascending: false,
     errorLabel: 'rsip policy library',
@@ -66,26 +71,16 @@ export async function saveRSIPPolicyLibrary(
 ): Promise<void> {
   const user = await ctx.getCurrentUser();
   if (!user) throw new Error('Authentication required to save collections.');
-  await replaceUserScopedRows(
-    ctx,
-    'rsip_policy_library',
-    entries.map((entry) => ({
-      id: entry.id,
-      user_id: user.id,
-      title: entry.title,
-      rule: entry.rule,
-      type: entry.type ?? null,
-      emoji: entry.emoji ?? null,
-      cumulative_execution_days: entry.cumulativeExecutionDays,
-      internalization_progress: entry.internalizationProgress,
-      last_active_at: entry.lastActiveAt.toISOString(),
-      times_used: entry.timesUsed,
-      use_timer: entry.useTimer ?? false,
-      timer_minutes: entry.timerMinutes ?? null,
-      is_passive: entry.isPassive ?? false,
-    })),
-    undefined,
-    user.id,
+  await writeWithOriginalParentFallback(ctx, (withOriginalParent) =>
+    replaceUserScopedRows(
+      ctx,
+      RSIP_LIBRARY_TABLE,
+      entries.map((entry) =>
+        buildRSIPLibraryRow(entry, user.id, withOriginalParent),
+      ),
+      undefined,
+      user.id,
+    ),
   );
 }
 

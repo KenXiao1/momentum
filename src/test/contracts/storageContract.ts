@@ -579,6 +579,47 @@ export function describeStorageContract(
         expect(loaded.map((entry) => entry.id)).toEqual(['replacement']);
       });
 
+      it('keeps where an archived policy sat, and clears it for a top-level policy', async () => {
+        const parentId = '6f1c2a3e-0000-4000-8000-0000000000aa';
+        // Load first, as the app does: a cloud save checks against the last read.
+        await storage.getRSIPPolicyLibrary();
+        await storage.saveRSIPPolicyLibrary([
+          {
+            ...makeLibraryEntry('child'),
+            originalParentId: parentId,
+            originalParentTitle: 'Sleep early',
+          },
+          makeLibraryEntry('root'),
+        ]);
+        await storage.upsertRSIPLibraryEntry({
+          ...makeLibraryEntry('moved'),
+          originalParentId: parentId,
+          originalParentTitle: 'Sleep early',
+        });
+
+        const byId = async () =>
+          new Map(
+            (await storage.getRSIPPolicyLibrary()).map((entry) => [
+              entry.id,
+              entry,
+            ]),
+          );
+        let loaded = await byId();
+        for (const id of ['child', 'moved']) {
+          expect(loaded.get(id)).toMatchObject({
+            originalParentId: parentId,
+            originalParentTitle: 'Sleep early',
+          });
+        }
+        expect(loaded.get('root')?.originalParentId).toBeUndefined();
+
+        await storage.upsertRSIPLibraryEntry(makeLibraryEntry('moved'));
+        loaded = await byId();
+        expect(loaded.get('moved')?.originalParentId).toBeUndefined();
+        expect(loaded.get('moved')?.originalParentTitle).toBeUndefined();
+        expect(loaded.get('child')?.originalParentTitle).toBe('Sleep early');
+      });
+
       it('replaces run history and prepends appended records', async () => {
         await storage.saveRSIPRunHistory([makeRun(1), makeRun(2)]);
         await storage.saveRSIPRunHistory([makeRun(3)]);

@@ -7,6 +7,21 @@ interface CreateLibraryOperationsParams {
   saveFns: Pick<SaveFns, 'saveNodes' | 'saveMeta' | 'upsertLibraryEntry'>;
 }
 
+/** Where the node sits now, kept so a restore can offer to put it back. */
+function originalParentOf(
+  node: RSIPNode,
+  treeNodes: readonly RSIPNode[],
+): Pick<RSIPLibraryEntry, 'originalParentId' | 'originalParentTitle'> {
+  if (!node.parentId) {
+    return { originalParentId: undefined, originalParentTitle: undefined };
+  }
+  const parent = treeNodes.find((candidate) => candidate.id === node.parentId);
+  return {
+    originalParentId: node.parentId,
+    originalParentTitle: parent?.title,
+  };
+}
+
 async function ignoreLoggedPostCommitFailure(
   operation: Promise<unknown>,
 ): Promise<void> {
@@ -21,12 +36,21 @@ export function createLibraryOperations({
   readState,
   saveFns,
 }: CreateLibraryOperationsParams) {
+  /**
+   * `treeNodes` is the tree before the node is removed; it supplies the
+   * parent's title. It defaults to the nodes in state.
+   */
   const archiveToLibrary = async (
     node: RSIPNode,
     existingLibrary?: RSIPLibraryEntry[],
+    treeNodes?: readonly RSIPNode[],
   ): Promise<RSIPLibraryEntry[]> => {
     const state = readState();
     const library = existingLibrary ?? state?.rsipPolicyLibrary ?? [];
+    const originalParent = originalParentOf(
+      node,
+      treeNodes ?? state?.rsipNodes ?? [],
+    );
     const now = new Date();
     const cumulativeDelta = Math.max(
       0,
@@ -47,6 +71,8 @@ export function createLibraryOperations({
         useTimer: node.useTimer ?? current.useTimer,
         timerMinutes: node.timerMinutes ?? current.timerMinutes,
         isPassive: node.isPassive ?? current.isPassive,
+        // The latest position wins, including "no parent".
+        ...originalParent,
         cumulativeExecutionDays,
         internalizationProgress: computeInternalizationProgress(
           cumulativeExecutionDays,
@@ -71,6 +97,7 @@ export function createLibraryOperations({
       useTimer: node.useTimer,
       timerMinutes: node.timerMinutes,
       isPassive: node.isPassive,
+      ...originalParent,
       cumulativeExecutionDays,
       internalizationProgress: computeInternalizationProgress(
         cumulativeExecutionDays,

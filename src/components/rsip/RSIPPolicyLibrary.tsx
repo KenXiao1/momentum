@@ -10,20 +10,34 @@ interface RSIPPolicyLibraryProps {
 
 interface ParentOption {
   id: string;
+  title: string;
   label: string;
 }
+
+const TOP_LEVEL = '';
 
 function flattenTree(tree: RSIPTreeNode[]): ParentOption[] {
   const options: ParentOption[] = [];
   const walk = (node: RSIPTreeNode) => {
     options.push({
       id: node.id,
+      title: node.title,
       label: `${'  '.repeat(node.depth)}${node.title}`,
     });
     node.children.forEach(walk);
   };
   tree.forEach(walk);
   return options;
+}
+
+/** The entry's original parent, if that node is still in the tree. */
+function liveOriginalParent(
+  entry: RSIPLibraryEntry,
+  optionsById: ReadonlyMap<string, ParentOption>,
+): ParentOption | undefined {
+  return entry.originalParentId
+    ? optionsById.get(entry.originalParentId)
+    : undefined;
 }
 
 export function RSIPPolicyLibrary({
@@ -33,11 +47,24 @@ export function RSIPPolicyLibrary({
 }: RSIPPolicyLibraryProps) {
   const { t } = useI18n();
   const selectIdPrefix = useId();
+  // Only choices the user made; TOP_LEVEL is a choice too.
   const [parentSelections, setParentSelections] = useState<
-    Record<string, string | undefined>
+    Record<string, string>
   >({});
 
   const parentOptions = useMemo(() => flattenTree(tree), [tree]);
+  const optionsById = useMemo(
+    () => new Map(parentOptions.map((option) => [option.id, option])),
+    [parentOptions],
+  );
+  // A choice whose node has left the tree falls back to the default.
+  const selectedParent = (entry: RSIPLibraryEntry): string => {
+    const chosen = parentSelections[entry.id];
+    if (chosen === TOP_LEVEL || (chosen && optionsById.has(chosen))) {
+      return chosen;
+    }
+    return liveOriginalParent(entry, optionsById)?.id ?? TOP_LEVEL;
+  };
   const sortedEntries = useMemo(
     () =>
       [...entries].sort(
@@ -85,6 +112,12 @@ export function RSIPPolicyLibrary({
             days: entry.cumulativeExecutionDays,
             times: entry.timesUsed,
           });
+          const originalParent = liveOriginalParent(entry, optionsById);
+          const goneParentTitle =
+            entry.originalParentId && !originalParent
+              ? entry.originalParentTitle
+              : undefined;
+          const selected = selectedParent(entry);
 
           return (
             <div
@@ -121,35 +154,51 @@ export function RSIPPolicyLibrary({
               <div className="flex items-center gap-2">
                 <select
                   id={`${selectIdPrefix}-${entry.id}`}
-                  value={parentSelections[entry.id] ?? ''}
+                  value={selected}
                   onChange={(event) =>
                     setParentSelections((prev) => ({
                       ...prev,
-                      [entry.id]: event.target.value || undefined,
+                      [entry.id]: event.target.value,
                     }))
                   }
                   className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                 >
-                  <option value="">
+                  {originalParent && (
+                    <option value={originalParent.id}>
+                      {t('rsip.rsipPolicyLibrary.originalParent', {
+                        title: originalParent.title,
+                      })}
+                    </option>
+                  )}
+                  <option value={TOP_LEVEL}>
                     {t('rsip.rsipPolicyLibrary.restoreAsNewRoot')}
                   </option>
-                  {parentOptions.map((option) => (
-                    <option key={option.id} value={option.id}>
-                      {option.label}
-                    </option>
-                  ))}
+                  {parentOptions
+                    .filter((option) => option.id !== originalParent?.id)
+                    .map((option) => (
+                      <option key={option.id} value={option.id}>
+                        {option.label}
+                      </option>
+                    ))}
                 </select>
 
                 <button
                   type="button"
                   onClick={() =>
-                    void onRestore(entry.id, parentSelections[entry.id])
+                    void onRestore(entry.id, selected || undefined)
                   }
                   className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-emerald-700"
                 >
                   {t('deletedChainCard.restore')}
                 </button>
               </div>
+              {goneParentTitle && (
+                <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+                  {t('rsip.rsipPolicyLibrary.originalParentGone', {
+                    title: goneParentTitle,
+                  })}
+                </p>
+              )}
             </div>
           );
         })}

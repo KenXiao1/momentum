@@ -396,6 +396,39 @@ class DatabaseContracts(unittest.TestCase):
         self.assertEqual(len(self.rows('rsip_nodes')),0)
         self.assertEqual(len(self.rows('rsip_policy_library')),1)
 
+    def test_rsip_library_remembers_original_parent(self):
+        parent, child, top = (str(uuid.uuid4()) for _ in range(3))
+        self.db.sql(f"INSERT INTO public.rsip_nodes(id,user_id,title,rule,parent_id) VALUES"
+            f"('{parent}','{A}','Sleep early','rule',NULL),('{child}','{A}','No phone','rule','{parent}'),"
+            f"('{top}','{A}','Water','rule',NULL)")
+        archive = lambda key, ids, user=A: self.db.rpc('archive_rsip_nodes_and_remove',
+            f"'{key}',ARRAY[{','.join(literal(i) for i in ids)}]::uuid[]", user)
+        for role in ['anon', 'authenticated']:
+            self.denied(f"SELECT public.archive_rsip_nodes_and_remove('anonymous',ARRAY['{child}'::uuid])", None, role)
+        with self.assertRaisesRegex(RuntimeError, 'another user'):
+            archive('cross-user', [child], B)
+        archive('archive-child', [child, top])
+        library = {row['id']: row for row in self.rows('rsip_policy_library')}
+        self.assertEqual((library[child]['original_parent_id'], library[child]['original_parent_title']), (parent, 'Sleep early'))
+        self.assertEqual((library[top]['original_parent_id'], library[top]['original_parent_title']), (None, None))
+        self.assertEqual(self.rows('rsip_policy_library', B), [])
+        # Back at the top level and archived again: the stale parent is cleared.
+        self.db.sql(f"INSERT INTO public.rsip_nodes(id,user_id,title,rule) VALUES('{child}','{A}','No phone','rule')")
+        archive('archive-child-again', [child])
+        library = {row['id']: row for row in self.rows('rsip_policy_library')}
+        self.assertEqual((library[child]['original_parent_id'], library[child]['original_parent_title']), (None, None))
+        # Collection saves write the columns; rows that omit them keep the stored values.
+        before = self.rows('rsip_policy_library')
+        after = [{**row, 'original_parent_id': parent, 'original_parent_title': 'Sleep early'} if row['id'] == top else row for row in before]
+        self.operation('library-parent', [{'table': 'rsip_policy_library', 'before': before, 'after': after}])
+        before = self.rows('rsip_policy_library')
+        legacy = [{key: value for key, value in row.items() if not key.startswith('original_parent')} for row in before]
+        legacy = [{**row, 'title': 'Water daily'} if row['id'] == top else row for row in legacy]
+        self.operation('library-legacy-client', [{'table': 'rsip_policy_library', 'before': before, 'after': legacy}])
+        library = {row['id']: row for row in self.rows('rsip_policy_library')}
+        self.assertEqual((library[top]['title'], library[top]['original_parent_id'], library[top]['original_parent_title']),
+            ('Water daily', parent, 'Sleep early'))
+
     def test_storage_primary_keys_and_parent_child_batch(self):
         parent, child, group = (str(uuid.uuid4()) for _ in range(3))
         changes = [

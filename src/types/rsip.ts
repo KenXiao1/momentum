@@ -102,6 +102,13 @@ export interface RSIPLibraryEntry {
   useTimer?: boolean;
   timerMinutes?: number;
   isPassive?: boolean;
+  /**
+   * Parent node at the latest archive. Absent for a top-level policy and for
+   * entries archived before this was recorded. The node may be gone by now.
+   */
+  originalParentId?: string;
+  /** The parent's title at the latest archive, for when the node is gone. */
+  originalParentTitle?: string;
 }
 
 export interface RSIPRunRecord {

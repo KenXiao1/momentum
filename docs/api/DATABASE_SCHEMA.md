@@ -263,7 +263,16 @@ erDiagram
 | `use_timer`                 | boolean      | NOT NULL, DEFAULT false          | 是否启用计时 |
 | `timer_minutes`             | integer      |                                  | 计时分钟数   |
 | `is_passive`                | boolean      | NOT NULL, DEFAULT false          | 是否被动型   |
+| `original_parent_id`        | uuid         |                                  | 原父节点 ID  |
+| `original_parent_title`     | text         |                                  | 原父节点标题 |
 | `updated_at`                | timestamptz  | NOT NULL, DEFAULT now()          | 更新时间     |
+
+`original_parent_id` 和 `original_parent_title` 记录最近一次归档时节点的
+`parent_id` 及该父节点当时的标题，NULL 表示顶层国策或迁移前归档的条目。
+`original_parent_id` 没有外键：父节点之后可能被删除，客户端恢复时发现它已不在
+树中就默认恢复到顶层。服务端的 `archive_rsip_nodes_and_remove` 归档时也写这两列。
+尚未执行 `20261210010000` 的数据库上，客户端写入会去掉这两列，详见
+[迁移指南](../guides/apply-migration.md)。
 
 **索引**：
 
@@ -603,6 +612,7 @@ RLS 与 `SECURITY DEFINER` 的调用者校验要求见迁移指南。
 | `20261124020000_add_sync_fingerprint.sql`                      | 2026-11-24 | 其他设备更新检测用的数据摘要           |
 | `20261125000000_add_chain_tag_sets.sql`                        | 2026-11-25 | 链条标签云端同步                       |
 | `20261210000000_drop_legacy_relations_and_require_reauth.sql`  | 2026-12-10 | 删除无 RLS 旧对象；删号需近期登录      |
+| `20261210010000_add_rsip_library_original_parent.sql`          | 2026-12-10 | 国策库记录原父节点                     |
 
 ---
 

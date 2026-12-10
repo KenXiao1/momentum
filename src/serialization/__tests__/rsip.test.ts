@@ -28,6 +28,36 @@ describe('serialization/rsip', () => {
     expect(node.lastViolatedAt).toBeInstanceOf(Date);
   });
 
+  it('decodes the original parent of a library entry and drops malformed values', () => {
+    const base = {
+      id: 'entry-1',
+      title: 'Entry',
+      rule: 'Rule',
+      cumulativeExecutionDays: 1,
+      internalizationProgress: 2,
+      lastActiveAt: '2026-02-01T00:00:00.000Z',
+      timesUsed: 1,
+    };
+
+    expect(
+      decodeRSIPLibraryEntry({
+        ...base,
+        originalParentId: 'parent-1',
+        originalParentTitle: 'Sleep early',
+      }),
+    ).toMatchObject({
+      originalParentId: 'parent-1',
+      originalParentTitle: 'Sleep early',
+    });
+    const malformed = decodeRSIPLibraryEntry({
+      ...base,
+      originalParentId: 42,
+      originalParentTitle: null,
+    });
+    expect(malformed.originalParentId).toBeUndefined();
+    expect(malformed.originalParentTitle).toBeUndefined();
+  });
+
   it('falls back for invalid rsip dates that require now', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-03-08T08:00:00.000Z'));

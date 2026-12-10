@@ -2,6 +2,7 @@ import type { ImportData } from '../../../storage/operations';
 import { buildChainRow } from './chainMapper';
 import { buildCompletionHistoryRowsWithNewFields } from './historyMapper';
 import { buildRSIPNodeRows } from './rsipPayloadBuilder';
+import { buildRSIPLibraryRow } from './rsipLibraryRows';
 
 export type OperationRow = Record<string, unknown>;
 
@@ -32,22 +33,12 @@ export function buildImportRows(
       emoji: group.emoji ?? null,
       created_at: group.createdAt.toISOString(),
     }));
+  // Imported entries get new IDs and no original parent, so the import stays
+  // valid on databases without the original-parent columns.
   if (data.rsipPolicyLibrary?.length)
-    result.rsip_policy_library = data.rsipPolicyLibrary.map((entry) => ({
-      id: entry.id,
-      user_id: userId,
-      title: entry.title,
-      rule: entry.rule,
-      type: entry.type ?? null,
-      emoji: entry.emoji ?? null,
-      cumulative_execution_days: entry.cumulativeExecutionDays,
-      internalization_progress: entry.internalizationProgress,
-      last_active_at: entry.lastActiveAt.toISOString(),
-      times_used: entry.timesUsed,
-      use_timer: entry.useTimer ?? false,
-      timer_minutes: entry.timerMinutes ?? null,
-      is_passive: entry.isPassive ?? false,
-    }));
+    result.rsip_policy_library = data.rsipPolicyLibrary.map((entry) =>
+      buildRSIPLibraryRow(entry, userId, false),
+    );
   if (data.rsipRunHistory?.length)
     result.rsip_run_history = data.rsipRunHistory.map((record) => ({
       user_id: userId,

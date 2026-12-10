@@ -9,6 +9,11 @@ import type { RsipStore } from '../../../storage/ports';
 import { rsipMetaRowSchema, rsipNodeRowSchema } from './rsipRowSchema';
 import { mapRSIPMetaRow, mapRSIPNodeRow } from './rsipMapper';
 import { buildRSIPNodeRows } from './rsipPayloadBuilder';
+import {
+  buildRSIPLibraryRow,
+  RSIP_LIBRARY_TABLE,
+  writeWithOriginalParentFallback,
+} from './rsipLibraryRows';
 import type { SupabaseStorageContext } from './types';
 import {
   isSchemaMissing,
@@ -141,31 +146,25 @@ export async function upsertRSIPLibraryEntry(
   }
 
   const client = ctx.getClient() as unknown as UpsertClient;
-  const { error } = await client.from('rsip_policy_library').upsert(
-    {
-      id: entry.id,
-      user_id: user.id,
-      title: entry.title,
-      rule: entry.rule,
-      type: entry.type ?? null,
-      emoji: entry.emoji ?? null,
-      cumulative_execution_days: entry.cumulativeExecutionDays,
-      internalization_progress: entry.internalizationProgress,
-      last_active_at: entry.lastActiveAt.toISOString(),
-      times_used: entry.timesUsed,
-      use_timer: entry.useTimer ?? false,
-      timer_minutes: entry.timerMinutes ?? null,
-      is_passive: entry.isPassive ?? false,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: 'user_id,id' },
-  );
-
-  if (error) {
-    if (isSchemaMissing(error)) {
+  try {
+    await writeWithOriginalParentFallback(ctx, async (withOriginalParent) => {
+      const { error } = await client.from(RSIP_LIBRARY_TABLE).upsert(
+        {
+          ...buildRSIPLibraryRow(entry, user.id, withOriginalParent),
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'user_id,id' },
+      );
+      if (error) throw error;
+    });
+  } catch (error) {
+    const failure = error as SupabaseLikeError;
+    if (isSchemaMissing(failure)) {
       return;
     }
-    throw new Error(`Failed to upsert RSIP library entry: ${error.message}`);
+    throw new Error(`Failed to upsert RSIP library entry: ${failure.message}`, {
+      cause: error,
+    });
   }
 }
 

@@ -1274,6 +1274,9 @@ export const enTranslations = {
   'rsip.rsipPolicyLibrary.archivedEntriesPreserveInternalizationProgressAndCanBeRestored':
     'Policies removed by a violation. A restored policy starts again at New, and keeps the days you have kept it so far.',
   'rsip.rsipPolicyLibrary.restoreAsNewRoot': 'Top level',
+  'rsip.rsipPolicyLibrary.originalParent': 'Original place: {title}',
+  'rsip.rsipPolicyLibrary.originalParentGone':
+    'It used to sit under “{title}”, which is no longer in the tree, so it restores to the top level by default.',
   'rsip.rsipPolicyLibrary.restoreTo': 'Restore to',
   'rsip.rsipPolicyLibrary.restored':
     'Restored “{title}”. It starts again at New.',

@@ -91,6 +91,9 @@ export function mapRSIPLibraryEntryRow(
     timerMinutes:
       row.timer_minutes == null ? undefined : Number(row.timer_minutes),
     isPassive: Boolean(row.is_passive ?? false),
+    // Absent until the original-parent migration is applied.
+    originalParentId: row.original_parent_id,
+    originalParentTitle: row.original_parent_title,
   });
 }
 

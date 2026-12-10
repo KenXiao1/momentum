@@ -24,6 +24,7 @@ interface CreateNodeOperationsParams {
   archiveToLibrary: (
     node: RSIPNode,
     existingLibrary?: RSIPLibraryEntry[],
+    treeNodes?: readonly RSIPNode[],
   ) => Promise<RSIPLibraryEntry[]>;
   recordCollapse: (
     meta: RSIPMeta,
@@ -128,7 +129,11 @@ export function createNodeOperations({
 
     let updatedLibrary = state?.rsipPolicyLibrary ?? [];
     for (const removedNode of removedNodes) {
-      updatedLibrary = await archiveToLibrary(removedNode, updatedLibrary);
+      updatedLibrary = await archiveToLibrary(
+        removedNode,
+        updatedLibrary,
+        nodes,
+      );
     }
 
     const groupsChanged = updatedGroups.some(

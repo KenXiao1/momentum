@@ -1207,6 +1207,9 @@ export const zhTranslations = {
   'rsip.rsipPolicyLibrary.archivedEntriesPreserveInternalizationProgressAndCanBeRestored':
     '被违反移除的国策。恢复后从「新建」重新开始，累计做到的天数会保留。',
   'rsip.rsipPolicyLibrary.restoreAsNewRoot': '顶层',
+  'rsip.rsipPolicyLibrary.originalParent': '原位置：{title}',
+  'rsip.rsipPolicyLibrary.originalParentGone':
+    '原来挂在「{title}」下面，它已不在国策树中，所以默认恢复到顶层。',
   'rsip.rsipPolicyLibrary.restoreTo': '恢复到',
   'rsip.rsipPolicyLibrary.restored': '已恢复「{title}」，从「新建」重新开始。',
   'rsip.rsipRunHistory.runHistory': '轮次历史',
