@@ -88,6 +88,7 @@
     "unjournaled",
     "unwritable",
     "reindexing",
+    "reauthentication",
     "gtag",
     "reqid"
   ]

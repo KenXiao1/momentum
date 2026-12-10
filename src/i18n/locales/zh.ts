@@ -374,6 +374,8 @@ export const zhTranslations = {
   'accountDeletion.deleting': '正在删除…',
   'accountDeletion.wrongPassword': '密码错误，未删除任何数据。',
   'accountDeletion.unavailable': '服务器尚未启用删除账号功能，未删除任何数据。',
+  'accountDeletion.signInAgain':
+    '为了账号安全，请退出登录并重新登录后再删除账号。未删除任何数据。',
   'accountDeletion.failed': '删除账号失败，请重试。',
   'accountDeletion.deleted': '你的账号已删除。',
   'settings.errorReporting.title': '发送错误报告',

@@ -122,7 +122,11 @@ export default defineConfig({
       : []),
   ],
   server: {
-    host: isTauri ? '0.0.0.0' : undefined,
+    // `tauri android dev` and `tauri ios dev` set TAURI_DEV_HOST to an address
+    // a device can reach. Every other run, including desktop `tauri dev` whose
+    // webview loads http://localhost:5173, stays on Vite's default localhost
+    // rather than serving the source to the local network.
+    host: process.env.TAURI_DEV_HOST || undefined,
     port: 5173,
     strictPort: true,
   },

@@ -399,6 +399,8 @@ export const enTranslations = {
     'The password is incorrect. Nothing was deleted.',
   'accountDeletion.unavailable':
     'Account deletion is not available on this server yet. Nothing was deleted.',
+  'accountDeletion.signInAgain':
+    'For your security, sign out, sign in again, and then delete the account. Nothing was deleted.',
   'accountDeletion.failed': 'Account deletion failed. Please try again.',
   'accountDeletion.deleted': 'Your account has been deleted.',
   'settings.errorReporting.title': 'Send error reports',

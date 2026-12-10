@@ -12,6 +12,7 @@ import type { Result } from '../../../domain/result';
 import type { User } from '@supabase/supabase-js';
 import { purgeCachedApiResponses } from '../../../utils/apiResponseCache';
 import { fireAndForget } from '../../../utils/fireAndForget';
+import { forgetCloudOperations } from './operations';
 import {
   getCurrentUser as supabaseGetCurrentUser,
   isUserAuthenticated as supabaseIsUserAuthenticated,
@@ -90,10 +91,19 @@ export async function signIn(
   return ok(undefined);
 }
 
+/** Clears what this device kept for a signed-out account. */
+function forgetSignedOutAccount(userId: string | undefined): void {
+  fireAndForget(forgetCloudOperations(userId), {
+    label: 'forget-cloud-operations',
+  });
+  fireAndForget(purgeCachedApiResponses(), { label: 'purge-api-cache' });
+}
+
 export async function signOut(): Promise<Result<void, AppError>> {
+  const user = await supabaseGetCurrentUser();
   const { error } = await supabaseSignOut();
   if (error) return err(messageToAppError(error.message, error));
-  fireAndForget(purgeCachedApiResponses(), { label: 'purge-api-cache' });
+  forgetSignedOutAccount(user?.id);
   return ok(undefined);
 }
 
@@ -189,6 +199,13 @@ export async function deleteAccount(
           message: 'Account deletion is not available on this server yet',
           cause: deleteError,
         });
+      // The server accepts only a session that signed in within 10 minutes.
+      if (deleteError.hint === 'reauthentication_required')
+        return err({
+          code: 'REAUTHENTICATION_REQUIRED',
+          message: deleteError.message || 'Recent sign-in required',
+          cause: deleteError,
+        });
       return err({
         code: 'STORAGE',
         message: deleteError.message || 'Account deletion failed',
@@ -199,7 +216,7 @@ export async function deleteAccount(
     // The account is gone, so only this device's stored session is cleared;
     // a global sign-out would ask the server about a user that no longer exists.
     await client.auth.signOut({ scope: 'local' });
-    fireAndForget(purgeCachedApiResponses(), { label: 'purge-api-cache' });
+    forgetSignedOutAccount(user.id);
     return ok(undefined);
   } catch (error) {
     return err(toAppError(error, 'Account deletion failed'));

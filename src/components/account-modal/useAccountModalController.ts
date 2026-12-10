@@ -256,6 +256,8 @@ export function useAccountModalController(params: {
         setDeleteAccountError(t('accountDeletion.wrongPassword'));
       else if (result.error.code === 'NOT_SUPPORTED')
         setDeleteAccountError(t('accountDeletion.unavailable'));
+      else if (result.error.code === 'REAUTHENTICATION_REQUIRED')
+        setDeleteAccountError(t('accountDeletion.signInAgain'));
       else
         setDeleteAccountError(
           getSafeErrorDetail(result.error.message || '', language) ??

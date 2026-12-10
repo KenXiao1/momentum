@@ -42,6 +42,13 @@ new snapshot. The database retains a request hash per user and operation ID;
 reusing an ID with different content is rejected. Confirmed client receipts drop
 their large snapshots rather than retaining a copy of all history per completion.
 
+Signing out or deleting the account removes every `momentum_cloud_operation:*`
+receipt from the device, so the next account cannot read the previous one's
+results or row snapshots. A commit still in flight is swept again once it
+releases its lock. Retries stay safe through the server's receipts; an
+unconfirmed save is prepared again from current data after signing back in.
+Local-mode journals and receipts are not touched.
+
 Collection saves remember the rows the UI observed. After their own successful
 write they can refresh server-generated fields, but first compare every known
 business field and row identity. They cannot silently adopt another client's edit

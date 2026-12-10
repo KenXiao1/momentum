@@ -539,8 +539,10 @@ CREATE POLICY "Users can manage their own [table]"
 
 `delete_my_account()` 删除调用者自己的 `auth.users` 行；所有用户表对
 `auth.users` 都是 `ON DELETE CASCADE`，因此同一事务内删除该用户的全部云端数据。
-客户端在调用前会用当前密码重新登录一次。`npm run test:database` 断言任何引用
-`auth.users` 的外键都必须级联删除。
+客户端在调用前会用当前密码重新登录一次。自 `20261210000000` 起，函数还要求
+JWT `amr` 声明中最新的登录时间在 10 分钟以内（token 刷新会更新 `iat`，但不会更新
+`amr`），否则以 SQLSTATE `42501`、hint `reauthentication_required` 拒绝，客户端提示
+用户重新登录。`npm run test:database` 断言任何引用 `auth.users` 的外键都必须级联删除。
 
 数据库还包含供触发器或其他操作使用的函数；完整定义见迁移文件。
 RLS 与 `SECURITY DEFINER` 的调用者校验要求见迁移指南。
@@ -557,6 +559,11 @@ RLS 与 `SECURITY DEFINER` 的调用者校验要求见迁移指南。
 `storage_operation_commits` 和
 `betting_completion_operations` 保存用户作用域下的操作结果或 payload 的 SHA-256 摘要，用于
 幂等重试。它们启用 RLS 且撤销普通客户端所有表权限，仅由授权 RPC 访问。
+
+2026-12-10 的迁移删除旧安装中可能残留、没有 RLS 的 `import_sessions_backup`
+表和 `mv_user_chain_stats` 物化视图（以及视图的两个刷新函数）；受控 baseline
+从未创建它们。数据库测试断言 `anon`/`authenticated` 不能读取任何未启用 RLS 的表
+或任何物化视图。
 
 | 迁移文件                                                       | 日期       | 说明                                   |
 | -------------------------------------------------------------- | ---------- | -------------------------------------- |
@@ -595,6 +602,7 @@ RLS 与 `SECURITY DEFINER` 的调用者校验要求见迁移指南。
 | `20261124010000_add_exception_rule_sets.sql`                   | 2026-11-24 | 例外规则云端同步                       |
 | `20261124020000_add_sync_fingerprint.sql`                      | 2026-11-24 | 其他设备更新检测用的数据摘要           |
 | `20261125000000_add_chain_tag_sets.sql`                        | 2026-11-25 | 链条标签云端同步                       |
+| `20261210000000_drop_legacy_relations_and_require_reauth.sql`  | 2026-12-10 | 删除无 RLS 旧对象；删号需近期登录      |
 
 ---
 

@@ -97,6 +97,34 @@ export async function readOperationRows(
   }
 }
 
+const RECEIPT_PREFIX = 'momentum_cloud_operation:';
+const lockScope = (userId: string) => `cloud:${userId}`;
+
+function removeReceipts(prefix: string): void {
+  const keys: string[] = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith(prefix)) keys.push(key);
+  }
+  for (const key of keys) localStorage.removeItem(key);
+}
+
+/**
+ * Removes every account's operation receipts from this device before the
+ * first await: the committed results and the row snapshots of unconfirmed
+ * saves. The promise settles once a commit already running for `userId` has
+ * released its lock and the receipt it wrote is removed too. The server keeps
+ * its own receipts, so a later retry stays idempotent, and an unconfirmed save
+ * is prepared again from current data. Local-mode keys are left alone.
+ */
+export async function forgetCloudOperations(userId?: string): Promise<void> {
+  removeReceipts(RECEIPT_PREFIX);
+  if (!userId) return;
+  await withOperationLock(lockScope(userId), async () => {
+    removeReceipts(`${RECEIPT_PREFIX}${userId}:`);
+  });
+}
+
 async function commit(
   ctx: SupabaseStorageContext,
   userId: string,
@@ -105,8 +133,8 @@ async function commit(
   validate?: (pending: Pending) => void,
   mode: 'receipt' | 'intent' = 'receipt',
 ): Promise<Pending> {
-  return withOperationLock(`cloud:${userId}`, async () => {
-    const key = `momentum_cloud_operation:${userId}:${id}`;
+  return withOperationLock(lockScope(userId), async () => {
+    const key = `${RECEIPT_PREFIX}${userId}:${id}`;
     const raw = localStorage.getItem(key);
     const pending = raw
       ? pendingSchema.parse(JSON.parse(raw))

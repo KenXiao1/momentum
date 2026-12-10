@@ -14,6 +14,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 import uuid
 
@@ -55,11 +56,26 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),
     nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid
 $$;
+CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$
+  SELECT coalesce(nullif(current_setting('request.jwt.claim', true), ''),
+    nullif(current_setting('request.jwt.claims', true), ''))::jsonb
+$$;
 GRANT USAGE ON SCHEMA auth, public TO anon, authenticated, service_role;
-GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION auth.uid(), auth.jwt() TO anon, authenticated, service_role;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
 """
 A, B = 'aaaaaaaa-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000002'
+# Objects that installations which ran the historical migrations can still hold,
+# shaped as those scripts left them: no RLS, readable through default privileges.
+LEGACY_RELATIONS = f"""
+CREATE TABLE public.import_sessions_backup(id uuid, user_id uuid, session_token uuid, expires_at timestamptz);
+INSERT INTO public.import_sessions_backup VALUES(gen_random_uuid(),'{A}',gen_random_uuid(),now());
+CREATE MATERIALIZED VIEW public.mv_user_chain_stats AS
+  SELECT user_id, count(*) AS total_chains FROM public.chains GROUP BY user_id;
+CREATE FUNCTION public.refresh_user_chain_stats() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN REFRESH MATERIALIZED VIEW public.mv_user_chain_stats; RETURN NULL; END $$;
+CREATE FUNCTION public.schedule_stats_refresh() RETURNS void LANGUAGE plpgsql AS $$ BEGIN END $$;
+"""
 CA, CB = 'aaaaaaaa-1000-4000-8000-000000000001', 'bbbbbbbb-1000-4000-8000-000000000002'
 
 
@@ -95,6 +111,14 @@ class DatabaseContracts(unittest.TestCase):
 
     def operation(self, op, changes, user=A):
         return self.db.rpc('commit_storage_operation', f'{literal(op)}, {literal(json.dumps(changes))}::jsonb', user)
+
+    def delete_account(self, user=A, amr=None):
+        """Calls delete_my_account with the amr claim GoTrue issues; by default a sign-in just now."""
+        if amr is None:
+            amr = [{'method': 'password', 'timestamp': int(time.time())}]
+        claims = literal(json.dumps({'sub': user, 'amr': amr}))
+        return self.db.sql(f'SET request.jwt.claims = {claims}; SELECT public.delete_my_account();',
+            'authenticated', user)
 
     def concurrent(self, work, count=8):
         from threading import Barrier
@@ -443,7 +467,7 @@ class DatabaseContracts(unittest.TestCase):
             self.denied('SELECT public.delete_my_account()', user, role)
         sid = self.session(); self.bet(sid)
         self.db.rpc('perform_daily_checkin', f"'{A}'", A)
-        self.db.sql('SELECT public.delete_my_account();', 'authenticated', A)
+        self.delete_account(A)
         self.assertEqual(self.db.sql(f"SELECT count(*) FROM auth.users WHERE id='{A}'"), '0')
         for table in ['chains', 'user_points', 'user_settings', 'active_sessions', 'task_bets',
                 'daily_checkins', 'point_transactions']:
@@ -451,7 +475,36 @@ class DatabaseContracts(unittest.TestCase):
         self.assertEqual(self.db.sql(f"SELECT count(*) FROM public.chains WHERE user_id='{B}'"), '1')
         self.assertEqual(self.balance(B), 1000)
         with self.assertRaisesRegex(RuntimeError, 'Account not found'):
+            self.delete_account(A)
+
+    def test_delete_my_account_requires_a_recent_sign_in(self):
+        now = int(time.time())
+        # A JWT without amr (the claim.sub-only fixture), a sign-in 11 minutes
+        # ago, timestamps that are missing or not numbers, and a malformed claim.
+        with self.assertRaisesRegex(RuntimeError, 'Recent sign-in required'):
             self.db.sql('SELECT public.delete_my_account();', 'authenticated', A)
+        for amr in [[{'method': 'password', 'timestamp': now - 11 * 60}],
+                [{'method': 'password'}, {'method': 'otp', 'timestamp': str(now)}], 'password']:
+            with self.assertRaisesRegex(RuntimeError, 'Recent sign-in required'):
+                self.delete_account(A, amr=amr)
+        self.assertEqual(self.db.sql(f"SELECT count(*) FROM auth.users WHERE id='{A}'"), '1')
+        self.assertEqual(self.db.sql(f"SELECT count(*) FROM public.chains WHERE user_id='{A}'"), '1')
+        # Another method used within the window counts; the newest timestamp wins.
+        self.delete_account(A, amr=[{'method': 'password', 'timestamp': now - 3600},
+            {'method': 'otp', 'timestamp': now - 9 * 60}])
+        self.assertEqual(self.db.sql(f"SELECT count(*) FROM auth.users WHERE id='{A}'"), '0')
+        self.assertEqual(self.db.sql(f"SELECT count(*) FROM auth.users WHERE id='{B}'"), '1')
+
+    def test_clients_cannot_read_relations_outside_rls(self):
+        for name in ['import_sessions_backup', 'mv_user_chain_stats']:
+            self.assertEqual(self.db.sql(f"SELECT to_regclass('public.{name}') IS NULL"), 't', name)
+        for name in ['refresh_user_chain_stats', 'schedule_stats_refresh']:
+            self.assertEqual(self.db.sql(f"SELECT to_regprocedure('public.{name}()') IS NULL"), 't', name)
+        exposed = self.db.sql("SELECT string_agg(DISTINCT c.relname, ',') FROM pg_class c "
+            "JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN (VALUES ('anon'),('authenticated')) r(role) "
+            "WHERE n.nspname='public' AND has_table_privilege(r.role,c.oid,'SELECT') "
+            "AND (c.relkind='m' OR (c.relkind IN ('r','p') AND NOT c.relrowsecurity));")
+        self.assertEqual(exposed, '')
 
     def test_exception_rule_sets_are_private_and_compare_and_swap(self):
         rules = literal(json.dumps([{'id': 'r1', 'name': 'Phone call'}]))
@@ -473,7 +526,7 @@ class DatabaseContracts(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'check constraint'):
             self.db.sql(f"UPDATE public.exception_rule_sets SET rules='{{}}', revision=3 WHERE user_id='{A}'", 'authenticated', A)
         self.denied(f"DELETE FROM public.exception_rule_sets WHERE user_id='{A}'", A)
-        self.db.sql('SELECT public.delete_my_account();', 'authenticated', A)
+        self.delete_account(A)
         self.assertEqual(self.db.sql('SELECT count(*) FROM public.exception_rule_sets'), '0')
 
     def test_chain_tag_sets_are_private_and_compare_and_swap(self):
@@ -494,7 +547,7 @@ class DatabaseContracts(unittest.TestCase):
         before = self.db.sql('SELECT public.get_sync_fingerprint()', 'authenticated', A)
         self.db.sql(f"UPDATE public.chain_tag_sets SET tags='[]', revision=3 WHERE user_id='{A}'", 'authenticated', A)
         self.assertNotEqual(self.db.sql('SELECT public.get_sync_fingerprint()', 'authenticated', A), before)
-        self.db.sql('SELECT public.delete_my_account();', 'authenticated', A)
+        self.delete_account(A)
         self.assertEqual(self.db.sql('SELECT count(*) FROM public.chain_tag_sets'), '0')
 
     def test_sync_fingerprint_tracks_only_the_callers_data(self):
@@ -604,6 +657,8 @@ def main():
                     db.sql((ROOT/'supabase/baselines/20260211000000.sql').read_text())
                     if lane == 'upgrade':
                         db.sql(f"INSERT INTO auth.users VALUES('{A}'); INSERT INTO public.user_points(user_id,total_points) VALUES('{A}',2147483640); INSERT INTO public.daily_checkins(user_id,points_earned,consecutive_days,checkin_date) VALUES('{A}',10,1,CURRENT_DATE-1);")
+                        db.sql(LEGACY_RELATIONS)
+                        assert db.sql('SELECT count(*) FROM public.import_sessions_backup', 'anon') == '1'
                     for migration in sorted((ROOT/'supabase/migrations').glob('*.sql')):
                         if migration.name[:14] > manifest['through']:
                             db.sql(migration.read_text())

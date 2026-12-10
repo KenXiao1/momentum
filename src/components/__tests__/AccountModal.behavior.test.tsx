@@ -416,6 +416,28 @@ describe('AccountModal behavior', () => {
     ).toBeInTheDocument();
   });
 
+  it('asks the user to sign in again when the server needs a recent sign-in', async () => {
+    const user = userEvent.setup();
+    const storage = createSupabaseStorage({
+      deleteAccount: vi.fn().mockResolvedValue(
+        err({
+          code: 'REAUTHENTICATION_REQUIRED',
+          message: 'Recent sign-in required',
+        }),
+      ),
+    });
+    const { onClose } = renderAccountModal(storage);
+
+    await user.click(await fillDeletionForm(user, 'test@example.com', 'pw'));
+
+    expect(
+      await screen.findByText(
+        'For your security, sign out, sign in again, and then delete the account. Nothing was deleted.',
+      ),
+    ).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it('closes the modal after the account is deleted', async () => {
     const user = userEvent.setup();
     const storage = createSupabaseStorage({

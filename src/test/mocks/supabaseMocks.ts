@@ -56,6 +56,7 @@ const authRequests = {
   deletedAccounts: 0,
 };
 let deleteAccountRpcAvailable = true;
+let deleteAccountSeesStaleSignIn = false;
 let syncFingerprintRpcAvailable = true;
 
 /** Answers get_sync_fingerprint as PostgREST does before its migration runs. */
@@ -207,6 +208,11 @@ export function getSupabaseAuthRequests(): Readonly<typeof authRequests> {
 export function simulateMissingDeleteAccountRpc(): void {
   deleteAccountRpcAvailable = false;
 }
+
+/** Answers delete_my_account as if the caller's sign-in were too old. */
+export function simulateStaleSignInForAccountDeletion(): void {
+  deleteAccountSeesStaleSignIn = true;
+}
 const storageOperations = new Map<string, string>();
 let loseStorageOperationResponse = false;
 export function failNextStorageOperationResponse(): void {
@@ -240,6 +246,7 @@ export function resetSupabaseMockState(): void {
   authRequests.passwordUpdates.length = 0;
   authRequests.deletedAccounts = 0;
   deleteAccountRpcAvailable = true;
+  deleteAccountSeesStaleSignIn = false;
   ruleSetTable.reset();
   chainTagTable.reset();
   syncFingerprintRpcAvailable = true;
@@ -644,6 +651,16 @@ export const supabaseMockHandlers = [
           hint: null,
         },
         { status: 404 },
+      );
+    if (deleteAccountSeesStaleSignIn)
+      return HttpResponse.json(
+        {
+          code: '42501',
+          message: 'Recent sign-in required',
+          details: null,
+          hint: 'reauthentication_required',
+        },
+        { status: 403 },
       );
     for (const table of Object.values(tables)) table.clear();
     ruleSetTable.clear();

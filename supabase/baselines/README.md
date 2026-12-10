@@ -25,8 +25,9 @@ UTF-8 is explicit. The manifest pins the final snapshot hash. This is a reviewed
 repository baseline, **not a production dump or evidence that a particular live
 project has this exact schema**.
 
-The test harness supplies a minimal `auth.users(id)` table, the `auth.uid()` JWT
-claim contract, and the `anon`, `authenticated`, and `service_role` roles. It
+The test harness supplies a minimal `auth.users(id)` table, the `auth.uid()` and
+`auth.jwt()` JWT claim contracts, and the `anon`, `authenticated`, and
+`service_role` roles. It
 executes PostgreSQL permissions, RLS, functions, triggers, constraints, rollback,
 and locking on a real server. It does not run GoTrue, PostgREST, Supabase Storage,
 or verify a hosted project's deployment settings. The existing HTTP integration
@@ -44,8 +45,10 @@ Two independently created databases are tested on every run:
 
 1. Empty database → controlled baseline → all later migration files → behavioral
    tests as anonymous, authenticated without a JWT, user A, and user B.
-2. Baseline with old integer points and existing check-ins → all later migrations
-   → preserved data and a reward exceeding `int4` → the same behavioral tests.
+2. Baseline with old integer points, existing check-ins, and the legacy relations
+   without RLS that historical installations can hold → all later migrations →
+   preserved data, a reward exceeding `int4`, and the legacy relations removed →
+   the same behavioral tests.
 
 The suite uses independent database connections for concurrent requests, checks
 one payout/refund/check-in under retries, injects ledger failures to prove full

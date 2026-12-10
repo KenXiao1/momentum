@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   commitSessionCompletion,
+  forgetCloudOperations,
   importData,
   readOperationRows,
   replaceOperationRows,
@@ -450,5 +451,73 @@ describe('cloud operation preparation and retry', () => {
       'conflicting',
     );
     expect(ctx.mockClient.rpc).not.toHaveBeenCalled();
+  });
+});
+
+function cloudReceiptKeys(): string[] {
+  const keys: string[] = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith('momentum_cloud_operation:')) keys.push(key);
+  }
+  return keys;
+}
+
+describe('forgetting cloud operations after sign-out', () => {
+  it("removes every account's receipts and keeps local-mode data", async () => {
+    const localKeys = {
+      momentum_chains: '[]',
+      momentum_operation_journal: '{"version":1,"writes":[]}',
+      'momentum_committed_operation:session:one': '{"record":{}}',
+    };
+    for (const [key, value] of Object.entries(localKeys))
+      localStorage.setItem(key, value);
+    localStorage.setItem(
+      `momentum_cloud_operation:${TEST_USER_ID}:import:a`,
+      '{"version":1,"changes":[],"committed":true}',
+    );
+    localStorage.setItem(
+      'momentum_cloud_operation:earlier-account:replace:chains:b',
+      '{"version":1,"changes":[],"committed":false}',
+    );
+
+    await forgetCloudOperations(TEST_USER_ID);
+
+    expect(cloudReceiptKeys()).toEqual([]);
+    for (const [key, value] of Object.entries(localKeys))
+      expect(localStorage.getItem(key)).toBe(value);
+  });
+
+  it('also removes the receipt a commit already in flight writes afterwards', async () => {
+    const ctx = context();
+    let respond!: () => void;
+    const response = new Promise<void>((resolve) => {
+      respond = resolve;
+    });
+    let markSent!: () => void;
+    const sent = new Promise<void>((resolve) => {
+      markSent = resolve;
+    });
+    ctx.mockClient.rpc.mockImplementation(
+      async (_name: string, args: { p_operation_id: string }) => {
+        markSent();
+        await response;
+        return {
+          data: { success: true, operation_id: args.p_operation_id },
+          error: null,
+        };
+      },
+    );
+    const saving = importData(ctx, { chains: [createUnitChain()] });
+    await sent;
+    expect(cloudReceiptKeys()).toHaveLength(1);
+
+    const forgetting = forgetCloudOperations(TEST_USER_ID);
+    expect(cloudReceiptKeys()).toEqual([]);
+    respond();
+    await saving;
+    await forgetting;
+
+    expect(cloudReceiptKeys()).toEqual([]);
   });
 });

@@ -151,7 +151,9 @@ path exists; release CI builds desktop targets and Android, while iOS packaging
 remains in progress. See [deployment](DEPLOYMENT.md) for prerequisites and builds.
 
 Vite disables the PWA plugin when Tauri sets `TAURI_ENV_PLATFORM`, avoiding
-service-worker conflicts with the native WebView.
+service-worker conflicts with the native WebView. The dev server listens on
+localhost, which desktop `tauri dev` loads, and binds another address only when
+mobile `tauri android dev` / `tauri ios dev` sets `TAURI_DEV_HOST`.
 
 ## Shared utilities and verification
 

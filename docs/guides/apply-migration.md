@@ -115,6 +115,31 @@ start time is allowed; imported history without an explicit session link does
 not block new sessions. This prevents a stale pause/resume request from reviving
 a session whose completion succeeded but whose response was lost.
 
+## December 2026 security hardening
+
+`20261210000000_drop_legacy_relations_and_require_reauth.sql` changes
+two things. Clients from before and after it remain compatible, so it can be
+applied before or after deploying the matching client.
+
+It drops `import_sessions_backup`, `mv_user_chain_stats`,
+`refresh_user_chain_stats()`, and `schedule_stats_refresh()` if they exist.
+Installations that ran the historical migrations can hold them; the controlled
+baseline never did. The table and view have no row-level security, Supabase's
+default privileges let `anon` and `authenticated` read them, and the application
+reads neither. The backup table only holds import-session tokens that have long
+expired, and the view can be recomputed from `chains`. The drops use no
+`CASCADE`: if a hand-made trigger or view depends on one of them, the migration
+fails and changes nothing, so inspect that object before retrying.
+
+`delete_my_account()` keeps its signature and caller check, and now also
+requires the newest timestamp in the JWT `amr` claim to be under 10 minutes
+old. GoTrue sets that timestamp when the session signs in, and token refreshes
+keep it, whereas `iat` advances on every refresh. The client signs in again with
+the current password immediately before calling, so normal deletion passes.
+Otherwise the RPC fails with SQLSTATE `42501` and hint
+`reauthentication_required`, and the client asks the user to sign in again. The
+database test fixture provides Supabase's `auth.jwt()` for this check.
+
 ## Applying migrations to an existing installation
 
 After reconciling the existing migration ledger, use the Supabase CLI with the

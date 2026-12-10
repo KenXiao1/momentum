@@ -139,7 +139,9 @@ export interface AuthGateway {
   /**
    * Re-checks `currentPassword`, permanently deletes the account and all of
    * its cloud data, then signs this device out. A wrong password fails with
-   * `INVALID_CREDENTIALS` and deletes nothing.
+   * `INVALID_CREDENTIALS` and deletes nothing. The server also requires a
+   * sign-in within the last 10 minutes; if it still sees an older one, this
+   * fails with `REAUTHENTICATION_REQUIRED` and deletes nothing.
    */
   deleteAccount(currentPassword: string): Promise<Result<void, AppError>>;
   onAuthStateChange(
