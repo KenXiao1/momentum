@@ -11,6 +11,7 @@ import type { RuleStore } from '../../../storage/ports';
 import type { ExceptionRule, RuleUsageRecord } from '../../../types';
 import { logger } from '../../../utils/logger';
 import { isMissingSchemaCapabilityError } from './schemaCapabilities';
+import { isWriteConflictError } from './supabaseError';
 import type { SupabaseStorageContext } from './types';
 
 const TABLE = 'exception_rule_sets';
@@ -110,7 +111,7 @@ export function createSupabaseRuleStore(
       .eq('user_id', userId)
       .eq('revision', revision)
       .select('revision');
-    if (error?.code === '40001') throw new RuleSetConflictError();
+    if (isWriteConflictError(error)) throw new RuleSetConflictError();
     if (error)
       throw new Error(`Failed to save exception rules: ${error.message}`);
     if (data.length === 0) throw new RuleSetConflictError();

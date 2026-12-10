@@ -78,7 +78,10 @@ uses `(user_id, run_number)`, policy library `(user_id, id)`, and RSIP metadata
 The RPC checks all snapshots before writing, uses one transaction, and records
 a SHA-256 digest of its canonical JSON payload by `(user_id, operation_id)`. Retrying an identical operation
 returns its receipt; reusing an ID for different content fails. A changed
-snapshot fails with SQLSTATE `40001` without overwriting a competing writer.
+snapshot fails with SQLSTATE `PT409` (HTTP 409) without overwriting a competing
+writer. Do not use `40001` or `40P01` for deterministic conflicts: PostgREST
+retries those transactions indefinitely, holding a pooled connection each time
+(see `20261210020000_stop_postgrest_retry_on_cas_conflicts.sql`).
 Constraint or trigger failure rolls back all tables and the receipt. Omitted
 child collections cannot be changed through cascades; requested child rows and
 relations must still exist after deletions. Unchanged rows are not updated.

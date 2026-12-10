@@ -5,6 +5,7 @@ import { localChainTagStore } from '../../../storage/localChainTagStore';
 import type { ChainTagStore } from '../../../storage/ports';
 import { logger } from '../../../utils/logger';
 import { isMissingSchemaCapabilityError } from './schemaCapabilities';
+import { isWriteConflictError } from './supabaseError';
 import type { SupabaseStorageContext } from './types';
 
 const TABLE = 'chain_tag_sets';
@@ -58,7 +59,7 @@ export function createSupabaseChainTagStore(
       .eq('user_id', userId)
       .eq('revision', revision)
       .select('revision');
-    if (error?.code === '40001') throw new TagSetConflictError();
+    if (isWriteConflictError(error)) throw new TagSetConflictError();
     if (error) throw new Error(`Failed to save chain tags: ${error.message}`);
     if (data.length === 0) throw new TagSetConflictError();
     return revision + 1;

@@ -30,3 +30,12 @@ export function formatSupabaseError(error: unknown, fallback: string): string {
 
   return parts.length > 0 ? parts.join(' | ') : fallback;
 }
+
+// PT409 since 20261210020000; 40001 from databases with that migration pending.
+const WRITE_CONFLICT_CODES = new Set(['PT409', '40001']);
+
+/** A compare-and-swap write lost to a newer revision written elsewhere. */
+export function isWriteConflictError(error: unknown): boolean {
+  const code = getSupabaseErrorCode(error);
+  return code !== undefined && WRITE_CONFLICT_CODES.has(code);
+}

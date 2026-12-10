@@ -151,7 +151,7 @@ function createDocumentTable(table: string, defaults: JsonRow) {
         const patch = (await request.json()) as JsonRow;
         if (patch.revision !== Number(row.revision) + 1)
           return HttpResponse.json(
-            { code: '40001', message: 'Stale exception rule revision' },
+            { code: 'PT409', message: 'Stale exception rule revision' },
             { status: 400 },
           );
         const next = { ...row, ...patch };
@@ -518,7 +518,7 @@ export const supabaseMockHandlers = [
         );
         if (ordered(current) !== ordered(change.before)) {
           return HttpResponse.json(
-            { code: '40001', message: 'Collection changed' },
+            { code: 'PT409', message: 'Collection changed' },
             { status: 409 },
           );
         }
