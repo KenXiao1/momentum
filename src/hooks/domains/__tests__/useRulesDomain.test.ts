@@ -12,17 +12,22 @@ import { logger } from '../../../utils/logger';
 import { toast } from '../../../utils/toast';
 import { useRulesDomain } from '../useRulesDomain';
 
-vi.mock('../../../utils/logger', () => ({
-  logger: {
-    error: vi.fn(),
-  },
-}));
-
-vi.mock('../../../utils/toast', () => ({
-  toast: { error: vi.fn() },
-}));
-
 const t = createTranslator('en');
+
+/** RULES_DOMAIN entries the real logger records after this call. */
+function captureRulesLogs() {
+  const before = logger.getLogs(undefined, 'RULES_DOMAIN').length;
+  return () => logger.getLogs(undefined, 'RULES_DOMAIN').slice(before);
+}
+
+/** Error toasts the real toast store publishes after this call. */
+function captureErrorToasts() {
+  const messages: string[] = [];
+  const unsubscribe = toast.subscribe((message) => {
+    if (message.kind === 'error') messages.push(message.message);
+  });
+  return { messages, unsubscribe };
+}
 
 function createStateContainer(initial: AppState) {
   let state = initial;
@@ -193,6 +198,9 @@ describe('useRulesDomain', () => {
       throw new Error('save failed');
     });
 
+    const rulesLogs = captureRulesLogs();
+    const toasts = captureErrorToasts();
+
     const { result } = renderHook(() =>
       useRulesDomain({
         state: stateRef.getState(),
@@ -217,17 +225,19 @@ describe('useRulesDomain', () => {
 
     // ...and once the save fails, the user is told and the screen goes back
     // to what storage holds instead of showing an unsaved result.
-    expect(toast.error).toHaveBeenCalledWith(
+    expect(toasts.messages).toEqual([
       t('useSafeSaveChains.saveFailedReloaded'),
-    );
+    ]);
+    toasts.unsubscribe();
     expect(storage.getActiveChains).toHaveBeenCalled();
     expect(stateRef.getState().chains).toEqual([chain]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'RULES_DOMAIN',
-      'Failed to persist chains after failure judgment',
-      { chainId: chain.id },
-      expect.objectContaining({ message: 'save failed' }),
-    );
+    expect(rulesLogs()).toEqual([
+      expect.objectContaining({
+        message: 'Failed to persist chains after failure judgment',
+        context: { chainId: chain.id },
+        error: expect.objectContaining({ message: 'save failed' }),
+      }),
+    ]);
   });
 
   it('logs failure context when persistence promises reject in failure-judgment flow', async () => {
@@ -241,6 +251,8 @@ describe('useRulesDomain', () => {
     const safelySaveChains = vi.fn(async () => {
       throw new Error('chain save failed');
     });
+
+    const rulesLogs = captureRulesLogs();
 
     const { result } = renderHook(() =>
       useRulesDomain({
@@ -258,17 +270,20 @@ describe('useRulesDomain', () => {
     });
     await flushPromises();
 
-    expect(logger.error).toHaveBeenCalledWith(
-      'RULES_DOMAIN',
-      'Failed to persist chains after failure judgment',
-      { chainId: chain.id },
-      expect.any(Error),
-    );
-    expect(logger.error).toHaveBeenCalledWith(
-      'RULES_DOMAIN',
-      'Failed to persist scheduled sessions after failure judgment',
-      { chainId: chain.id },
-      expect.any(Error),
+    expect(rulesLogs()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Failed to persist chains after failure judgment',
+          context: { chainId: chain.id },
+          error: expect.objectContaining({ message: 'chain save failed' }),
+        }),
+        expect.objectContaining({
+          message:
+            'Failed to persist scheduled sessions after failure judgment',
+          context: { chainId: chain.id },
+          error: expect.objectContaining({ message: 'session save failed' }),
+        }),
+      ]),
     );
   });
 
@@ -283,6 +298,8 @@ describe('useRulesDomain', () => {
     const safelySaveChains = vi.fn(async () => {
       throw new Error('chain save failed');
     });
+
+    const rulesLogs = captureRulesLogs();
 
     const { result } = renderHook(() =>
       useRulesDomain({
@@ -300,17 +317,19 @@ describe('useRulesDomain', () => {
     });
     await flushPromises();
 
-    expect(logger.error).toHaveBeenCalledWith(
-      'RULES_DOMAIN',
-      'Failed to persist chains after allow judgment',
-      { chainId: chain.id },
-      expect.any(Error),
-    );
-    expect(logger.error).toHaveBeenCalledWith(
-      'RULES_DOMAIN',
-      'Failed to persist scheduled sessions after allow judgment',
-      { chainId: chain.id },
-      expect.any(Error),
+    expect(rulesLogs()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Failed to persist chains after allow judgment',
+          context: { chainId: chain.id },
+          error: expect.objectContaining({ message: 'chain save failed' }),
+        }),
+        expect.objectContaining({
+          message: 'Failed to persist scheduled sessions after allow judgment',
+          context: { chainId: chain.id },
+          error: expect.objectContaining({ message: 'session save failed' }),
+        }),
+      ]),
     );
   });
 });

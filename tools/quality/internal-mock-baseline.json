@@ -50,7 +50,6 @@
   "src/hooks/domains/__tests__/usePetDomain.test.ts": 3,
   "src/hooks/domains/__tests__/useRecycleBinDomain.test.ts": 5,
   "src/hooks/domains/__tests__/useRsipDomain.test.ts": 1,
-  "src/hooks/domains/__tests__/useRulesDomain.test.ts": 1,
   "src/hooks/domains/__tests__/useSessionsDomain.test.ts": 5,
   "src/hooks/domains/sessions/__tests__/completion.test.ts": 4,
   "src/hooks/domains/sessions/__tests__/completionCache.test.ts": 1,
