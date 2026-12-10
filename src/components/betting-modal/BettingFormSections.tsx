@@ -22,24 +22,24 @@ export const TaskInfo: React.FC<TaskInfoProps> = ({
   taskDuration,
   t,
 }) => (
-  <div className="space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+  <div className="space-y-3 rounded-xl bg-surface-subtle p-4">
     <div className="flex items-center justify-between">
       <div className="flex items-center space-x-2">
         <Target className="h-5 w-5 text-primary-500" />
-        <span className="font-medium text-gray-900 dark:text-gray-100">
+        <span className="font-medium text-ink">
           {t('bettingModal.bettingFormSections.chain')}
         </span>
       </div>
-      <span className="text-gray-700 dark:text-gray-300">{chainName}</span>
+      <span className="text-body">{chainName}</span>
     </div>
     <div className="flex items-center justify-between">
       <div className="flex items-center space-x-2">
         <Zap className="h-5 w-5 text-yellow-500" />
-        <span className="font-medium text-gray-900 dark:text-gray-100">
+        <span className="font-medium text-ink">
           {t('bettingModal.bettingFormSections.duration')}
         </span>
       </div>
-      <span className="text-gray-700 dark:text-gray-300">
+      <span className="text-body">
         {t('bettingModal.bettingFormSections.taskDurationMin', {
           taskDuration: taskDuration,
         })}
@@ -94,7 +94,7 @@ export const BetAmountInput: React.FC<BetAmountInputProps> = ({
   onQuickBetAmount,
 }) => (
   <div className="space-y-3">
-    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+    <label className="block text-sm font-medium text-body">
       {t('bettingModal.bettingFormSections.betAmount')}
     </label>
     <div className="relative">
@@ -107,10 +107,10 @@ export const BetAmountInput: React.FC<BetAmountInputProps> = ({
         onChange={(e) => onBetAmountChange(e.target.value)}
         placeholder={t('bettingModal.bettingFormSections.enterPointsToBet')}
         aria-label={t('bettingModal.bettingFormSections.betAmount')}
-        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-500 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-400"
+        className="w-full rounded-xl border border-line-strong bg-field px-4 py-3 text-ink placeholder-gray-500 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary-500 dark:placeholder-gray-400"
       />
       {betAmount && (
-        <div className="absolute top-1/2 right-3 -translate-y-1/2 transform text-sm text-gray-500 dark:text-gray-400">
+        <div className="absolute top-1/2 right-3 -translate-y-1/2 transform text-sm text-muted">
           {translate(
             language === 'zh' ? 'zh' : 'en',
             'bettingModal.bettingFormSections.betAmountPts',
@@ -131,7 +131,7 @@ export const BetAmountInput: React.FC<BetAmountInputProps> = ({
               'bettingModal.bettingFormSections.quickBetAmountPoints',
               { amount: amount },
             )}
-            className="focus-ring rounded-lg bg-gray-100 px-3 py-1 text-sm text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-600 dark:text-gray-300 dark:hover:bg-gray-500"
+            className="focus-ring rounded-lg bg-gray-100 px-3 py-1 text-sm text-body transition-colors hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500"
           >
             {amount}
           </button>
@@ -229,7 +229,7 @@ export const BetButtons: React.FC<BetButtonsProps> = ({
         aria-label={t('bettingModal.bettingFormSections.confirmBet')}
         className={`focus-ring w-full rounded-xl px-6 py-4 text-lg font-semibold transition duration-200 ${
           isDisabled
-            ? 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
+            ? 'cursor-not-allowed bg-surface-strong text-muted'
             : 'transform bg-linear-to-r from-red-500 to-orange-500 text-white shadow-lg hover:scale-[1.02] hover:from-red-600 hover:to-orange-600 hover:shadow-xl active:scale-[0.98]'
         } `}
       >
@@ -240,7 +240,7 @@ export const BetButtons: React.FC<BetButtonsProps> = ({
         type="button"
         onClick={onClose}
         aria-label={t('bettingModal.bettingFormSections.cancelBet')}
-        className="focus-ring w-full rounded-xl bg-gray-100 px-6 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+        className="focus-ring w-full rounded-xl bg-surface-subtle px-6 py-3 font-medium text-body transition-colors hover:bg-surface-strong"
       >
         {t('bettingModal.bettingFormSections.cancel')}
       </button>

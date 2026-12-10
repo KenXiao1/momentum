@@ -56,7 +56,7 @@ function TagRow({
   };
 
   return (
-    <li className="space-y-2 rounded-2xl border border-gray-200 p-3 dark:border-slate-600">
+    <li className="space-y-2 rounded-2xl border border-line p-3">
       <div className="flex items-center gap-2">
         <input
           aria-label={t('chainTags.nameLabel', { name: tag.name })}
@@ -65,7 +65,7 @@ function TagRow({
           onChange={(event) => setName(event.target.value)}
           onBlur={commitName}
           onKeyDown={onKeyDown}
-          className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-1.5 text-sm text-ink"
         />
         {confirming ? (
           <>
@@ -79,7 +79,7 @@ function TagRow({
             <button
               type="button"
               onClick={() => setConfirming(false)}
-              className="rounded-xl px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="rounded-xl px-3 py-1.5 text-sm text-body hover:bg-surface-subtle"
             >
               {t('chainTags.cancel')}
             </button>
@@ -89,7 +89,7 @@ function TagRow({
             type="button"
             aria-label={t('chainTags.deleteTag', { name: tag.name })}
             onClick={() => setConfirming(true)}
-            className="rounded-xl p-2 text-gray-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-900/20"
+            className="rounded-xl p-2 text-muted hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
           >
             <Trash2 size={16} />
           </button>
@@ -128,18 +128,13 @@ export function TagManagerDialog({
       titleId="tag-manager-title"
       onClose={onClose}
       overlayClassName="z-60"
-      className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-800"
+      className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl"
     >
-      <h2
-        id="tag-manager-title"
-        className="mb-4 font-chinese text-lg font-bold text-gray-900 dark:text-slate-100"
-      >
+      <h2 id="tag-manager-title" className="mb-4 text-lg font-bold text-ink">
         {t('chainTags.manage')}
       </h2>
       {tagSet.tags.length === 0 ? (
-        <p className="text-sm text-gray-500 dark:text-slate-400">
-          {t('chainTags.none')}
-        </p>
+        <p className="text-sm text-muted">{t('chainTags.none')}</p>
       ) : (
         <ul className="space-y-3">
           {tagSet.tags.map((tag) => (

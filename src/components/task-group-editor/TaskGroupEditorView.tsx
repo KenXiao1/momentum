@@ -53,34 +53,24 @@ export const TaskGroupEditorView: React.FC<TaskGroupEditorViewProps> =
         <div
           className="editor-surface bg-background overflow-x-clip"
           style={editorStyle}
+          data-keyboard-open={keyboardHeight > 0 || undefined}
         >
           <ResponsiveContainer
             maxWidth="4xl"
             className="editor-scroll-region py-4 md:py-6"
           >
-            <header className="mb-8 flex animate-fade-in items-center justify-between md:mb-10">
+            <header className="mb-8 flex items-center justify-between md:mb-10">
               <div className="flex items-center space-x-4">
                 <BackButton
                   onClick={onCancel}
                   label={t('common.back')}
                   className="rounded-2xl p-3 text-gray-400 transition-colors hover:bg-white/50 hover:text-[#161615]"
                 />
-                <div>
-                  <h1 className="mb-2 font-chinese text-4xl font-bold text-[#161615] md:text-5xl dark:text-slate-100">
-                    {isEditing
-                      ? t('taskGroupEditor.taskGroupEditorView.editGroup')
-                      : t('taskGroupEditor.taskGroupEditorView.createGroup')}
-                  </h1>
-                  <p className="font-mono text-sm tracking-wider text-gray-500 uppercase">
-                    {isEditing
-                      ? t(
-                          'taskGroupEditor.taskGroupEditorView.editGroupVariant2',
-                        )
-                      : t(
-                          'taskGroupEditor.taskGroupEditorView.createGroupVariant2',
-                        )}
-                  </p>
-                </div>
+                <h1 className="text-4xl font-bold text-[#161615] md:text-5xl dark:text-slate-100">
+                  {isEditing
+                    ? t('taskGroupEditor.taskGroupEditorView.editGroup')
+                    : t('taskGroupEditor.taskGroupEditorView.createGroup')}
+                </h1>
               </div>
 
               {chain && isEditing && (
@@ -94,17 +84,14 @@ export const TaskGroupEditorView: React.FC<TaskGroupEditorViewProps> =
                       #{chain.totalCompletions || 0}
                     </span>
                   </div>
-                  <p className="mt-1 font-chinese text-xs text-primary-600 dark:text-primary-400">
+                  <p className="mt-1 text-xs text-primary-600 dark:text-primary-400">
                     {t('groupView.unitCard.completions')}
                   </p>
                 </div>
               )}
             </header>
 
-            <form
-              onSubmit={onSubmit}
-              className="animate-slide-up space-y-6 md:space-y-8"
-            >
+            <form onSubmit={onSubmit} className="space-y-6 md:space-y-8">
               <BasicInfoSection
                 name={name}
                 description={description}
@@ -136,7 +123,7 @@ export const TaskGroupEditorView: React.FC<TaskGroupEditorViewProps> =
                 className="space-y-3"
                 data-testid="task-group-editor-rsip-links"
               >
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-slate-100">
+                <h2 className="text-xl font-semibold text-ink">
                   {t('chainEditor.chainEditorView.rsipIntegration')}
                 </h2>
                 {canEditRsipLinks ? (
@@ -154,7 +141,7 @@ export const TaskGroupEditorView: React.FC<TaskGroupEditorViewProps> =
                     onUpsertLinks={onUpsertRSIPTaskLinks!}
                   />
                 ) : (
-                  <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3 text-sm text-gray-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300">
+                  <div className="rounded-xl border border-dashed border-line-strong bg-gray-50 p-3 text-sm text-body dark:bg-slate-900/40">
                     {t(
                       'taskGroupEditor.taskGroupEditorView.saveThisTaskGroupFirstThenConfigureRsipLinks',
                     )}

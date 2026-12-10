@@ -68,7 +68,7 @@ export function StepLineChart({ points, label, summary }: StepLineChartProps) {
       <div className="flex gap-2">
         <div
           aria-hidden="true"
-          className="flex h-[120px] flex-col justify-between text-right text-[10px] text-gray-500 dark:text-slate-400"
+          className="flex h-[120px] flex-col justify-between text-right text-[10px] text-muted"
         >
           <span>{max}</span>
           <span>0</span>
@@ -86,7 +86,7 @@ export function StepLineChart({ points, label, summary }: StepLineChartProps) {
           onBlur={() => setActive(null)}
           onPointerMove={select}
           onPointerLeave={() => setActive(null)}
-          className="relative h-[120px] flex-1 rounded-md border-b border-gray-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-slate-600"
+          className="relative h-[120px] flex-1 rounded-md border-b border-line focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-500"
         >
           <svg
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -127,7 +127,7 @@ export function StepLineChart({ points, label, summary }: StepLineChartProps) {
       </div>
       <p
         aria-live="polite"
-        className="mt-2 min-h-4 text-xs font-medium text-gray-700 dark:text-slate-300"
+        className="mt-2 min-h-4 text-xs font-medium text-body"
       >
         {selected?.description ?? summary}
       </p>

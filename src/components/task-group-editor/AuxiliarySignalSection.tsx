@@ -42,25 +42,26 @@ const AuxiliarySignalSectionComponent: React.FC<
     <div className="mb-3 flex items-center gap-3">
       <Bell className="text-blue-500" size={18} />
       <div className="min-w-0">
-        <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+        <h4
+          id="auxiliary-signal-label"
+          className="text-base font-semibold text-ink"
+        >
           {t('chainDetail.chainDetailStats.bookingSignal')}
         </h4>
-        <p className="font-mono text-[11px] text-gray-500">
-          {t('chainEditor.auxiliaryChainSettingsSection.bookingSignal')}
-        </p>
       </div>
     </div>
 
     <select
       id="auxiliary-signal"
+      aria-labelledby="auxiliary-signal-label"
       name="auxiliarySignal"
       value={auxiliarySignal}
       onChange={(e) => onAuxiliarySignalSelect(e.target.value)}
-      className={`w-full border bg-gray-50 dark:bg-slate-700 ${
+      className={`w-full border bg-surface-subtle ${
         errors.auxiliarySignal
           ? ERROR_INPUT_BORDER_CLASSES
-          : 'border-gray-200 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600'
-      } rounded-2xl px-4 py-3 font-chinese text-gray-900 transition duration-300 focus:ring-2 focus:outline-hidden dark:text-slate-100`}
+          : 'border-line focus:border-blue-500 focus:ring-blue-500/20'
+      } rounded-2xl px-4 py-3 text-ink transition duration-300 focus:ring-2 focus:outline-hidden`}
       required
     >
       <option value="" disabled className="text-gray-400">
@@ -70,7 +71,7 @@ const AuxiliarySignalSectionComponent: React.FC<
         <option
           key={index}
           value={template.value}
-          className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
+          className="bg-field text-ink"
         >
           {template.label(language)}
         </option>
@@ -87,17 +88,17 @@ const AuxiliarySignalSectionComponent: React.FC<
         placeholder={t(
           'chainEditor.auxiliaryChainSettingsSection.enterYourCustomBookingSignal',
         )}
-        className={`mt-3 w-full border bg-gray-50 dark:bg-slate-700 ${
+        className={`mt-3 w-full border bg-surface-subtle ${
           errors.auxiliarySignal
             ? ERROR_INPUT_BORDER_CLASSES
-            : 'border-gray-200 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600'
-        } rounded-2xl px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:ring-2 focus:outline-hidden dark:text-slate-100 dark:placeholder-slate-400`}
+            : 'border-line focus:border-blue-500 focus:ring-blue-500/20'
+        } rounded-2xl px-4 py-3 text-ink placeholder-faint transition duration-300 focus:ring-2 focus:outline-hidden`}
         required
       />
     )}
 
     {errors.auxiliarySignal && (
-      <p className="mt-2 font-chinese text-sm text-red-600 dark:text-red-400">
+      <p className="mt-2 text-sm text-red-600 dark:text-red-400">
         {errors.auxiliarySignal}
       </p>
     )}

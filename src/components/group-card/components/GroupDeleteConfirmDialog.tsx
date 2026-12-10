@@ -37,7 +37,7 @@ export function GroupDeleteConfirmDialog({
       warningContent={
         <div className="mb-8 rounded-2xl border border-red-200/60 bg-red-50/80 p-6 dark:border-red-800/40 dark:bg-red-900/20">
           <div className="mb-6 text-center">
-            <p className="font-chinese text-sm font-medium text-red-600 dark:text-red-400">
+            <p className="text-sm font-medium text-red-600 dark:text-red-400">
               {t(
                 'groupCard.groupDeleteConfirmDialog.thisWillDeleteTheEntireGroupAndAllChild',
               )}
@@ -50,7 +50,7 @@ export function GroupDeleteConfirmDialog({
                 className="flex items-center space-x-2 text-sm text-red-600 dark:text-red-400"
               >
                 <Minus size={12} aria-hidden="true" />
-                <span className="font-chinese">{child.name}</span>
+                <span className="">{child.name}</span>
               </div>
             ))}
           </div>

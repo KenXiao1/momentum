@@ -85,8 +85,7 @@ const urgencyConfig: Record<
   new: {
     label: (t) => t('dashboard.dashboardRecommendSection.newChain'),
     icon: <Sparkles size={13} aria-hidden="true" />,
-    color:
-      'text-gray-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700',
+    color: 'text-muted bg-surface-subtle border-line',
   },
 };
 
@@ -104,12 +103,12 @@ const DashboardRecommendSectionComponent: React.FC<
 
   return (
     <section
-      className="mb-10 animate-fade-in"
+      className="mb-10"
       aria-label={t('dashboard.dashboardRecommendSection.todaySPicks')}
     >
       <div className="mb-3 flex items-center gap-2">
         <Zap size={15} className="text-primary-500" aria-hidden="true" />
-        <h2 className="font-chinese text-sm font-semibold text-gray-600 dark:text-slate-400">
+        <h2 className="text-sm font-semibold text-muted">
           {t('dashboard.dashboardRecommendSection.todaySPicksVariant2')}
         </h2>
       </div>
@@ -125,7 +124,7 @@ const DashboardRecommendSectionComponent: React.FC<
               className={`focus-ring flex items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${cfg.color}`}
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate font-chinese text-sm font-semibold text-gray-900 dark:text-slate-100">
+                <p className="truncate text-sm font-semibold text-ink">
                   {chain.name}
                 </p>
                 <div className="mt-1 flex items-center gap-1.5 text-xs">

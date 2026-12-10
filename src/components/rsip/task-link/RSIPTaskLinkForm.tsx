@@ -30,8 +30,8 @@ interface RSIPTaskLinkFormProps {
 }
 
 const selectClass =
-  'rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
-const wordClass = 'font-chinese text-sm text-gray-700 dark:text-slate-300';
+  'rounded-xl border border-line bg-surface-subtle px-3 py-2 text-sm dark:text-slate-100';
+const wordClass = 'text-sm text-body';
 
 /** Builds a link as a sentence, so the rule reads the way it behaves. */
 export function RSIPTaskLinkForm(props: RSIPTaskLinkFormProps) {
@@ -163,7 +163,7 @@ export function RSIPTaskLinkForm(props: RSIPTaskLinkFormProps) {
         type="button"
         disabled={!props.canCreate}
         onClick={props.onCreate}
-        className={`ml-auto rounded-xl px-3 py-2 text-sm font-medium transition ${props.canCreate ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-slate-700 dark:text-slate-500'}`}
+        className={`ml-auto rounded-xl px-3 py-2 text-sm font-medium transition ${props.canCreate ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'cursor-not-allowed bg-surface-strong text-gray-500 dark:text-slate-500'}`}
       >
         {t('rsip.taskLink.rsipTaskLinkForm.addLink')}
       </button>

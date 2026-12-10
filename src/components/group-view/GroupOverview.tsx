@@ -24,10 +24,10 @@ export function GroupOverview({
   return (
     <div className="bento-card mb-8 animate-scale-in">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+        <h2 className="text-2xl font-bold text-ink">
           {t('groupView.groupOverview.groupOverview')}
         </h2>
-        <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-slate-400">
+        <div className="flex items-center space-x-4 text-sm text-muted">
           <div className="flex items-center space-x-2">
             <Users size={16} />
             <span>
@@ -71,7 +71,7 @@ export function GroupOverview({
           )}
         </div>
       </div>
-      <div className="mb-4 h-4 w-full rounded-full bg-gray-200 dark:bg-slate-700">
+      <div className="mb-4 h-4 w-full rounded-full bg-surface-strong">
         <div
           className="flex h-4 items-center justify-end rounded-full bg-linear-to-r from-primary-500 to-primary-600 pr-2 transition-[width] duration-500"
           style={{
@@ -85,9 +85,7 @@ export function GroupOverview({
           )}
         </div>
       </div>
-      <p className="font-chinese leading-relaxed text-gray-700 dark:text-slate-300">
-        {group.description}
-      </p>
+      <p className="leading-relaxed text-body">{group.description}</p>
       {group.timeLimitHours && (
         <div
           className={`mt-6 rounded-2xl border-l-4 p-4 ${timeStatus.isExpired ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : 'border-orange-500 bg-orange-50 dark:bg-orange-900/20'}`}
@@ -102,7 +100,7 @@ export function GroupOverview({
               />
               <div>
                 <h4
-                  className={`font-chinese font-bold ${timeStatus.isExpired ? 'text-red-700 dark:text-red-300' : 'text-orange-700 dark:text-orange-300'}`}
+                  className={`font-bold ${timeStatus.isExpired ? 'text-red-700 dark:text-red-300' : 'text-orange-700 dark:text-orange-300'}`}
                 >
                   {timeStatus.isExpired
                     ? t('groupView.groupOverview.timeExpired')
@@ -117,20 +115,20 @@ export function GroupOverview({
             </div>
             {!timeStatus.isExpired && (
               <div className="flex items-center space-x-2">
-                <div className="h-2 w-24 rounded-full bg-gray-200 dark:bg-slate-700">
+                <div className="h-2 w-24 rounded-full bg-surface-strong">
                   <div
                     className={`h-2 rounded-full transition-[width,background-color] duration-300 ${getProgressBarColor(timeStatus.progress)}`}
                     style={{ width: `${timeStatus.progress * 100}%` }}
                   />
                 </div>
-                <span className="text-xs text-gray-500 dark:text-slate-400">
+                <span className="text-xs text-muted">
                   {Math.round(timeStatus.progress * 100)}%
                 </span>
               </div>
             )}
           </div>
           {timeStatus.isExpired && (
-            <div className="mt-3 flex items-center font-chinese text-sm text-red-600 dark:text-red-400">
+            <div className="mt-3 flex items-center text-sm text-red-600 dark:text-red-400">
               <AlertTriangle size={14} className="mr-2" />
               {t(
                 'groupView.groupOverview.thisGroupHasExpiredProgressWillBeClearedPlease',

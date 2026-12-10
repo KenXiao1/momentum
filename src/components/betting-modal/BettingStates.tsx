@@ -7,7 +7,7 @@ export const LoadingState: React.FC<{
 }> = ({ t }) => (
   <div className="py-8 text-center">
     <Loader2 className="mx-auto mb-3 h-8 w-8 animate-spin text-primary-500" />
-    <p className="text-gray-600 dark:text-gray-300">
+    <p className="text-body">
       {t('bettingModal.bettingStates.loadingBettingData')}
     </p>
   </div>
@@ -52,6 +52,6 @@ export const SuccessState: React.FC<SuccessStateProps> = ({
     <p className="mb-2 text-lg font-medium text-green-700 dark:text-green-300">
       {t('bettingModal.bettingStates.betPlaced')}
     </p>
-    <p className="text-sm text-gray-600 dark:text-gray-400">{successMessage}</p>
+    <p className="text-sm text-muted">{successMessage}</p>
   </div>
 );

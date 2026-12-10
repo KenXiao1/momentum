@@ -32,21 +32,22 @@ export function AuxiliaryChainSettingsSection({
           <div className="mb-3 flex items-center gap-3">
             <Bell className="text-blue-500" size={18} />
             <div className="min-w-0">
-              <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+              <h4
+                id="auxiliary-signal-label"
+                className="text-base font-semibold text-ink"
+              >
                 {t('chainDetail.chainDetailStats.bookingSignal')}
               </h4>
-              <p className="font-mono text-[11px] text-gray-500">
-                {t('chainEditor.auxiliaryChainSettingsSection.bookingSignal')}
-              </p>
             </div>
           </div>
 
           <select
             id="auxiliary-signal"
+            aria-labelledby="auxiliary-signal-label"
             name="auxiliarySignal"
             value={form.auxiliarySignal}
             onChange={(e) => form.handleAuxiliarySignalSelect(e.target.value)}
-            className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+            className="w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
             required
           >
             <option value="" disabled className="text-gray-400">
@@ -58,7 +59,7 @@ export function AuxiliaryChainSettingsSection({
               <option
                 key={index}
                 value={template.value}
-                className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
+                className="bg-field text-ink"
               >
                 {template.label(language)}
               </option>
@@ -75,7 +76,7 @@ export function AuxiliaryChainSettingsSection({
               placeholder={t(
                 'chainEditor.auxiliaryChainSettingsSection.enterYourCustomBookingSignal',
               )}
-              className="mt-3 w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400"
+              className="mt-3 w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink placeholder-faint transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
               required
             />
           )}
@@ -85,18 +86,19 @@ export function AuxiliaryChainSettingsSection({
           <div className="mb-3 flex items-center gap-3">
             <Hourglass className="text-blue-500" size={18} />
             <div className="min-w-0">
-              <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+              <h4
+                id="auxiliary-duration-label"
+                className="text-base font-semibold text-ink"
+              >
                 {t('chainDetail.chainDetailStats.bookingDuration')}
               </h4>
-              <p className="font-mono text-[11px] text-gray-500">
-                {t('chainEditor.auxiliaryChainSettingsSection.bookingDuration')}
-              </p>
             </div>
           </div>
 
           <div className="space-y-4">
             <select
               id="auxiliary-duration"
+              aria-labelledby="auxiliary-duration-label"
               name="auxiliaryDuration"
               value={
                 form.isCustomAuxiliaryDuration
@@ -112,24 +114,21 @@ export function AuxiliaryChainSettingsSection({
                   form.setAuxiliaryDuration(Number(e.target.value));
                 }
               }}
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+              className="w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
               required
             >
               {AUXILIARY_DURATION_PRESETS.map((preset) => (
                 <option
                   key={preset}
                   value={preset}
-                  className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
+                  className="bg-field text-ink"
                 >
                   {t('chainEditor.auxiliaryChainSettingsSection.presetMin', {
                     preset: preset,
                   })}
                 </option>
               ))}
-              <option
-                value="custom"
-                className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
-              >
+              <option value="custom" className="bg-field text-ink">
                 {t('chainEditor.auxiliaryChainSettingsSection.customDuration')}
               </option>
             </select>
@@ -163,34 +162,33 @@ export function AuxiliaryChainSettingsSection({
           <div className="mb-3 flex items-center gap-3">
             <CheckCircle className="text-blue-500" size={18} />
             <div className="min-w-0">
-              <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+              <h4
+                id="auxiliary-completion-trigger-label"
+                className="text-base font-semibold text-ink"
+              >
                 {t(
                   'chainEditor.auxiliaryChainSettingsSection.bookingCompletionCondition',
                 )}
               </h4>
-              <p className="font-mono text-[11px] text-gray-500">
-                {t(
-                  'chainEditor.auxiliaryChainSettingsSection.completionCondition',
-                )}
-              </p>
             </div>
           </div>
 
           <input
             type="text"
             id="auxiliary-completion-trigger"
+            aria-labelledby="auxiliary-completion-trigger-label"
             name="auxiliaryCompletionTrigger"
             value={getTriggerLabel(form.auxiliaryCompletionTrigger, language)}
             onChange={(e) => form.setAuxiliaryCompletionTrigger(e.target.value)}
             placeholder={t(
               'chainEditor.auxiliaryChainSettingsSection.eGOpenYourIdeSitAtYourDesk',
             )}
-            className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400"
+            className="w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink placeholder-faint transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
             required
           />
 
-          <details className="mt-3 text-xs text-gray-500 dark:text-slate-400">
-            <summary className="cursor-pointer font-chinese">
+          <details className="mt-3 text-xs text-muted">
+            <summary className="cursor-pointer">
               {t('chainEditor.auxiliaryChainSettingsSection.note')}
             </summary>
             <p className="mt-2 leading-relaxed">

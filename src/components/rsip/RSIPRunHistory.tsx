@@ -34,20 +34,18 @@ function RunExplainer({
   const [now] = useState(() => new Date());
   return (
     <div className="bento-card">
-      <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-slate-100">
+      <h2 className="mb-2 text-xl font-bold text-ink">
         {t('rsip.rsipRunHistory.runHistory')}
       </h2>
       {startedAt && (
-        <p className="mb-2 font-chinese text-sm font-medium text-emerald-700 dark:text-emerald-300">
+        <p className="mb-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">
           {t('rsip.rsipRunHistory.current', {
             number: meta?.currentRunNumber ?? 1,
             days: runDay(startedAt, now),
           })}
         </p>
       )}
-      <p className="font-chinese text-sm text-gray-600 dark:text-slate-300">
-        {t('rsip.rsipRunHistory.explain')}
-      </p>
+      <p className="text-sm text-body">{t('rsip.rsipRunHistory.explain')}</p>
     </div>
   );
 }
@@ -91,7 +89,7 @@ export function RSIPRunHistory({ records, meta }: RSIPRunHistoryProps) {
     return (
       <div className="space-y-4">
         <RunExplainer meta={meta} t={t} />
-        <p className="rounded-xl border border-dashed border-gray-300 p-4 font-chinese text-sm text-gray-600 dark:border-slate-700 dark:text-slate-400">
+        <p className="rounded-xl border border-dashed border-line-strong p-4 text-sm text-muted">
           {t(
             'rsip.rsipRunHistory.noCollapseRecordsYetSignificantRollbacksWillBeRecorded',
           )}
@@ -105,28 +103,26 @@ export function RSIPRunHistory({ records, meta }: RSIPRunHistoryProps) {
       <RunExplainer meta={meta} t={t} />
       <div className="grid gap-4 md:grid-cols-3">
         <div className="bento-card">
-          <p className="text-sm text-gray-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             {t('rsip.rsipRunHistory.totalRuns')}
           </p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-slate-100">
-            {stats.totalRuns}
-          </p>
+          <p className="text-2xl font-bold text-ink">{stats.totalRuns}</p>
         </div>
         <div className="bento-card">
-          <p className="text-sm text-gray-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             {t('rsip.rsipRunHistory.longestDuration')}
           </p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-slate-100">
+          <p className="text-2xl font-bold text-ink">
             {t('rsip.rsipRunHistory.durationDays', {
               days: stats.longestDuration,
             })}
           </p>
         </div>
         <div className="bento-card">
-          <p className="text-sm text-gray-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             {t('rsip.rsipRunHistory.avgPeakNodes')}
           </p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-slate-100">
+          <p className="text-2xl font-bold text-ink">
             {stats.averageMaxNodeCount}
           </p>
         </div>
@@ -136,21 +132,21 @@ export function RSIPRunHistory({ records, meta }: RSIPRunHistoryProps) {
         {sorted.map((record) => (
           <div
             key={`${record.runNumber}-${record.startedAt.getTime()}`}
-            className="rounded-2xl border border-gray-200 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/60"
+            className="rounded-2xl border border-line bg-surface/80 p-4"
           >
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="font-semibold text-gray-900 dark:text-slate-100">
+              <h3 className="font-semibold text-ink">
                 {t('rsip.rsipRunHistory.runNumber', {
                   number: record.runNumber,
                 })}
               </h3>
-              <span className="text-xs text-gray-500 dark:text-slate-400">
+              <span className="text-xs text-muted">
                 {record.startedAt.toLocaleDateString(dateLocale)} -{' '}
                 {record.endedAt?.toLocaleDateString(dateLocale) ??
                   t('rsip.rsipRunHistory.inProgress')}
               </span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-slate-300">
+            <p className="text-sm text-body">
               {t('rsip.rsipRunHistory.runSummary', {
                 days: record.durationDays,
                 count: record.maxNodeCount,

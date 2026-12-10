@@ -23,11 +23,8 @@ export const NotesSection: React.FC<{
     return (
       <div className="animate-slide-down">
         <div className="mb-3 flex items-center space-x-2">
-          <MessageSquare
-            className="text-gray-500 dark:text-gray-400"
-            size={16}
-          />
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <MessageSquare className="text-muted" size={16} />
+          <label className="text-sm font-medium text-body">
             {t('taskCompletionDialog.notesSection.notesOptional')}
           </label>
         </div>
@@ -42,9 +39,9 @@ export const NotesSection: React.FC<{
           )}
           rows={3}
           aria-label={t('chainDetail.chainDetailHistory.notes')}
-          className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500"
+          className="w-full resize-none rounded-xl border border-line-strong bg-field px-4 py-3 text-ink placeholder-faint transition focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:outline-hidden"
         />
-        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-xs text-muted">
           {t(
             'taskCompletionDialog.notesSection.ctrlEnterToCompleteEscToCancel',
           )}
@@ -58,7 +55,7 @@ export const NotesSection: React.FC<{
       type="button"
       onClick={onShowNotes}
       aria-label={t('taskCompletionDialog.notesSection.addNotes')}
-      className="text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+      className="text-sm text-muted transition-colors hover:text-body"
     >
       {t('taskCompletionDialog.notesSection.addNotesVariant2')}
     </button>

@@ -66,7 +66,7 @@ export const RuleSelectionDialogView: React.FC<
     onClose={onCancel}
     initialFocusRef={searchInputRef}
     initialFocusDelayMs={100}
-    className="flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-gray-800"
+    className="flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl"
     style={{ maxWidth: 'min(640px, 100vw - 2rem)' }}
   >
     <DialogHeader

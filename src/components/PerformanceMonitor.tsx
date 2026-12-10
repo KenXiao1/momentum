@@ -66,15 +66,13 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 max-w-md rounded-lg border border-gray-200 bg-white p-4 text-sm shadow-xl dark:border-slate-600 dark:bg-slate-800">
+    <div className="fixed right-4 bottom-4 z-50 max-w-md rounded-lg border border-line bg-surface p-4 text-sm shadow-xl">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="font-bold text-gray-900 dark:text-white">
-          Performance Monitor
-        </h3>
+        <h3 className="font-bold text-ink">Performance Monitor</h3>
         <button
           type="button"
           onClick={onToggle}
-          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+          className="text-muted hover:text-body"
           aria-label="Hide Performance Monitor"
         >
           X
@@ -104,7 +102,7 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
           </div>
         )}
 
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-muted">
           Updated: {stats?.timestamp ?? '-'}
         </div>
       </div>

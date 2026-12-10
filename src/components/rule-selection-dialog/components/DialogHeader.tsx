@@ -24,7 +24,7 @@ export function DialogHeader({
   const actionLabel = getActionDisplayName(actionType, t);
 
   return (
-    <div className="flex shrink-0 items-center justify-between border-b border-gray-200 p-6 dark:border-gray-700">
+    <div className="flex shrink-0 items-center justify-between border-b border-line p-6">
       <div className="flex items-center space-x-3">
         <div
           className={`flex h-10 w-10 items-center justify-center rounded-2xl ${actionBg}`}
@@ -36,12 +36,12 @@ export function DialogHeader({
           )}
         </div>
         <div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-xl font-bold text-ink">
             <span id="rule-selection-dialog-title">
               {t('ruleSelectionDialog.dialogHeader.chooseExceptionRule')}
             </span>
           </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-muted">
             {translate(
               language === 'zh' ? 'zh' : 'en',
               'ruleSelectionDialog.dialogHeader.chooseARuleForActionLabel',
@@ -54,7 +54,7 @@ export function DialogHeader({
       <button
         onClick={onCancel}
         aria-label={t('rsip.rsipViolationDialog.closeDialog')}
-        className="rounded-xl bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+        className="rounded-xl bg-surface-subtle p-2 text-muted transition-colors hover:bg-surface-strong"
       >
         <X size={20} />
       </button>

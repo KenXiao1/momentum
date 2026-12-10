@@ -29,8 +29,8 @@ export const TaskDescriptionSection: React.FC<{
     <div>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <FileText className="text-gray-500 dark:text-gray-400" size={16} />
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <FileText className="text-muted" size={16} />
+          <label className="text-sm font-medium text-body">
             {t('chainEditor.description.title')}
             {isDurationless
               ? ' *'
@@ -74,7 +74,7 @@ export const TaskDescriptionSection: React.FC<{
         }
         aria-label={t('chainEditor.description.title')}
         aria-required={isDurationless}
-        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500"
+        className="w-full rounded-xl border border-line-strong bg-field px-4 py-3 text-ink placeholder-faint transition focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:outline-hidden"
         required={isDurationless}
       />
 
@@ -104,7 +104,7 @@ export const TaskDescriptionSection: React.FC<{
         </div>
       )}
 
-      <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+      <p className="mt-1 text-xs text-muted">
         {isDurationless
           ? t(
               'taskCompletionDialog.taskDescriptionSection.tabToAddNotesOrAutoFillShiftTabForHistory',

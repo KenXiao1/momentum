@@ -94,10 +94,10 @@ export const AuthWrapper: React.FC<AuthWrapperProps> = ({ children }) => {
           <div className="gradient-primary mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-3xl shadow-xl">
             <Loader2 className="animate-spin text-white" size={24} />
           </div>
-          <h2 className="mb-2 font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+          <h2 className="mb-2 text-2xl font-bold text-ink">
             {t('authWrapper.authenticating')}
           </h2>
-          <p className="font-mono text-sm text-gray-600 dark:text-slate-400">
+          <p className="font-mono text-sm text-muted">
             {t('authWrapper.authenticatingVariant2')}
           </p>
         </div>

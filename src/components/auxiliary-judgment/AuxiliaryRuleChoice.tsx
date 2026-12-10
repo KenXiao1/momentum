@@ -27,7 +27,7 @@ export function AuxiliaryRuleChoice(props: {
                 onChange={() => props.onRuleTypeChange(true)}
                 className="h-5 w-5 text-green-500 focus:ring-2 focus:ring-green-500"
               />
-              <span className="font-chinese font-medium text-green-600 dark:text-green-400">
+              <span className="font-medium text-green-600 dark:text-green-400">
                 {props.t(
                   'auxiliaryJudgment.auxiliaryRuleChoice.useAnExistingException',
                 )}
@@ -41,7 +41,7 @@ export function AuxiliaryRuleChoice(props: {
                 onChange={() => props.onRuleTypeChange(false)}
                 className="h-5 w-5 text-yellow-500 focus:ring-2 focus:ring-yellow-500"
               />
-              <span className="font-chinese font-medium text-yellow-600 dark:text-yellow-400">
+              <span className="font-medium text-yellow-600 dark:text-yellow-400">
                 {props.t(
                   'auxiliaryJudgment.auxiliaryRuleChoice.addANewException',
                 )}
@@ -54,7 +54,7 @@ export function AuxiliaryRuleChoice(props: {
         <div className="rounded-2xl border border-green-200 bg-green-50 p-6 dark:border-green-700/50 dark:bg-green-900/20">
           <label
             htmlFor="auxiliary-existing-rule-select"
-            className="mb-3 block font-chinese text-sm font-medium text-green-700 dark:text-green-300"
+            className="mb-3 block text-sm font-medium text-green-700 dark:text-green-300"
           >
             {props.t(
               'auxiliaryJudgment.auxiliaryRuleChoice.chooseAnApplicableException',
@@ -67,14 +67,10 @@ export function AuxiliaryRuleChoice(props: {
             onChange={(event) =>
               props.onSelectedExistingRuleChange(event.target.value)
             }
-            className="w-full rounded-2xl border border-green-300 bg-white px-4 py-3 font-chinese text-gray-900 transition duration-300 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-hidden dark:border-green-600 dark:bg-slate-700 dark:text-slate-100"
+            className="w-full rounded-2xl border border-green-300 bg-field px-4 py-3 text-ink transition duration-300 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-hidden dark:border-green-600"
           >
             {[...new Set(exceptions)].map((exception) => (
-              <option
-                key={exception}
-                value={exception}
-                className="bg-white dark:bg-slate-700"
-              >
+              <option key={exception} value={exception} className="bg-field">
                 {exception}
               </option>
             ))}
@@ -82,7 +78,7 @@ export function AuxiliaryRuleChoice(props: {
           <div className="mt-4 rounded-2xl border border-green-200 bg-green-100 p-4 dark:border-green-700/50 dark:bg-green-800/30">
             <div className="flex items-center space-x-3 text-green-700 dark:text-green-300">
               <CheckCircle size={20} />
-              <span className="font-chinese text-sm">
+              <span className="text-sm">
                 {props.t(
                   'auxiliaryJudgment.auxiliaryRuleChoice.thisBehaviorIsAllowedYouMayEndTheBooking',
                 )}
@@ -95,7 +91,7 @@ export function AuxiliaryRuleChoice(props: {
         <div className="rounded-2xl border border-yellow-200 bg-yellow-50 p-6 dark:border-yellow-700/50 dark:bg-yellow-900/20">
           <label
             htmlFor="auxiliary-new-rule-reason"
-            className="mb-3 block font-chinese text-sm font-medium text-yellow-700 dark:text-yellow-300"
+            className="mb-3 block text-sm font-medium text-yellow-700 dark:text-yellow-300"
           >
             {props.t(
               'auxiliaryJudgment.auxiliaryRuleChoice.describeWhatHappened',
@@ -109,12 +105,12 @@ export function AuxiliaryRuleChoice(props: {
             placeholder={props.t(
               'auxiliaryJudgment.auxiliaryRuleChoice.eGForgotTheBookingGotInterruptedByAnUrgent',
             )}
-            className="w-full resize-none rounded-2xl border border-yellow-300 bg-white px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 focus:outline-hidden dark:border-yellow-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400"
+            className="w-full resize-none rounded-2xl border border-yellow-300 bg-field px-4 py-3 text-ink placeholder-faint transition duration-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 focus:outline-hidden dark:border-yellow-600"
             rows={3}
           />
           {props.reason.trim() && exceptions.includes(props.reason.trim()) && (
             <div className="mt-4 rounded-2xl border border-yellow-200 bg-yellow-100 p-4 dark:border-yellow-700/50 dark:bg-yellow-800/30">
-              <p className="font-chinese text-sm text-yellow-700 dark:text-yellow-300">
+              <p className="text-sm text-yellow-700 dark:text-yellow-300">
                 {props.t(
                   'auxiliaryJudgment.auxiliaryRuleChoice.thisRuleAlreadyExistsConsiderChoosingUseAn',
                 )}

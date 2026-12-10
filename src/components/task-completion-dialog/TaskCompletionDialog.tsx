@@ -65,7 +65,7 @@ export const TaskCompletionDialog: React.FC<TaskCompletionDialogProps> = ({
       titleId="task-completion-dialog-title"
       onClose={handleCancel}
       initialFocusRef={descriptionInputRef}
-      className="flex w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-gray-800"
+      className="flex w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl"
     >
       <TaskCompletionDialogHeader
         chainName={chainName}

@@ -50,6 +50,7 @@ export function ChainEditorView({
     <div
       className="editor-surface bg-background performance-layer overflow-x-clip"
       style={editorStyle}
+      data-keyboard-open={keyboardHeight > 0 || undefined}
       data-scrollable="true"
     >
       <ResponsiveContainer
@@ -61,14 +62,14 @@ export function ChainEditorView({
 
         <form
           onSubmit={form.handleSubmit}
-          className="performance-layer animate-slide-up space-y-8"
+          className="performance-layer space-y-8"
         >
           <BasicInfoSection form={form} tags={tags} />
           <MainChainSettingsSection form={form} />
           <AuxiliaryChainSettingsSection form={form} />
           <TaskDescriptionSection form={form} />
           <section className="space-y-3" data-testid="chain-editor-rsip-links">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-slate-100">
+            <h2 className="text-xl font-semibold text-ink">
               {t('chainEditor.chainEditorView.rsipIntegration')}
             </h2>
             {canEditRsipLinks ? (
@@ -84,7 +85,7 @@ export function ChainEditorView({
                 onUpsertLinks={onUpsertRSIPTaskLinks!}
               />
             ) : (
-              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3 text-sm text-gray-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300">
+              <div className="rounded-xl border border-dashed border-line-strong bg-gray-50 p-3 text-sm text-body dark:bg-slate-900/40">
                 {t(
                   'chainEditor.chainEditorView.saveThisTaskFirstThenConfigureRsipLinksHere',
                 )}

@@ -11,9 +11,8 @@ interface RSIPGroupDialogProps {
 
 const MAX_TOLERANCE = 10;
 const inputClass =
-  'rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100';
-const labelClass =
-  'mb-2 block font-chinese text-sm font-medium text-gray-700 dark:text-slate-300';
+  'rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60';
+const labelClass = 'mb-2 block text-sm font-medium text-body';
 
 /** Collects a new policy group, explaining what its tolerance does. */
 export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
@@ -57,21 +56,18 @@ export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
       onClose={onClose}
       initialFocusRef={nameInputRef}
       overlayClassName="z-60"
-      className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white shadow-2xl dark:bg-slate-800"
+      className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-surface shadow-2xl"
     >
       <form onSubmit={(event) => void handleSubmit(event)}>
-        <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-slate-600">
+        <div className="flex items-center justify-between border-b border-line p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-100 dark:bg-indigo-900/30">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-100 dark:bg-primary-900/30">
               <Layers
                 size={18}
-                className="text-indigo-700 dark:text-indigo-300"
+                className="text-primary-700 dark:text-primary-300"
               />
             </div>
-            <h3
-              id={ids.dialogTitle}
-              className="font-chinese text-xl font-bold text-gray-900 dark:text-slate-100"
-            >
+            <h3 id={ids.dialogTitle} className="text-xl font-bold text-ink">
               {t('rsip.rsipGroupDialog.title')}
             </h3>
           </div>
@@ -79,14 +75,14 @@ export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
             type="button"
             onClick={onClose}
             aria-label={t('rsip.rsipNodeEditDialog.close')}
-            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-surface-subtle transition-colors hover:bg-surface-strong"
           >
-            <X size={22} className="text-gray-600 dark:text-slate-300" />
+            <X size={22} className="text-body" />
           </button>
         </div>
 
         <div className="space-y-4 p-6">
-          <p className="font-chinese text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+          <p className="text-sm leading-relaxed text-muted">
             {t('rsip.rsipGroupDialog.explain')}
           </p>
 
@@ -147,7 +143,7 @@ export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
             />
             <p
               id={ids.toleranceHint}
-              className="mt-2 font-chinese text-xs leading-relaxed text-gray-600 dark:text-slate-400"
+              className="mt-2 text-xs leading-relaxed text-muted"
             >
               {tolerance === 0
                 ? t('rsip.rsipGroupDialog.toleranceZero')
@@ -158,10 +154,7 @@ export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
           </div>
 
           {error && (
-            <p
-              role="alert"
-              className="font-chinese text-sm text-red-600 dark:text-red-300"
-            >
+            <p role="alert" className="text-sm text-red-600 dark:text-red-300">
               {error}
             </p>
           )}
@@ -170,14 +163,14 @@ export function RSIPGroupDialog({ onCreate, onClose }: RSIPGroupDialogProps) {
             <button
               type="button"
               onClick={onClose}
-              className="focus-ring flex-1 rounded-xl bg-gray-100 px-4 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+              className="focus-ring flex-1 rounded-xl bg-surface-subtle px-4 py-3 font-medium text-body transition-colors hover:bg-surface-strong"
             >
               {t('bettingModal.bettingFormSections.cancel')}
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="focus-ring flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="focus-ring flex-1 rounded-xl bg-primary-600 px-4 py-3 font-medium text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {t('rsip.rsipGroupDialog.create')}
             </button>

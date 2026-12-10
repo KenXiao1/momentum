@@ -1,6 +1,7 @@
 import { Copy, Save } from 'lucide-react';
 import type { ChainEditorFormModel } from './hooks/useChainEditorForm';
 import { useI18n } from '../../i18n';
+import { Button } from '../Button';
 
 interface ChainEditorActionsProps {
   isEditing: boolean;
@@ -24,40 +25,38 @@ export function ChainEditorActions({
     saveButtonLabel = t('chainEditor.chainEditorActions.createChain');
   }
 
-  const containerClassName =
-    'action-buttons flex animate-scale-in flex-col gap-4 pt-4 sm:flex-row sm:gap-6';
-  const cancelButtonClassName =
-    'focus-ring flex min-h-12 flex-1 items-center justify-center space-x-3 rounded-2xl bg-gray-100 px-8 py-4 font-chinese text-base font-medium text-gray-900 transition duration-300 hover:scale-105 hover:bg-gray-200 active:scale-[0.98] dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600';
-  const copyButtonClassName =
-    'focus-ring flex min-h-12 flex-1 items-center justify-center space-x-3 rounded-2xl bg-indigo-50 px-8 py-4 font-chinese text-base font-medium text-indigo-600 transition duration-300 hover:scale-105 hover:bg-indigo-100 active:scale-[0.98] dark:bg-indigo-900/20 dark:text-indigo-300 dark:hover:bg-indigo-900/30';
-  const saveButtonClassName =
-    'gradient-primary focus-ring flex min-h-12 flex-1 items-center justify-center space-x-3 rounded-2xl px-8 py-4 font-chinese text-base font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-xl active:scale-[0.98]';
-
   return (
-    <div className={containerClassName}>
-      <button
-        type="button"
+    <div className="action-buttons flex animate-scale-in gap-3 pt-4 sm:gap-6">
+      <Button
+        variant="secondary"
+        size="lg"
         onClick={onCancel}
-        className={cancelButtonClassName}
+        className="flex-none sm:flex-1"
       >
-        <span>{t('bettingModal.bettingFormSections.cancel')}</span>
-      </button>
+        {t('bettingModal.bettingFormSections.cancel')}
+      </Button>
 
       {isEditing && (
-        <button
+        <Button
           type="submit"
+          variant="tonal"
+          size="lg"
           onClick={() => form.setIsCopyMode(true)}
-          className={copyButtonClassName}
+          className="flex-none max-sm:px-4 sm:flex-1"
+          title={t('chainEditor.chainEditorActions.saveAsCopy')}
         >
-          <Copy size={20} />
-          <span>{t('chainEditor.chainEditorActions.saveAsCopy')}</span>
-        </button>
+          <Copy size={20} aria-hidden="true" />
+          {/* Icon only on phones, so the three actions fit one row. */}
+          <span className="max-sm:sr-only">
+            {t('chainEditor.chainEditorActions.saveAsCopy')}
+          </span>
+        </Button>
       )}
 
-      <button type="submit" className={saveButtonClassName}>
-        <Save size={20} />
+      <Button type="submit" size="lg" className="flex-1">
+        <Save size={20} aria-hidden="true" />
         <span>{saveButtonLabel}</span>
-      </button>
+      </Button>
     </div>
   );
 }

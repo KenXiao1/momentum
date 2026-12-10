@@ -35,8 +35,9 @@ export const ThemeToggle: React.FC = () => {
 
   return (
     <button
+      type="button"
       onClick={cycleTheme}
-      className="rounded-xl p-2 text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/10"
+      className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-subtle"
       aria-label={t('themeToggle.toggleTheme')}
       title={t('themeToggle.toggleTheme')}
     >

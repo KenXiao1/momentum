@@ -50,12 +50,9 @@ export function RuleManagerFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="rule-form-title"
-        className="w-full max-w-md rounded-3xl bg-white p-6 dark:bg-gray-800"
+        className="w-full max-w-md rounded-3xl bg-surface p-6"
       >
-        <h3
-          id="rule-form-title"
-          className="mb-6 text-xl font-bold text-gray-900 dark:text-white"
-        >
+        <h3 id="rule-form-title" className="mb-6 text-xl font-bold text-ink">
           {editingRule
             ? t('ruleManager.ruleManagerFormModal.editRule')
             : t('ruleManager.ruleManagerFormModal.createRule')}
@@ -112,7 +109,7 @@ export function RuleManagerFormModal({
           <div>
             <label
               htmlFor="rule-form-name"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-body"
             >
               {t('ruleManager.ruleManagerFormModal.ruleName')}
             </label>
@@ -126,14 +123,14 @@ export function RuleManagerFormModal({
               placeholder={t(
                 'ruleManager.ruleManagerFormModal.eGBathroomBreakWaterPhoneCall',
               )}
-              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              className="w-full rounded-xl border border-line-strong bg-field px-4 py-2 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
             />
           </div>
 
           <div>
             <label
               htmlFor="rule-form-type"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-body"
             >
               {t('ruleManager.ruleManagerFormModal.ruleType')}
             </label>
@@ -146,7 +143,7 @@ export function RuleManagerFormModal({
                   type: event.target.value as ExceptionRuleType,
                 })
               }
-              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              className="w-full rounded-xl border border-line-strong bg-field px-4 py-2 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
             >
               <option value={ExceptionRuleType.PAUSE_ONLY}>
                 {t(
@@ -164,7 +161,7 @@ export function RuleManagerFormModal({
           <div>
             <label
               htmlFor="rule-form-description"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-body"
             >
               {t('ruleManager.ruleManagerFormModal.descriptionOptional')}
             </label>
@@ -178,7 +175,7 @@ export function RuleManagerFormModal({
                 'ruleManager.ruleManagerFormModal.describeThisException',
               )}
               rows={3}
-              className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              className="w-full resize-none rounded-xl border border-line-strong bg-field px-4 py-2 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
             />
           </div>
         </div>
@@ -190,7 +187,7 @@ export function RuleManagerFormModal({
               setEditingRule(null);
               resetForm();
             }}
-            className="rounded-xl bg-gray-100 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+            className="rounded-xl bg-surface-subtle px-4 py-2 text-body transition-colors hover:bg-surface-strong"
           >
             {t('bettingModal.bettingFormSections.cancel')}
           </button>

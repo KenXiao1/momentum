@@ -38,12 +38,8 @@ export function ImportModeOption({
         className="h-5 w-5 text-blue-500 focus:ring-2 focus:ring-blue-500"
       />
       <span>
-        <span className={`font-chinese font-medium ${labelClass}`}>
-          {label}
-        </span>
-        <span className="block font-chinese text-sm text-gray-600 dark:text-slate-400">
-          {description}
-        </span>
+        <span className={`font-medium ${labelClass}`}>{label}</span>
+        <span className="block text-sm text-muted">{description}</span>
       </span>
     </label>
   );

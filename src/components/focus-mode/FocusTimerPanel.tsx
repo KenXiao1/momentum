@@ -67,7 +67,7 @@ export function FocusTimerPanel({
             className="h-[min(300px,72vw)] w-[min(300px,72vw)]"
           />
         </div>
-        <div className="focus-timer-value relative z-10 px-8 font-mono text-[clamp(4rem,15vw,9rem)] leading-none font-light tracking-tight text-gray-950 dark:text-white">
+        <div className="focus-timer-value relative z-10 px-8 font-mono text-[clamp(4rem,15vw,9rem)] leading-none font-light tracking-tight text-ink">
           {isDurationless
             ? formatElapsedTime(elapsedSeconds)
             : formatDuration(timeRemaining)}
@@ -79,7 +79,7 @@ export function FocusTimerPanel({
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
         <div className="flex items-center space-x-2">
           <Clock className="text-primary-500" size={16} aria-hidden="true" />
           <span className="font-mono">
@@ -100,13 +100,17 @@ export function FocusTimerPanel({
         </div>
       </div>
       {isDurationless && lastCompletionTime !== null && (
-        <div className="mt-4 font-chinese text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-4 text-sm text-muted">
           {formatLastCompletionReference(lastCompletionTime, language)}
         </div>
       )}
       {minimumConfigured && !hasReachedMinimum && (
-        <div className="mt-4 flex items-center justify-center space-x-2 font-chinese text-lg text-indigo-600 dark:text-indigo-400">
-          <Hourglass className="text-indigo-500" size={16} aria-hidden="true" />
+        <div className="mt-4 flex items-center justify-center space-x-2 text-lg text-primary-600 dark:text-primary-400">
+          <Hourglass
+            className="text-primary-500"
+            size={16}
+            aria-hidden="true"
+          />
           <span>
             {t(
               'focusMode.focusTimerPanel.needMinimumCountdownMinutesMMinimumCountdownSecondsSToReachTheMinimum',
@@ -119,7 +123,7 @@ export function FocusTimerPanel({
         </div>
       )}
       {minimumConfigured && hasReachedMinimum && (
-        <div className="mt-4 flex items-center justify-center space-x-2 font-chinese text-lg text-green-600 dark:text-green-400">
+        <div className="mt-4 flex items-center justify-center space-x-2 text-lg text-green-600 dark:text-green-400">
           <CheckCircle
             className="text-green-500"
             size={16}

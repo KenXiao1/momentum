@@ -28,7 +28,7 @@ export function SearchBar({
         )}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-xl border border-gray-300 bg-white py-3 pr-4 pl-10 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+        className="w-full rounded-xl border border-line-strong bg-field py-3 pr-4 pl-10 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
       />
     </div>
   );

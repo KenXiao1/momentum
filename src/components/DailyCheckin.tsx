@@ -15,6 +15,7 @@ import {
   DailyCheckinCheckedInState,
   DailyCheckinStatsGrid,
 } from './daily-checkin/DailyCheckinShared';
+import { Button } from './Button';
 
 interface DailyCheckinProps {
   className?: string;
@@ -41,11 +42,11 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
   if (isLoading) {
     return (
       <div
-        className={`rounded-xl border border-gray-200 bg-white p-6 shadow-xs dark:border-gray-700 dark:bg-gray-800 ${className}`}
+        className={`rounded-xl border border-line bg-surface p-6 shadow-xs ${className}`}
       >
         <div className="flex items-center justify-center py-8">
           <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
-          <span className="ml-3 text-gray-600 dark:text-gray-300">
+          <span className="ml-3 text-body">
             {t('dailyCheckin.loadingCheckInData')}
           </span>
         </div>
@@ -57,7 +58,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
   if (error && !stats) {
     return (
       <div
-        className={`rounded-xl border border-gray-200 bg-white p-6 shadow-xs dark:border-gray-700 dark:bg-gray-800 ${className}`}
+        className={`rounded-xl border border-line bg-surface p-6 shadow-xs ${className}`}
       >
         <div className="flex items-center justify-center py-8">
           <AlertCircle className="h-8 w-8 text-red-500" />
@@ -65,9 +66,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
             <p className="font-medium text-red-600 dark:text-red-400">
               {t('dailyCheckin.dailyCheckInUnavailable')}
             </p>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {error}
-            </p>
+            <p className="mt-1 text-sm text-muted">{error}</p>
             <button
               type="button"
               onClick={loadStats}
@@ -84,7 +83,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
 
   return (
     <div
-      className={`rounded-xl border border-gray-200 bg-white p-6 shadow-xs dark:border-gray-700 dark:bg-gray-800 ${className}`}
+      className={`rounded-xl border border-line bg-surface p-6 shadow-xs ${className}`}
     >
       {/* 标题 */}
       <div className="mb-6 flex items-center justify-between">
@@ -93,7 +92,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
           onClick={toggleCollapsed}
           aria-label={t('dailyCheckin.toggleCheckIn')}
           aria-expanded={!isCollapsed}
-          className="flex items-center text-xl font-semibold text-gray-900 transition-colors hover:text-primary-600 dark:text-gray-100 dark:hover:text-primary-400"
+          className="flex items-center text-xl font-semibold text-ink transition-colors hover:text-primary-600 dark:hover:text-primary-400"
         >
           <Calendar
             className="mr-2 h-5 w-5 text-primary-500"
@@ -115,7 +114,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
         <div className="flex items-center space-x-2">
           {/* 快速状态指示器（折叠时显示） */}
           {isCollapsed && stats && (
-            <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
+            <div className="flex items-center space-x-3 text-sm text-muted">
               <div className="flex items-center">
                 <Star className="mr-1 h-4 w-4 text-yellow-500" />
                 {stats.total_points}
@@ -131,7 +130,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
             type="button"
             onClick={loadStats}
             aria-label={t('dailyCheckin.refresh')}
-            className="p-1 text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+            className="focus-ring -m-2.5 flex h-11 w-11 items-center justify-center rounded-xl text-gray-400 transition-colors hover:bg-surface-subtle hover:text-body"
             title={t('dailyCheckin.refresh')}
           >
             <svg
@@ -164,16 +163,12 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
           {stats?.has_checked_in_today ? (
             <DailyCheckinCheckedInState t={t} />
           ) : (
-            <button
-              type="button"
+            <Button
+              size="lg"
+              fullWidth
               onClick={handleCheckin}
               disabled={isCheckingIn}
               aria-label={t('dailyCheckin.checkInNow')}
-              className={`w-full rounded-xl px-6 py-4 text-lg font-semibold transition duration-200 ${
-                isCheckingIn
-                  ? 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
-                  : 'transform bg-linear-to-r from-primary-500 to-primary-600 text-white shadow-lg hover:scale-[1.02] hover:from-primary-600 hover:to-primary-700 hover:shadow-xl active:scale-[0.98]'
-              } `}
             >
               {isCheckingIn ? (
                 <div className="flex items-center justify-center">
@@ -189,7 +184,7 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
                   {t('dailyCheckin.checkInNow')}
                 </div>
               )}
-            </button>
+            </Button>
           )}
 
           {/* 成功消息 */}
@@ -239,10 +234,10 @@ export const DailyCheckin: React.FC<DailyCheckinProps> = ({
 
           {/* 最佳连续记录 */}
           {stats && stats.longest_streak > stats.current_streak && (
-            <div className="border-t border-gray-200 py-2 text-center dark:border-gray-700">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+            <div className="border-t border-line py-2 text-center">
+              <p className="text-sm text-muted">
                 {t('dailyCheckin.bestStreak')}{' '}
-                <span className="font-semibold text-gray-700 dark:text-gray-300">
+                <span className="font-semibold text-body">
                   {stats.longest_streak}
                 </span>{' '}
                 {t('dailyCheckin.days')}

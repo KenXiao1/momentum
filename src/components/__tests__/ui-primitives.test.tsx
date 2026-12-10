@@ -4,8 +4,52 @@ import { Portal } from '../Portal';
 import { IconButton } from '../IconButton';
 import { BackButton } from '../BackButton';
 import { Switch } from '../Switch';
+import { Button } from '../Button';
+import type { FormEvent } from 'react';
 
 describe('UI primitives', () => {
+  describe('Button', () => {
+    it('defaults to a medium primary button of type button', () => {
+      render(<Button>Save</Button>);
+
+      const button = screen.getByRole('button', { name: 'Save' });
+      expect(button).toHaveAttribute('type', 'button');
+      expect(button).toHaveClass('focus-ring', 'bg-primary-600', 'min-h-11');
+    });
+
+    it('applies variant, size, full width and layout classes', () => {
+      render(
+        <Button variant="secondary" size="lg" fullWidth className="mt-8">
+          Cancel
+        </Button>,
+      );
+
+      const button = screen.getByRole('button', { name: 'Cancel' });
+      expect(button).toHaveClass('border-line-strong', 'min-h-12', 'w-full');
+      expect(button).toHaveClass('mt-8');
+      expect(button).not.toHaveClass('bg-primary-600');
+    });
+
+    it('submits forms and does not fire clicks while disabled', () => {
+      const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+      const onClick = vi.fn();
+      render(
+        <form onSubmit={onSubmit}>
+          <Button type="submit">Create</Button>
+          <Button disabled onClick={onClick}>
+            Busy
+          </Button>
+        </form>,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Busy' }));
+
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+  });
+
   describe('IconButton', () => {
     it('applies aria label, default type and classes', () => {
       render(

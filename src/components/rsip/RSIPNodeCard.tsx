@@ -105,7 +105,7 @@ function DailyRowFrame({
 }) {
   return (
     <div className="mt-3 flex items-center justify-between gap-2 border-t border-black/5 pt-3 dark:border-white/10">
-      <span className="min-w-0 truncate font-chinese text-xs text-gray-600 dark:text-slate-400">
+      <span className="min-w-0 truncate text-xs text-muted">
         <span aria-hidden="true">{RSIP_PHASE_ICON[daily.phase]}</span>{' '}
         {getPhaseLabel(t, daily.phase)}
         {daily.remainingDays !== null &&
@@ -158,7 +158,7 @@ export const RSIPNodeCard: React.FC<RSIPNodeCardProps> = ({
     ? t('rsip.rsipNodeCard.cancelReparent')
     : t('rsip.rsipNodeCard.changeParent');
   const iconButtonClass =
-    'rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100';
+    'rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-surface-subtle hover:text-gray-700 dark:text-slate-300 dark:hover:text-slate-100';
   const className = `rsip-node absolute w-64 rounded-2xl p-4 backdrop-blur-sm shadow-lg transition duration-300 transform-gpu ${color.bg} ${color.border} ${highlightClass} ${cursorClass} ${reparentClass}`;
 
   return (
@@ -185,12 +185,10 @@ export const RSIPNodeCard: React.FC<RSIPNodeCardProps> = ({
           {node.emoji || rsipTypeEmojiMap[DEFAULT_RSIP_TYPE]}
         </div>
         <div className="flex-1">
-          <h4 className="text-md rsip-title-clamp font-chinese font-bold text-gray-900 dark:text-slate-100">
+          <h4 className="text-md rsip-title-clamp font-bold text-ink">
             {node.title}
           </h4>
-          <p className="rsip-rule-clamp mt-1 font-chinese text-xs text-gray-600 dark:text-slate-400">
-            {node.rule}
-          </p>
+          <p className="rsip-rule-clamp mt-1 text-xs text-muted">{node.rule}</p>
         </div>
       </div>
       {daily && <DailyRow daily={daily} t={t} />}
@@ -241,7 +239,7 @@ export const RSIPNodeCard: React.FC<RSIPNodeCardProps> = ({
               e.stopPropagation();
               onToggleReparent();
             }}
-            className={`${iconButtonClass} ${isReparentingSelected ? 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200' : ''}`}
+            className={`${iconButtonClass} ${isReparentingSelected ? 'bg-surface-subtle text-body' : ''}`}
             title={reparentLabel}
             aria-label={reparentLabel}
           >

@@ -24,7 +24,7 @@ export function AuxiliaryJudgmentActions(props: {
             'auxiliaryJudgment.auxiliaryJudgmentActions.markAsFailed',
           )}
           onClick={props.onFailure}
-          className="w-full rounded-2xl bg-red-500 px-6 py-3 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-red-600"
+          className="w-full rounded-2xl bg-red-500 px-6 py-3 font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-red-600"
         >
           <div className="text-left">
             <div className="text-lg font-bold">
@@ -52,7 +52,7 @@ export function AuxiliaryJudgmentActions(props: {
               ? !props.selectedExistingRule
               : !props.reason.trim()
           }
-          className={`w-full rounded-2xl px-6 py-3 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 disabled:cursor-not-allowed disabled:bg-gray-300 ${props.useExistingRule ? 'bg-green-500 hover:bg-green-600' : 'bg-yellow-500 hover:bg-yellow-600'}`}
+          className={`w-full rounded-2xl px-6 py-3 font-medium text-white shadow-lg transition duration-300 hover:scale-105 disabled:cursor-not-allowed disabled:bg-gray-300 ${props.useExistingRule ? 'bg-green-500 hover:bg-green-600' : 'bg-yellow-500 hover:bg-yellow-600'}`}
         >
           <div className="text-left">
             <div className="text-lg font-bold">
@@ -76,7 +76,7 @@ export function AuxiliaryJudgmentActions(props: {
         <button
           type="button"
           onClick={props.onCancel}
-          className="w-full rounded-2xl bg-gray-100 px-4 py-2 font-chinese font-medium text-gray-900 transition duration-300 hover:scale-105 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
+          className="w-full rounded-2xl bg-surface-subtle px-4 py-2 font-medium text-ink transition duration-300 hover:scale-105 hover:bg-surface-strong"
         >
           {props.t(
             'auxiliaryJudgment.auxiliaryJudgmentActions.cancelContinueBooking',
@@ -84,8 +84,8 @@ export function AuxiliaryJudgmentActions(props: {
         </button>
       </div>
       {exceptions.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-700/50">
-          <h4 className="mb-4 flex items-center space-x-2 font-chinese font-medium text-gray-900 dark:text-slate-100">
+        <div className="mt-4 rounded-2xl border border-line bg-surface-subtle p-4">
+          <h4 className="mb-4 flex items-center space-x-2 font-medium text-ink">
             <List className="text-blue-500" size={20} />
             <span>
               {props.t(
@@ -100,7 +100,7 @@ export function AuxiliaryJudgmentActions(props: {
                 className="flex items-center space-x-2 text-sm text-blue-600 dark:text-blue-400"
               >
                 <CheckCircle size={12} />
-                <span className="font-chinese">{exception}</span>
+                <span className="">{exception}</span>
               </div>
             ))}
           </div>

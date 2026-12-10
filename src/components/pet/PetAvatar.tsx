@@ -51,7 +51,7 @@ export function PetAvatar({
 
       {/* Mood indicator */}
       <span
-        className="absolute -right-1 -bottom-1 rounded-full bg-white p-0.5 text-lg shadow-xs dark:bg-gray-800"
+        className="absolute -right-1 -bottom-1 rounded-full bg-surface p-0.5 text-lg shadow-xs"
         title={`Mood: ${mood}`}
       >
         {moodEmoji}

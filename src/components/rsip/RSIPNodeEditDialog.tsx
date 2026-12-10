@@ -37,9 +37,8 @@ function clampMinutes(value: number): number {
 }
 
 const inputClass =
-  'w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100';
-const labelClass =
-  'mb-2 block font-chinese text-sm font-medium text-gray-700 dark:text-slate-300';
+  'w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60';
+const labelClass = 'mb-2 block text-sm font-medium text-body';
 
 export function RSIPNodeEditDialog({
   node,
@@ -139,10 +138,10 @@ export function RSIPNodeEditDialog({
       onClose={onClose}
       initialFocusRef={titleInputRef}
       overlayClassName="z-60"
-      className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl dark:bg-slate-800"
+      className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-surface shadow-2xl"
     >
       <form onSubmit={(event) => void handleSubmit(event)}>
-        <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-slate-600">
+        <div className="flex items-center justify-between border-b border-line p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-900/30">
               <Pencil
@@ -150,10 +149,7 @@ export function RSIPNodeEditDialog({
                 className="text-emerald-700 dark:text-emerald-300"
               />
             </div>
-            <h3
-              id={ids.dialogTitle}
-              className="font-chinese text-xl font-bold text-gray-900 dark:text-slate-100"
-            >
+            <h3 id={ids.dialogTitle} className="text-xl font-bold text-ink">
               {t('rsip.rsipNodeEditDialog.title')}
             </h3>
           </div>
@@ -161,9 +157,9 @@ export function RSIPNodeEditDialog({
             type="button"
             onClick={onClose}
             aria-label={t('rsip.rsipNodeEditDialog.close')}
-            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-surface-subtle transition-colors hover:bg-surface-strong"
           >
-            <X size={22} className="text-gray-600 dark:text-slate-300" />
+            <X size={22} className="text-body" />
           </button>
         </div>
 
@@ -198,7 +194,7 @@ export function RSIPNodeEditDialog({
             {showRuleWarning && (
               <p
                 id={ids.ruleWarning}
-                className="mt-2 rounded-xl bg-amber-50 px-3 py-2 font-chinese text-xs leading-relaxed text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
+                className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
               >
                 {t('rsip.rsipNodeEditDialog.ruleChangeResets')}
               </p>
@@ -256,8 +252,8 @@ export function RSIPNodeEditDialog({
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex items-center justify-between rounded-2xl bg-gray-50 px-4 py-3 dark:bg-slate-700/50">
-              <span className="font-chinese text-sm text-gray-700 dark:text-slate-300">
+            <div className="flex items-center justify-between rounded-2xl bg-surface-subtle px-4 py-3">
+              <span className="text-sm text-body">
                 {t('rsip.rsipForm.enableTimer')}
               </span>
               <Switch
@@ -267,8 +263,8 @@ export function RSIPNodeEditDialog({
                 aria-label={t('rsip.rsipForm.enableTimer')}
               />
             </div>
-            <div className="flex items-center justify-between rounded-2xl bg-gray-50 px-4 py-3 dark:bg-slate-700/50">
-              <span className="font-chinese text-sm text-gray-700 dark:text-slate-300">
+            <div className="flex items-center justify-between rounded-2xl bg-surface-subtle px-4 py-3">
+              <span className="text-sm text-body">
                 {t('rsip.rsipForm.passivePolicy')}
               </span>
               <Switch
@@ -301,10 +297,7 @@ export function RSIPNodeEditDialog({
           )}
 
           {error && (
-            <p
-              role="alert"
-              className="font-chinese text-sm text-red-600 dark:text-red-300"
-            >
+            <p role="alert" className="text-sm text-red-600 dark:text-red-300">
               {error}
             </p>
           )}
@@ -313,7 +306,7 @@ export function RSIPNodeEditDialog({
             <button
               type="button"
               onClick={onClose}
-              className="focus-ring flex-1 rounded-xl bg-gray-100 px-4 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+              className="focus-ring flex-1 rounded-xl bg-surface-subtle px-4 py-3 font-medium text-body transition-colors hover:bg-surface-strong"
             >
               {t('bettingModal.bettingFormSections.cancel')}
             </button>
@@ -327,16 +320,16 @@ export function RSIPNodeEditDialog({
           </div>
         </div>
 
-        <div className="border-t border-gray-200 p-6 dark:border-slate-600">
-          <p className="font-chinese text-sm font-medium text-gray-900 dark:text-slate-100">
+        <div className="border-t border-line p-6">
+          <p className="text-sm font-medium text-ink">
             {t('rsip.rsipNodeEditDialog.mistakeHeading')}
           </p>
-          <p className="mt-1 font-chinese text-xs leading-relaxed text-gray-600 dark:text-slate-400">
+          <p className="mt-1 text-xs leading-relaxed text-muted">
             {t('rsip.rsipNodeEditDialog.mistakeExplain')}
           </p>
           {confirmingDelete ? (
             <div className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-500/30 dark:bg-red-500/10">
-              <p className="font-chinese text-sm text-red-800 dark:text-red-200">
+              <p className="text-sm text-red-800 dark:text-red-200">
                 {descendantCount > 0
                   ? t('rsip.rsipNodeEditDialog.confirmDeleteWithChildren', {
                       title: node.title,
@@ -352,7 +345,7 @@ export function RSIPNodeEditDialog({
                   type="button"
                   onClick={() => setConfirmingDelete(false)}
                   disabled={busy}
-                  className="focus-ring flex-1 rounded-xl bg-white px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-100 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+                  className="focus-ring flex-1 rounded-xl bg-field px-3 py-2 text-sm text-body transition-colors hover:bg-gray-100 dark:hover:bg-slate-600"
                 >
                   {t('bettingModal.bettingFormSections.cancel')}
                 </button>

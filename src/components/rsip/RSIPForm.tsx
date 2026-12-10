@@ -11,6 +11,7 @@ import {
   groupOptionLabel,
   rsipTypeEmojiMap,
 } from './rsipUi';
+import { Button } from '../Button';
 
 interface RSIPFormProps {
   tree: RSIPTreeNode[];
@@ -41,11 +42,9 @@ interface RSIPFormProps {
 }
 
 const fieldClass =
-  'w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400';
-const labelClass =
-  'mb-2 block font-chinese text-sm font-medium text-gray-700 dark:text-slate-300';
-const hintClass =
-  'mt-1.5 font-chinese text-xs leading-relaxed text-gray-500 dark:text-slate-400';
+  'w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink placeholder-faint transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden disabled:opacity-60';
+const labelClass = 'mb-2 block text-sm font-medium text-body';
+const hintClass = 'mt-1.5 text-xs leading-relaxed text-muted';
 
 export const RSIPForm: React.FC<RSIPFormProps> = ({
   tree,
@@ -166,7 +165,7 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
           onClick={() => setShowMore((current) => !current)}
           aria-expanded={showMore}
           aria-controls={ids.more}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-lg font-chinese text-sm text-gray-700 hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-100"
+          className="focus-ring inline-flex items-center gap-1.5 rounded-lg text-sm text-body hover:text-ink"
         >
           <ChevronDown
             size={16}
@@ -176,7 +175,7 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
           {t('rsip.rsipForm.moreSettings')}
         </button>
         {!showMore && changedSettings.length > 0 && (
-          <span className="ml-2 font-chinese text-xs text-gray-500 dark:text-slate-400">
+          <span className="ml-2 text-xs text-muted">
             {changedSettings.join(' · ')}
           </span>
         )}
@@ -185,11 +184,11 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
       {showMore && (
         <div
           id={ids.more}
-          className="mt-3 grid grid-cols-1 gap-4 rounded-2xl border border-gray-200 p-4 md:grid-cols-2 dark:border-slate-700"
+          className="mt-3 grid grid-cols-1 gap-4 rounded-2xl border border-line p-4 md:grid-cols-2"
         >
           <div>
             <div className="flex items-center justify-between gap-3">
-              <span className="font-chinese text-sm text-gray-700 dark:text-slate-300">
+              <span className="text-sm text-body">
                 {t('rsip.rsipForm.enableTimer')}
               </span>
               <Switch
@@ -223,7 +222,7 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
 
           <div>
             <div className="flex items-center justify-between gap-3">
-              <span className="font-chinese text-sm text-gray-700 dark:text-slate-300">
+              <span className="text-sm text-body">
                 {t('rsip.rsipForm.passivePolicy')}
               </span>
               <Switch
@@ -285,7 +284,7 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
                 <button
                   type="button"
                   onClick={() => setCreatingGroup(true)}
-                  className="focus-ring shrink-0 rounded-xl border border-gray-200 px-3 py-3 text-sm whitespace-nowrap text-gray-700 transition hover:bg-gray-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="focus-ring shrink-0 rounded-xl border border-line px-3 py-3 text-sm whitespace-nowrap text-body transition hover:bg-surface-subtle"
                 >
                   {t('rsip.rsipForm.newGroup')}
                 </button>
@@ -297,7 +296,7 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+        <div className="text-sm text-muted">
           {meta.allowMultiplePerDay
             ? t('rsip.rsipForm.multiplePerDayIsEnabledYouCanAddMore')
             : t('rsip.rsipForm.addAtMostOnePolicyPerDay')}{' '}
@@ -306,15 +305,15 @@ export const RSIPForm: React.FC<RSIPFormProps> = ({
               ? t('rsip.rsipForm.youCanAddToday')
               : t('rsip.rsipForm.alreadyAddedTodayTryAgainTomorrow'))}
         </div>
-        <button
-          type="button"
+        <Button
+          size="lg"
           onClick={onAdd}
           disabled={isAddDisabled}
-          className={`flex items-center space-x-2 rounded-2xl px-6 py-3 font-medium whitespace-nowrap shadow-lg transition duration-300 ${isAddDisabled ? 'bg-gray-200 text-gray-400 dark:bg-slate-700 dark:text-slate-500' : 'gradient-primary text-white hover:scale-105 hover:shadow-xl'}`}
+          className="whitespace-nowrap"
         >
           <Plus size={18} aria-hidden="true" />
-          <span className="font-chinese">{t('rsip.rsipForm.addPolicy')}</span>
-        </button>
+          <span>{t('rsip.rsipForm.addPolicy')}</span>
+        </Button>
       </div>
 
       {creatingGroup && onCreateGroup && (

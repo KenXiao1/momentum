@@ -62,14 +62,14 @@ export function RuleListItem({
       <button
         type="button"
         onClick={() => onSelect(rule)}
-        className="flex w-full items-center justify-between rounded-xl border border-transparent bg-gray-50 p-3 text-left transition duration-200 hover:border-primary-200 hover:bg-gray-100 dark:bg-gray-700/50 dark:hover:border-primary-500/30 dark:hover:bg-gray-700"
+        className="flex w-full items-center justify-between rounded-xl border border-transparent bg-surface-subtle p-3 text-left transition duration-200 hover:border-primary-200 hover:bg-surface-subtle dark:hover:border-primary-500/30"
         style={{ height: itemHeight }}
       >
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium text-gray-900 dark:text-white">
+          <div className="truncate font-medium text-ink">
             {highlightText(rule.name, result.highlightRanges)}
           </div>
-          <div className="mt-1 flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mt-1 flex items-center space-x-4 text-sm text-muted">
             <span className="flex items-center space-x-1">
               <TrendingUp size={12} aria-hidden="true" />
               <span>{usageText}</span>
@@ -97,7 +97,7 @@ export function RuleListItem({
                 className={`h-4 w-1 rounded-full ${
                   i < Math.min((rule.usageCount || 0) / 2, 5)
                     ? 'bg-primary-500'
-                    : 'bg-gray-200 dark:bg-gray-600'
+                    : 'bg-surface-strong'
                 }`}
               />
             ))}

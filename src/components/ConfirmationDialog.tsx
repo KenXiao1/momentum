@@ -36,10 +36,10 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
       initialFocusRef={cancelButtonRef}
       role="dialog"
       overlayClassName="z-60"
-      className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-slate-800"
+      className="w-full max-w-md overflow-hidden rounded-3xl bg-surface shadow-2xl"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-slate-600">
+      <div className="flex items-center justify-between border-b border-line p-6">
         <div className="flex items-center space-x-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-100 dark:bg-orange-900/20">
             <AlertTriangle
@@ -49,7 +49,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           </div>
           <h3
             id="confirmation-dialog-title"
-            className="font-chinese text-xl font-bold text-gray-900 dark:text-slate-100"
+            className="text-xl font-bold text-ink"
           >
             {title}
           </h3>
@@ -59,15 +59,15 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           type="button"
           onClick={onCancel}
           aria-label={t('accountModal.close')}
-          className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600"
+          className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl bg-surface-subtle transition-colors hover:bg-surface-strong"
         >
-          <X size={22} className="text-gray-600 dark:text-slate-300" />
+          <X size={22} className="text-body" />
         </button>
       </div>
 
       {/* Content */}
       <div className="p-6">
-        <p className="leading-relaxed whitespace-pre-line text-gray-700 dark:text-slate-300">
+        <p className="leading-relaxed whitespace-pre-line text-body">
           {message}
         </p>
       </div>
@@ -77,7 +77,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
         <button
           type="button"
           onClick={onCancel}
-          className="focus-ring flex-1 rounded-xl bg-gray-100 px-4 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+          className="focus-ring flex-1 rounded-xl bg-surface-subtle px-4 py-3 font-medium text-body transition-colors hover:bg-surface-strong"
         >
           {cancelText}
         </button>

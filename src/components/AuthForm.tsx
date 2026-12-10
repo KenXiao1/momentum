@@ -16,6 +16,7 @@ import {
   getSafeErrorDetail,
   getSafeErrorDetailFromUnknown,
 } from '../utils/errorMessage';
+import { Button } from './Button';
 
 export type AuthFormMode = 'sign-in' | 'sign-up' | 'reset';
 
@@ -153,7 +154,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
             type="button"
             onClick={onBack}
             aria-label={t('authForm.goBack')}
-            className="mb-8 flex items-center space-x-2 pl-2 text-slate-500 transition-colors hover:text-violet-600 dark:text-slate-400 dark:hover:text-violet-400"
+            className="mb-8 flex items-center space-x-2 pl-2 text-muted transition-colors hover:text-primary-600 dark:hover:text-primary-400"
           >
             <ArrowLeft size={20} />
             <span className="text-xs font-bold tracking-wide uppercase">
@@ -162,21 +163,19 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           </button>
         )}
 
-        <div className="glass-panel rounded-[40px] p-10 shadow-2xl">
+        <div className="glass-panel rounded-4xl p-10 shadow-2xl">
           <div className="mb-10 text-center">
-            <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-800 dark:text-white">
+            <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink">
               {copy.title}
             </h2>
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-              {copy.description}
-            </p>
+            <p className="text-sm font-medium text-muted">{copy.description}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-1">
               <label
                 htmlFor="auth-email"
-                className="ml-4 text-[10px] font-bold tracking-widest text-violet-600 uppercase dark:text-violet-400"
+                className="ml-4 text-[10px] font-bold tracking-widest text-primary-600 uppercase dark:text-primary-400"
               >
                 {t('authForm.email')}
               </label>
@@ -190,7 +189,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-14 w-full rounded-2xl border border-violet-200/50 bg-violet-50/50 pr-4 pl-4 font-medium text-slate-800 outline-hidden transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-violet-500/20 dark:bg-violet-900/10 dark:text-white dark:placeholder:text-slate-500"
+                  className="h-14 w-full rounded-2xl border border-primary-200/50 bg-primary-50/50 pr-4 pl-4 font-medium text-ink outline-hidden transition placeholder:text-faint focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-primary-500/20 dark:bg-primary-900/10"
                   placeholder={t('authForm.enterYourEmail')}
                 />
               </div>
@@ -200,7 +199,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor="auth-password"
-                  className="ml-4 text-[10px] font-bold tracking-widest text-violet-600 uppercase dark:text-violet-400"
+                  className="ml-4 text-[10px] font-bold tracking-widest text-primary-600 uppercase dark:text-primary-400"
                 >
                   {t('authForm.password')}
                 </label>
@@ -216,7 +215,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="h-14 w-full rounded-2xl border border-violet-200/50 bg-violet-50/50 pr-12 pl-4 font-medium text-slate-800 outline-hidden transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-violet-500/20 dark:bg-violet-900/10 dark:text-white dark:placeholder:text-slate-500"
+                    className="h-14 w-full rounded-2xl border border-primary-200/50 bg-primary-50/50 pr-12 pl-4 font-medium text-ink outline-hidden transition placeholder:text-faint focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-primary-500/20 dark:bg-primary-900/10"
                     placeholder={t('authForm.enterYourPassword')}
                   />
                   <button
@@ -228,7 +227,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                         : t('authForm.showPassword')
                     }
                     aria-pressed={showPassword}
-                    className="absolute top-1/2 right-4 -translate-y-1/2 rounded-sm text-slate-400 transition-colors hover:text-violet-600 focus:ring-2 focus:ring-violet-500/50 focus:outline-hidden dark:hover:text-violet-400"
+                    className="absolute top-1/2 right-4 -translate-y-1/2 rounded-sm text-slate-400 transition-colors hover:text-primary-600 focus:ring-2 focus:ring-primary-500/50 focus:outline-hidden dark:hover:text-primary-400"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -238,7 +237,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                     <button
                       type="button"
                       onClick={() => switchMode('reset')}
-                      className="mr-2 rounded-sm text-xs font-medium text-slate-500 transition hover:text-violet-600 hover:underline focus:ring-2 focus:ring-violet-500/50 focus:outline-hidden dark:text-slate-400 dark:hover:text-violet-400"
+                      className="mr-2 rounded-sm text-xs font-medium text-muted transition hover:text-primary-600 hover:underline focus:ring-2 focus:ring-primary-500/50 focus:outline-hidden dark:hover:text-primary-400"
                     >
                       {t('authForm.forgotPassword')}
                     </button>
@@ -275,19 +274,19 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               </div>
             )}
 
-            <button
+            <Button
               type="submit"
+              size="lg"
+              fullWidth
               disabled={loading}
-              className="mt-8 flex h-14 w-full items-center justify-center space-x-2 rounded-2xl bg-linear-to-r from-violet-600 to-purple-600 font-semibold text-white shadow-lg shadow-violet-500/25 transition hover:from-violet-700 hover:to-purple-700 hover:shadow-xl hover:shadow-violet-500/30 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-8"
             >
               {loading ? (
                 <Loader2 className="animate-spin" size={20} />
               ) : (
-                <span className="text-sm font-bold tracking-wide">
-                  {copy.submit}
-                </span>
+                <span className="font-semibold">{copy.submit}</span>
               )}
-            </button>
+            </Button>
           </form>
 
           <div className="mt-8 text-center">
@@ -295,12 +294,12 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               <button
                 type="button"
                 onClick={() => switchMode('sign-in')}
-                className="rounded-sm text-sm font-bold text-violet-600 transition hover:underline focus:ring-2 focus:ring-violet-500/50 focus:outline-hidden dark:text-violet-400"
+                className="rounded-sm text-sm font-bold text-primary-600 transition hover:underline focus:ring-2 focus:ring-primary-500/50 focus:outline-hidden dark:text-primary-400"
               >
                 {t('authForm.backToSignIn')}
               </button>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-muted">
                 {mode === 'sign-up'
                   ? t('authForm.alreadyHaveAnAccount')
                   : t('authForm.donTHaveAnAccount')}{' '}
@@ -314,7 +313,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                       ? t('authForm.switchToSignIn')
                       : t('authForm.switchToSignUp')
                   }
-                  className="rounded-sm font-bold text-violet-600 transition hover:underline focus:ring-2 focus:ring-violet-500/50 focus:outline-hidden dark:text-violet-400"
+                  className="rounded-sm font-bold text-primary-600 transition hover:underline focus:ring-2 focus:ring-primary-500/50 focus:outline-hidden dark:text-primary-400"
                 >
                   {mode === 'sign-up'
                     ? t('authForm.signIn')
@@ -327,7 +326,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               <button
                 type="button"
                 onClick={onUseLocalMode}
-                className="mt-3 rounded-sm text-xs font-medium text-slate-500 transition hover:text-slate-700 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+                className="mt-3 rounded-sm text-xs font-medium text-muted transition hover:text-body hover:underline"
               >
                 {t('authForm.switchToLocalMode')}
               </button>

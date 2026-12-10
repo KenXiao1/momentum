@@ -17,15 +17,15 @@ export function RSIPTaskLinkConfirmationDialog({
     <DialogShell
       titleId="rsip-link-confirm-title"
       onClose={() => onRespond(false)}
-      className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-800"
+      className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl"
     >
       <h2
         id="rsip-link-confirm-title"
-        className="mb-4 text-xl font-semibold text-gray-900 dark:text-slate-100"
+        className="mb-4 text-xl font-semibold text-ink"
       >
         {t('rsip.rsipTaskLinkConfirmationDialog.confirmTaskIntegration')}
       </h2>
-      <p className="mb-6 text-gray-700 dark:text-slate-200">
+      <p className="mb-6 text-body">
         {isViolation
           ? t(
               'rsip.rsipTaskLinkConfirmationDialog.markPolicyNodeTitleAsViolatedThisMay',
@@ -40,7 +40,7 @@ export function RSIPTaskLinkConfirmationDialog({
         <button
           type="button"
           onClick={() => onRespond(false)}
-          className="rounded-xl bg-gray-100 px-4 py-2 text-gray-800 dark:bg-slate-700 dark:text-slate-100"
+          className="rounded-xl bg-surface-subtle px-4 py-2 text-ink"
         >
           {t('bettingModal.bettingFormSections.cancel')}
         </button>

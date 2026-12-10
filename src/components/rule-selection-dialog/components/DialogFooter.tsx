@@ -15,14 +15,12 @@ export function DialogFooter({
       : t('counts.rulesAvailable', { count });
 
   return (
-    <div className="shrink-0 border-t border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-700/50">
+    <div className="shrink-0 border-t border-line bg-surface-subtle p-6">
       <div className="flex items-center justify-between">
-        <div className="text-sm text-gray-500 dark:text-gray-400">
-          {availableRulesText}
-        </div>
+        <div className="text-sm text-muted">{availableRulesText}</div>
         <button
           onClick={onCancel}
-          className="px-4 py-2 text-gray-600 transition-colors hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+          className="px-4 py-2 text-muted transition-colors hover:text-gray-800 dark:hover:text-gray-200"
         >
           {t('ruleSelectionDialog.dialogFooter.cancel')}
         </button>

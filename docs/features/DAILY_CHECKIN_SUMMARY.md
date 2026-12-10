@@ -41,13 +41,10 @@
 - 代码示例
 - 注意事项
 
-### 3. 演示组件
+### 3. 本地模式
 
-**路径**: `C:\Users\xfc05\Downloads\momentum\momentum-new-feature-branch\src\components\DailyCheckinDemo.tsx`
-
-- 完整的演示页面
-- 展示组件的各种功能
-- 使用方法示例
+本地存储不记录签到，所以本地模式下首页不显示签到卡片。早先用示例数据
+占位的演示组件 `DailyCheckinDemo` 已删除。
 
 ## 🎨 组件特性
 

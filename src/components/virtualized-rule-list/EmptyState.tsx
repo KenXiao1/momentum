@@ -12,7 +12,7 @@ interface EmptyStateProps {
 export function EmptyState({ searchQuery, onCreateNew, t }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
-      <div className="mb-4 text-gray-500 dark:text-gray-400">
+      <div className="mb-4 text-muted">
         {searchQuery
           ? t('virtualizedRuleList.emptyState.noMatchingRulesFound')
           : t('virtualizedRuleList.emptyState.noRulesAvailable')}

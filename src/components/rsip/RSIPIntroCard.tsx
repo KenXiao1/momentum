@@ -19,10 +19,7 @@ export function RSIPIntroCard({
       aria-labelledby="rsip-intro-heading"
       className="bento-card mb-8 border border-emerald-200/70 dark:border-emerald-500/20"
     >
-      <h2
-        id="rsip-intro-heading"
-        className="font-chinese text-lg font-semibold text-gray-900 dark:text-slate-100"
-      >
+      <h2 id="rsip-intro-heading" className="text-lg font-semibold text-ink">
         {t('rsip.rsipIntroCard.heading')}
       </h2>
       <ol className="mt-3 space-y-2">
@@ -33,7 +30,7 @@ export function RSIPIntroCard({
         ].map((step, index) => (
           <li
             key={step}
-            className="flex gap-3 font-chinese text-sm leading-relaxed text-gray-700 dark:text-slate-300"
+            className="flex gap-3 text-sm leading-relaxed text-body"
           >
             <span
               aria-hidden="true"
@@ -46,7 +43,7 @@ export function RSIPIntroCard({
         ))}
       </ol>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 font-chinese text-sm text-gray-600 dark:text-slate-400">
+        <span className="inline-flex items-center gap-1.5 text-sm text-muted">
           <Sparkles size={14} aria-hidden="true" />
           {t('rsip.rsipIntroCard.startFromTemplate')}
         </span>
@@ -55,7 +52,7 @@ export function RSIPIntroCard({
             key={templateKey}
             type="button"
             onClick={() => onStartFromTemplate(templateKey)}
-            className="focus-ring rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-chinese text-sm text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200 dark:hover:bg-emerald-500/20"
+            className="focus-ring rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200 dark:hover:bg-emerald-500/20"
           >
             {getSplitTemplateLabel(templateKey, t)}
           </button>

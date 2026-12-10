@@ -315,8 +315,6 @@ export const enTranslations = {
   'common.back': 'Back',
   'chainEditor.editTitle': 'Edit chain',
   'chainEditor.createTitle': 'Create a new chain',
-  'chainEditor.editSubtitle': 'EDIT CHAIN',
-  'chainEditor.createSubtitle': 'CREATE CHAIN',
   'language.english': 'English',
   'language.chinese': 'Chinese',
   'settings.diagnostics.title': 'Local diagnostics',
@@ -560,13 +558,6 @@ export const enTranslations = {
   'dailyCheckin.checkingIn': 'Checking in...',
   'dailyCheckin.bestStreak': 'Best streak:',
   'dailyCheckin.days': 'days',
-  'dailyCheckinDemo.demoMode': '🚀 Demo mode',
-  'dailyCheckinDemo.dailyCheckIn10Points': 'Daily check-in +10 points',
-  'dailyCheckinDemo.checkInDailyToEarn10PointsStreaksEarn':
-    'Check in daily to earn 10 points. Streaks earn more rewards.',
-  'dailyCheckinDemo.demoNotes': 'Demo notes',
-  'dailyCheckinDemo.thisIsADemoVersionOfDailyCheckInTo':
-    'This is a demo version of Daily Check-in. To use the real feature, configure Supabase env vars and run the database migrations. Once configured, this demo will be replaced automatically.',
   'deletedChainCard.currentStreak': 'CURRENT STREAK',
   'deletedChainCard.totalCompletions': 'TOTAL COMPLETIONS',
   'deletedChainCard.deleted': 'Deleted',
@@ -823,13 +814,10 @@ export const enTranslations = {
     'Auxiliary booking',
   'chainEditor.auxiliaryChainSettingsSection.configureBookingAndCompletionConditions':
     'Configure booking and completion conditions',
-  'chainEditor.auxiliaryChainSettingsSection.bookingSignal': 'BOOKING SIGNAL',
   'chainEditor.auxiliaryChainSettingsSection.chooseABookingSignal':
     'Choose a booking signal',
   'chainEditor.auxiliaryChainSettingsSection.enterYourCustomBookingSignal':
     'Enter your custom booking signal',
-  'chainEditor.auxiliaryChainSettingsSection.bookingDuration':
-    'BOOKING DURATION',
   'chainEditor.auxiliaryChainSettingsSection.presetMin': '{preset} min',
   'chainEditor.auxiliaryChainSettingsSection.customDuration': 'Custom duration',
   'chainEditor.auxiliaryChainSettingsSection.customBookingDuration':
@@ -840,8 +828,6 @@ export const enTranslations = {
   'chainEditor.auxiliaryChainSettingsSection.nextValueMin': '{nextValue} min',
   'chainEditor.auxiliaryChainSettingsSection.bookingCompletionCondition':
     'Booking completion condition',
-  'chainEditor.auxiliaryChainSettingsSection.completionCondition':
-    'COMPLETION CONDITION',
   'chainEditor.auxiliaryChainSettingsSection.eGOpenYourIdeSitAtYourDesk':
     'e.g. Open your IDE, sit at your desk',
   'chainEditor.auxiliaryChainSettingsSection.note': 'Note',
@@ -1547,8 +1533,6 @@ export const enTranslations = {
     'How long the booking phase lasts for preparation and alignment',
   'taskGroupEditor.taskGroupEditorView.editGroup': 'Edit group',
   'taskGroupEditor.taskGroupEditorView.createGroup': 'Create group',
-  'taskGroupEditor.taskGroupEditorView.editGroupVariant2': 'EDIT GROUP',
-  'taskGroupEditor.taskGroupEditorView.createGroupVariant2': 'CREATE GROUP',
   'taskGroupEditor.taskGroupEditorView.groupSideRsipLinks':
     'Group-side RSIP links',
   'taskGroupEditor.taskGroupEditorView.configureLinksForThisTaskGroupDirectlyInThe':

@@ -24,13 +24,13 @@ export function RSIPView(props: RSIPViewProps) {
               onClick={props.onBack}
               label={model.t('common.back')}
               iconSize={22}
-              className="rounded-2xl p-3 text-gray-400 hover:bg-white/60 hover:text-gray-700 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
+              className="rounded-2xl p-3 text-gray-400 hover:bg-field/60 hover:text-body"
             />
             <div>
-              <h1 className="font-chinese text-3xl font-bold text-gray-900 md:text-4xl dark:text-slate-100">
+              <h1 className="text-3xl font-bold text-ink md:text-4xl">
                 {model.t('rsipView.rsipPolicyTree')}
               </h1>
-              <p className="font-mono text-xs tracking-wider text-gray-600 uppercase dark:text-slate-400">
+              <p className="font-mono text-xs tracking-wider text-muted uppercase">
                 {model.t('rsipView.rsipProcessCollaboration')}
               </p>
             </div>
@@ -44,7 +44,7 @@ export function RSIPView(props: RSIPViewProps) {
             className={`rounded-xl px-4 py-2 text-sm transition ${
               activeTab === 'tree'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200'
+                : 'bg-surface-subtle text-body'
             }`}
           >
             {model.t('rsipView.tree')}
@@ -55,7 +55,7 @@ export function RSIPView(props: RSIPViewProps) {
             className={`rounded-xl px-4 py-2 text-sm transition ${
               activeTab === 'library'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200'
+                : 'bg-surface-subtle text-body'
             }`}
           >
             {model.t('rsipView.library')}
@@ -66,7 +66,7 @@ export function RSIPView(props: RSIPViewProps) {
             className={`rounded-xl px-4 py-2 text-sm transition ${
               activeTab === 'history'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200'
+                : 'bg-surface-subtle text-body'
             }`}
           >
             {model.t('rsipView.runs')}
@@ -77,7 +77,7 @@ export function RSIPView(props: RSIPViewProps) {
             className={`rounded-xl px-4 py-2 text-sm transition ${
               activeTab === 'insights'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200'
+                : 'bg-surface-subtle text-body'
             }`}
           >
             {model.t('rsipView.insights')}

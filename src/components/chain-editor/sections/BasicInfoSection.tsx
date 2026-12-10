@@ -25,11 +25,11 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
         <div className="mb-4">
           <label
             htmlFor="chain-name"
-            className="mb-2 block font-chinese text-lg font-semibold text-gray-900 dark:text-slate-100"
+            className="mb-2 block text-lg font-semibold text-ink"
           >
             {t('chainEditor.basicInfoSection.chainName')}
           </label>
-          <p className="mb-4 font-chinese text-sm text-gray-500 dark:text-slate-400">
+          <p className="mb-4 text-sm text-muted">
             {t(
               'chainEditor.basicInfoSection.giveYourChainAClearAndRecognizableName',
             )}
@@ -44,7 +44,7 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
           placeholder={t(
             'chainEditor.basicInfoSection.eGLearnPythonWorkout30MinutesDistractionFreeWriting',
           )}
-          className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-6 py-4 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400"
+          className="w-full rounded-2xl border border-line bg-surface-subtle px-6 py-4 text-ink placeholder-faint transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden"
           required
         />
       </div>
@@ -54,11 +54,11 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
           <div className="mb-4">
             <h3
               id="chain-tags-heading"
-              className="mb-2 block font-chinese text-lg font-semibold text-gray-900 dark:text-slate-100"
+              className="mb-2 block text-lg font-semibold text-ink"
             >
               {t('chainTags.section')}
             </h3>
-            <p className="mb-4 font-chinese text-sm text-gray-500 dark:text-slate-400">
+            <p className="mb-4 text-sm text-muted">
               {t('chainTags.sectionHint')}
             </p>
           </div>
@@ -80,10 +80,10 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
             <div className="flex items-center space-x-3">
               <Layers className="text-blue-500" size={24} />
               <div>
-                <h4 className="font-chinese text-lg font-bold text-gray-900 dark:text-slate-100">
+                <h4 className="text-lg font-bold text-ink">
                   {t('chainEditor.basicInfoSection.groupMembership')}
                 </h4>
-                <p className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+                <p className="text-sm text-muted">
                   {t(
                     'chainEditor.basicInfoSection.thisTaskCurrentlyBelongsToAGroup',
                   )}
@@ -97,7 +97,7 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
                   form.setParentId(undefined);
                   form.setIsCopyMode(true);
                 }}
-                className="flex items-center space-x-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-indigo-500 shadow-xs transition-colors hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800"
+                className="flex items-center space-x-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-primary-500 shadow-xs transition-colors hover:text-primary-600"
                 title={t(
                   'chainEditor.basicInfoSection.duplicateThisTaskAndRemoveItFromTheGroup',
                 )}
@@ -108,7 +108,7 @@ export function BasicInfoSection({ form, tags }: BasicInfoSectionProps) {
               <button
                 type="button"
                 onClick={() => form.setParentId(undefined)}
-                className="flex items-center space-x-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-red-500 shadow-xs transition-colors hover:text-red-600 dark:border-slate-700 dark:bg-slate-800"
+                className="flex items-center space-x-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-red-500 shadow-xs transition-colors hover:text-red-600"
                 title={t(
                   'chainEditor.basicInfoSection.removeThisTaskFromTheGroup',
                 )}

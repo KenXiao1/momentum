@@ -7,6 +7,7 @@ export const LOCAL_STORAGE_KEYS = {
   DAILY_REMINDERS: 'momentum_daily_reminders',
   STORAGE_MODE: 'momentum_storage_mode',
   STORAGE_MODE_HINT_DISMISSED: 'momentum_storage_mode_hint_dismissed',
+  PET_ADOPTION_PROMPT_DISMISSED: 'momentum_pet_adoption_prompt_dismissed',
 
   // Ephemeral UI State
   RSIP_CANVAS_STATE: 'momentum:rsip-canvas-state',

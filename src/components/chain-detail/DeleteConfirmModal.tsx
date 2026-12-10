@@ -12,19 +12,16 @@ const DeleteDataCard: React.FC<DeleteDataCardProps> = ({
   title,
   items,
 }) => (
-  <div className="rounded-xl border border-red-200/60 bg-white/80 p-4 dark:border-red-800/40 dark:bg-slate-700/50">
-    <div className="mb-3 flex items-center font-chinese font-semibold">
+  <div className="rounded-xl border border-red-200/60 bg-field/80 p-4 dark:border-red-800/40">
+    <div className="mb-3 flex items-center font-semibold">
       <div className="mr-2 flex h-6 w-6 items-center justify-center rounded-lg bg-red-500/10 dark:bg-red-500/20">
         {icon}
       </div>
       {title}
     </div>
-    <div className="space-y-1 text-xs text-gray-600 dark:text-slate-300">
+    <div className="space-y-1 text-xs text-body">
       {items.map((item, index) => (
-        <div
-          key={index}
-          className={item.isChinese ? 'font-chinese' : 'font-mono'}
-        >
+        <div key={index} className={item.isChinese ? '' : 'font-mono'}>
           {item.label}
           {item.value}
         </div>
@@ -41,7 +38,7 @@ const DeleteDataSummary: React.FC<DeleteDataSummaryProps> = ({
 }) => (
   <div className="mb-8 rounded-2xl border border-red-200/60 bg-red-50/80 p-6 dark:border-red-800/40 dark:bg-red-900/20">
     <div className="mb-6 text-center">
-      <p className="font-chinese text-sm font-medium text-red-600 dark:text-red-400">
+      <p className="text-sm font-medium text-red-600 dark:text-red-400">
         {t(
           'chainDetail.deleteConfirmModal.theChainWillMoveToTheRecycleBinThese',
         )}
@@ -149,7 +146,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
       descriptionId={descriptionId}
       onClose={onCancel}
       role="alertdialog"
-      className="w-full max-w-lg animate-scale-in overflow-y-auto rounded-3xl border border-gray-200/60 bg-white/95 p-8 shadow-2xl backdrop-blur-xl dark:border-slate-600/60 dark:bg-slate-800/95"
+      className="w-full max-w-lg animate-scale-in overflow-y-auto rounded-3xl border border-line/60 bg-surface/95 p-8 shadow-2xl backdrop-blur-xl"
     >
       <div className="mb-8 text-center">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10 dark:bg-red-500/20">
@@ -157,14 +154,11 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         </div>
         <h3
           id={titleId}
-          className="mb-3 font-chinese text-2xl font-bold text-[#161615] dark:text-slate-100"
+          className="mb-3 text-2xl font-bold text-[#161615] dark:text-slate-100"
         >
           {t('chainDetail.deleteConfirmModal.deleteChain')}
         </h3>
-        <p
-          id={descriptionId}
-          className="mb-6 font-chinese text-gray-600 dark:text-slate-300"
-        >
+        <p id={descriptionId} className="mb-6 text-body">
           {t(
             'chainDetail.deleteConfirmModal.areYouSureYouWantToDeleteTheChain',
           )}
@@ -185,14 +179,14 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 rounded-2xl bg-gray-100 px-6 py-4 font-chinese font-medium text-gray-700 transition duration-300 hover:scale-105 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+          className="flex-1 rounded-2xl bg-surface-subtle px-6 py-4 font-medium text-body transition duration-300 hover:scale-105 hover:bg-surface-strong"
         >
           {t('bettingModal.bettingFormSections.cancel')}
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className="flex flex-1 items-center justify-center space-x-2 rounded-2xl bg-red-500 px-6 py-4 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-red-600 hover:shadow-xl"
+          className="flex flex-1 items-center justify-center space-x-2 rounded-2xl bg-red-500 px-6 py-4 font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-red-600 hover:shadow-xl"
         >
           <Trash2 size={16} />
           <span>{t('chainDetail.deleteConfirmModal.delete')}</span>

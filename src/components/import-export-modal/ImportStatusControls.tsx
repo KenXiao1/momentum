@@ -2,6 +2,7 @@ import { type Translator } from '../../i18n';
 import type React from 'react';
 import { AlertCircle, CheckCircle, Upload } from 'lucide-react';
 import type { ImportStatus } from './types';
+import { Button } from '../Button';
 
 type Tr = Translator;
 
@@ -53,10 +54,10 @@ export const ImportStatusDisplay: React.FC<{
         <div className={`flex items-start space-x-3 ${statusConfig.text}`}>
           <AlertCircle size={20} className="mt-0.5" />
           <div>
-            <p className="mb-1 font-chinese font-medium">
+            <p className="mb-1 font-medium">
               {t('importExportModal.importStatusControls.importFailed')}
             </p>
-            <p className="font-chinese text-sm">{importError}</p>
+            <p className="text-sm">{importError}</p>
           </div>
         </div>
       </div>
@@ -70,7 +71,7 @@ export const ImportStatusDisplay: React.FC<{
         ) : (
           <CheckCircle size={20} />
         )}
-        <span className="font-chinese font-medium">{statusConfig.message}</span>
+        <span className="font-medium">{statusConfig.message}</span>
       </div>
     </div>
   );
@@ -95,14 +96,14 @@ export const ImportButton: React.FC<{
     t('importExportModal.importStatusControls.importData');
   return (
     <div className="text-center">
-      <button
-        type="button"
+      <Button
+        size="lg"
         onClick={onImport}
         disabled={isImportDisabled}
         aria-label={t(
           'importExportModal.importStatusControls.importDataVariant2',
         )}
-        className="gradient-primary mx-auto flex items-center space-x-3 rounded-2xl px-8 py-4 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+        className="mx-auto"
       >
         {isImporting ? (
           <div className="h-5 w-5 animate-spin rounded-full border-b-2 border-white" />
@@ -110,7 +111,7 @@ export const ImportButton: React.FC<{
           <Upload size={20} />
         )}
         <span>{text}</span>
-      </button>
+      </Button>
     </div>
   );
 };

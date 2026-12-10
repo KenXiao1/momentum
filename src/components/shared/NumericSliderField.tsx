@@ -91,10 +91,7 @@ export function NumericSliderField({
   return (
     <div className="w-full">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <label
-          htmlFor={id}
-          className="font-chinese font-medium text-gray-700 dark:text-slate-300"
-        >
+        <label htmlFor={id} className="font-medium text-body">
           {label}
         </label>
         <div className="min-w-0 flex-1">
@@ -127,20 +124,13 @@ export function NumericSliderField({
             onBlur={() => {
               if (numberDraft === '') commitValue(localValue);
             }}
-            className="w-20 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-center font-mono text-gray-900 transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+            className="w-20 rounded-xl border border-line bg-surface-subtle px-3 py-2 text-center font-mono text-ink transition duration-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-hidden"
           />
-          {unit && (
-            <span className="font-chinese text-sm text-gray-500 dark:text-slate-400">
-              {unit}
-            </span>
-          )}
+          {unit && <span className="text-sm text-muted">{unit}</span>}
         </div>
       </div>
       {description && (
-        <p
-          id={`${id}-description`}
-          className="mt-2 font-chinese text-sm text-gray-500 dark:text-slate-400"
-        >
+        <p id={`${id}-description`} className="mt-2 text-sm text-muted">
           {description}
         </p>
       )}

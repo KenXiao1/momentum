@@ -3,6 +3,7 @@ import React from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { IntroIllustrationDeck } from './IntroIllustrationDeck';
 import { getIntroTranslations, type IntroLang } from './introTranslations';
+import { Button } from '../Button';
 
 interface IntroHeroSectionProps {
   lang: IntroLang;
@@ -36,43 +37,33 @@ export const IntroHeroSection: React.FC<IntroHeroSectionProps> = ({
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-6xl leading-[0.9] font-extrabold tracking-tighter text-slate-800 md:text-8xl dark:text-white">
+            <h1 className="text-6xl leading-[0.9] font-extrabold tracking-tighter text-ink md:text-8xl">
               {translations.hero.titleline1}
               <br />
-              <span className="bg-linear-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-purple-400 dark:to-indigo-400">
+              <span className="bg-linear-to-r from-violet-600 via-purple-600 to-primary-600 bg-clip-text text-transparent dark:from-violet-400 dark:via-purple-400 dark:to-primary-400">
                 {translations.hero.titleline2}
               </span>
             </h1>
-            <p className="mx-auto max-w-lg text-lg leading-relaxed font-medium text-slate-600 md:text-xl lg:mx-0 dark:text-slate-300">
+            <p className="mx-auto max-w-lg text-lg leading-relaxed font-medium text-body md:text-xl lg:mx-0">
               {translations.hero.desc}
             </p>
           </div>
 
           <div className="mx-auto flex w-full max-w-xs flex-col items-center justify-center gap-4 pt-8 sm:flex-row lg:mx-0 lg:justify-start">
-            <button
-              onClick={onSignIn}
-              className="flex h-14 w-full items-center justify-center space-x-2 rounded-2xl bg-linear-to-r from-violet-600 to-purple-600 font-semibold text-white shadow-lg shadow-violet-500/25 transition hover:from-violet-700 hover:to-purple-700 hover:shadow-xl hover:shadow-violet-500/30 active:scale-95"
-            >
-              <span className="text-sm font-bold tracking-wide">
-                {translations.nav.signIn}
-              </span>
-              <ArrowRight size={16} />
-            </button>
-            <button
-              onClick={onSignUp}
-              className="flex h-14 w-full items-center justify-center space-x-2 rounded-2xl border border-violet-200 bg-white/80 font-semibold text-slate-800 shadow-md backdrop-blur-sm transition hover:border-violet-300 hover:shadow-lg active:scale-95 dark:border-violet-500/30 dark:bg-slate-800/80 dark:text-white dark:hover:border-violet-500/50"
-            >
-              <span className="text-sm font-bold tracking-wide">
-                {translations.nav.signUp}
-              </span>
-            </button>
+            <Button size="lg" fullWidth onClick={onSignIn}>
+              <span className="font-semibold">{translations.nav.signIn}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+            <Button variant="secondary" size="lg" fullWidth onClick={onSignUp}>
+              <span className="font-semibold">{translations.nav.signUp}</span>
+            </Button>
           </div>
 
           {onUseLocalMode && (
             <button
               type="button"
               onClick={onUseLocalMode}
-              className="rounded-sm text-xs font-medium text-slate-500 transition hover:text-slate-700 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+              className="rounded-sm text-xs font-medium text-muted transition hover:text-body hover:underline"
             >
               {translate(lang, 'intro.localMode')}
             </button>
@@ -88,7 +79,7 @@ export const IntroHeroSection: React.FC<IntroHeroSectionProps> = ({
         type="button"
         onClick={onScrollDown}
         aria-label={translate(lang, 'intro.scrollDown')}
-        className="animate-float focus-ring absolute bottom-12 cursor-pointer rounded-full border-0 bg-transparent p-2"
+        className="focus-ring absolute bottom-12 animate-float cursor-pointer rounded-full border-0 bg-transparent p-2"
       >
         <ChevronDown
           size={28}

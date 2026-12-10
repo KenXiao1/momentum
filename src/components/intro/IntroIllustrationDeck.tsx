@@ -18,11 +18,11 @@ export const IntroIllustrationDeck: React.FC<IntroIllustrationDeckProps> = ({
   return (
     <div className={className}>
       <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-        <div className="pointer-events-none absolute -inset-6 rounded-[48px] bg-linear-to-br from-violet-500/10 via-purple-500/5 to-cyan-500/10 blur-2xl" />
+        <div className="pointer-events-none absolute -inset-6 rounded-4xl bg-linear-to-br from-violet-500/10 via-purple-500/5 to-cyan-500/10 blur-2xl" />
 
         <div className="relative h-[360px] sm:h-[420px] lg:h-[520px]">
           <div className="absolute inset-0 translate-x-[-14px] translate-y-[18px] rotate-[-7deg] opacity-80 motion-reduce:transform-none dark:opacity-60">
-            <div className="h-full overflow-hidden rounded-[32px] border border-black/5 bg-white/70 shadow-[0_20px_60px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-white/10 dark:bg-slate-900/30">
+            <div className="h-full overflow-hidden rounded-4xl border border-black/5 bg-surface/70 shadow-[0_20px_60px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-white/10">
               <img
                 src="/intro/timeline.svg"
                 alt=""
@@ -35,7 +35,7 @@ export const IntroIllustrationDeck: React.FC<IntroIllustrationDeckProps> = ({
           </div>
 
           <div className="absolute inset-0 translate-x-[16px] translate-y-[24px] rotate-[5deg] opacity-90 motion-reduce:transform-none dark:opacity-70">
-            <div className="h-full overflow-hidden rounded-[32px] border border-black/5 bg-white/70 shadow-[0_20px_70px_rgba(0,0,0,0.22)] backdrop-blur-md dark:border-white/10 dark:bg-slate-900/30">
+            <div className="h-full overflow-hidden rounded-4xl border border-black/5 bg-surface/70 shadow-[0_20px_70px_rgba(0,0,0,0.22)] backdrop-blur-md dark:border-white/10">
               <img
                 src="/intro/sacred-seat.svg"
                 alt=""
@@ -48,7 +48,7 @@ export const IntroIllustrationDeck: React.FC<IntroIllustrationDeckProps> = ({
           </div>
 
           <div className="absolute inset-0 translate-y-0 opacity-100 motion-reduce:transform-none">
-            <div className="h-full overflow-hidden rounded-[36px] border border-violet-200/60 bg-white/80 shadow-[0_30px_100px_rgba(124,58,237,0.20)] backdrop-blur-md dark:border-violet-500/20 dark:bg-slate-900/35">
+            <div className="h-full overflow-hidden rounded-4xl border border-violet-200/60 bg-surface/80 shadow-[0_30px_100px_rgba(124,58,237,0.20)] backdrop-blur-md dark:border-violet-500/20">
               <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/50 via-transparent to-violet-200/20 dark:from-white/10 dark:to-violet-500/10" />
               <img
                 src="/intro/integral-model.svg"
@@ -63,7 +63,7 @@ export const IntroIllustrationDeck: React.FC<IntroIllustrationDeckProps> = ({
 
         <div className="mt-6 flex items-start justify-between gap-6 px-1">
           <div className="space-y-1">
-            <div className="text-sm font-extrabold tracking-tight text-slate-800 dark:text-white">
+            <div className="text-sm font-extrabold tracking-tight text-ink">
               {translate(lang, 'intro.illustration.title')}
             </div>
           </div>

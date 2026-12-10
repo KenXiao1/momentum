@@ -62,7 +62,7 @@ export function PetCreationDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="pet-creation-dialog-title"
-        className="mx-4 w-full max-w-sm animate-scale-in rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-800"
+        className="mx-4 w-full max-w-sm animate-scale-in rounded-2xl bg-surface p-6 shadow-xl"
         style={{ overscrollBehavior: 'contain' }}
       >
         {/* Header */}
@@ -70,11 +70,11 @@ export function PetCreationDialog({
           <div className="mb-3 text-5xl">🥒</div>
           <h2
             id="pet-creation-dialog-title"
-            className="text-xl font-bold text-gray-800 dark:text-gray-100"
+            className="text-xl font-bold text-ink"
           >
             {t('pet.petCreationDialog.adoptYourPet')}
           </h2>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-muted">
             {t('pet.petCreationDialog.giveYourNewCompanionAName')}
           </p>
         </div>
@@ -96,7 +96,7 @@ export function PetCreationDialog({
               aria-label={t('pet.petCreationDialog.petNameVariant2')}
               aria-invalid={!!error}
               aria-describedby={error ? 'pet-name-error' : undefined}
-              className={`w-full rounded-xl border-2 px-4 py-3 ${error ? 'border-red-400' : 'border-gray-200 dark:border-gray-600'} bg-gray-50 text-gray-800 placeholder-gray-400 transition-colors focus:border-green-400 focus:outline-hidden dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-green-500`}
+              className={`w-full rounded-xl border-2 px-4 py-3 ${error ? 'border-red-400' : 'border-line'} bg-surface-subtle text-ink placeholder-faint transition-colors focus:border-green-400 focus:outline-hidden dark:focus:border-green-500`}
               maxLength={20}
             />
             {error && (
@@ -111,7 +111,7 @@ export function PetCreationDialog({
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 rounded-xl bg-gray-100 py-3 text-gray-600 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="flex-1 rounded-xl bg-surface-subtle py-3 text-body transition-colors hover:bg-surface-strong"
             >
               {t('pet.petCreationDialog.maybeLater')}
             </button>
@@ -125,7 +125,7 @@ export function PetCreationDialog({
         </form>
 
         {/* Info */}
-        <p className="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">
+        <p className="mt-4 text-center text-xs text-faint">
           {t('pet.petCreationDialog.completeTasksToFeedYourPetAndHelpIt')}
         </p>
       </div>

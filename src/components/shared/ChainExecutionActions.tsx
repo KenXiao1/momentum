@@ -1,5 +1,6 @@
 import { AlertTriangle, Bell, Check, Clock, Play } from 'lucide-react';
 import { formatDuration } from '../../domain/scheduling';
+import { Button } from '../Button';
 
 interface ScheduledActionState {
   signal: string;
@@ -48,7 +49,7 @@ export function ChainExecutionActions({
           <div className="mb-3 flex items-center justify-between">
             <div className="mr-2 flex min-w-0 flex-1 items-center space-x-2 text-blue-600">
               <Bell size={14} className="shrink-0" aria-hidden="true" />
-              <span className="truncate font-chinese text-sm font-medium">
+              <span className="truncate text-sm font-medium">
                 {signalPrefix}
                 {scheduled.signal}
               </span>
@@ -58,7 +59,7 @@ export function ChainExecutionActions({
             </div>
           </div>
           {scheduled.completionTrigger && completionPrefix && (
-            <div className="mb-3 truncate font-chinese text-xs text-blue-600 dark:text-blue-400">
+            <div className="mb-3 truncate text-xs text-blue-600 dark:text-blue-400">
               {completionPrefix}
               {scheduled.completionTrigger}
             </div>
@@ -71,7 +72,7 @@ export function ChainExecutionActions({
               className="flex flex-1 items-center justify-center space-x-2 rounded-xl border border-green-200/50 bg-green-500/10 px-3 py-3 text-sm text-green-600 transition-colors duration-200 hover:bg-green-500/20 dark:border-green-400/30 dark:bg-green-500/20 dark:text-green-400 dark:hover:bg-green-500/30"
             >
               <Check size={14} aria-hidden="true" />
-              <span className="font-chinese font-medium">{completeLabel}</span>
+              <span className="font-medium">{completeLabel}</span>
             </button>
             <button
               type="button"
@@ -80,30 +81,26 @@ export function ChainExecutionActions({
               className="flex flex-1 items-center justify-center space-x-2 rounded-xl border border-red-200/50 bg-red-500/10 px-3 py-3 text-sm text-red-600 transition-colors duration-200 hover:bg-red-500/20 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-400 dark:hover:bg-red-500/30"
             >
               <AlertTriangle size={14} aria-hidden="true" />
-              <span className="font-chinese font-medium">{interruptLabel}</span>
+              <span className="font-medium">{interruptLabel}</span>
             </button>
           </div>
         </div>
       )}
 
       <div className="flex space-x-3">
-        <button
-          type="button"
-          onClick={stopCardClick(onStart)}
-          className="gradient-primary focus-ring flex flex-1 items-center justify-center space-x-2 rounded-2xl px-4 py-3 font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-xl"
-        >
+        <Button onClick={stopCardClick(onStart)} className="flex-1">
           <Play size={16} aria-hidden="true" />
-          <span className="font-chinese font-semibold">{startLabel}</span>
-        </button>
+          <span className="font-semibold">{startLabel}</span>
+        </Button>
         {!scheduled && (
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={stopCardClick(onSchedule)}
-            className="gradient-dark focus-ring flex flex-1 items-center justify-center space-x-2 rounded-2xl px-4 py-3 font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-xl"
+            className="flex-1"
           >
             <Clock size={16} aria-hidden="true" />
-            <span className="font-chinese font-semibold">{scheduleLabel}</span>
-          </button>
+            <span className="font-semibold">{scheduleLabel}</span>
+          </Button>
         )}
       </div>
     </>

@@ -76,10 +76,10 @@ export function RSIPPolicyLibrary({
   if (sortedEntries.length === 0) {
     return (
       <div className="bento-card">
-        <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-slate-100">
+        <h2 className="mb-2 text-xl font-bold text-ink">
           {t('rsip.rsipPolicyLibrary.policyLibrary')}
         </h2>
-        <p className="text-sm text-gray-600 dark:text-slate-300">
+        <p className="text-sm text-body">
           {t(
             'rsip.rsipPolicyLibrary.noArchivedPoliciesYetRemovedNodesWillBeStored',
           )}
@@ -91,10 +91,10 @@ export function RSIPPolicyLibrary({
   return (
     <div className="space-y-4">
       <div className="bento-card">
-        <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-slate-100">
+        <h2 className="mb-2 text-xl font-bold text-ink">
           {t('rsip.rsipPolicyLibrary.policyLibrary')}
         </h2>
-        <p className="text-sm text-gray-600 dark:text-slate-300">
+        <p className="text-sm text-body">
           {t(
             'rsip.rsipPolicyLibrary.archivedEntriesPreserveInternalizationProgressAndCanBeRestored',
           )}
@@ -122,32 +122,26 @@ export function RSIPPolicyLibrary({
           return (
             <div
               key={entry.id}
-              className="rounded-2xl border border-gray-200 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/60"
+              className="rounded-2xl border border-line bg-surface/80 p-4"
             >
               <div className="mb-2 flex items-center gap-2">
                 <span className="text-lg">{entry.emoji || '🧭'}</span>
-                <h3 className="font-semibold text-gray-900 dark:text-slate-100">
-                  {entry.title}
-                </h3>
+                <h3 className="font-semibold text-ink">{entry.title}</h3>
               </div>
 
-              <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">
-                {entry.rule}
-              </p>
+              <p className="mb-3 text-sm text-body">{entry.rule}</p>
 
-              <div className="mb-2 h-2 w-full rounded-full bg-gray-200 dark:bg-slate-700">
+              <div className="mb-2 h-2 w-full rounded-full bg-surface-strong">
                 <div
                   className="h-2 rounded-full bg-emerald-500 transition-all"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="mb-3 text-xs text-gray-600 dark:text-slate-400">
-                {statusText}
-              </p>
+              <p className="mb-3 text-xs text-muted">{statusText}</p>
 
               <label
                 htmlFor={`${selectIdPrefix}-${entry.id}`}
-                className="mb-1 block text-xs text-gray-600 dark:text-slate-400"
+                className="mb-1 block text-xs text-muted"
               >
                 {t('rsip.rsipPolicyLibrary.restoreTo')}
               </label>
@@ -161,7 +155,7 @@ export function RSIPPolicyLibrary({
                       [entry.id]: event.target.value,
                     }))
                   }
-                  className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                  className="min-w-0 flex-1 rounded-xl border border-line bg-surface-subtle px-3 py-2 text-sm dark:text-slate-100"
                 >
                   {originalParent && (
                     <option value={originalParent.id}>
@@ -193,7 +187,7 @@ export function RSIPPolicyLibrary({
                 </button>
               </div>
               {goneParentTitle && (
-                <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   {t('rsip.rsipPolicyLibrary.originalParentGone', {
                     title: goneParentTitle,
                   })}

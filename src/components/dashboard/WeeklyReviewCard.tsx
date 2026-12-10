@@ -90,14 +90,14 @@ export function WeeklyReviewCard({
     >
       <h2
         id="weekly-review-title"
-        className="mb-6 flex items-center space-x-3 font-chinese text-xl font-bold text-[#161615] dark:text-slate-100"
+        className="mb-6 flex items-center space-x-3 text-xl font-bold text-[#161615] dark:text-slate-100"
       >
         <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500/10">
           <CalendarRange className="text-violet-500" size={20} />
         </span>
         <span>
           <span className="block">{t('weeklyReview.title')}</span>
-          <span className="block font-mono text-xs font-normal tracking-wide text-gray-500 dark:text-slate-400">
+          <span className="block font-mono text-xs font-normal tracking-wide text-muted">
             {t('weeklyReview.range', {
               start: shortDate(review.days[0].date),
               end: shortDate(review.days[6].date),
@@ -108,17 +108,10 @@ export function WeeklyReviewCard({
 
       <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map((tile) => (
-          <div
-            key={tile.label}
-            className="rounded-2xl bg-gray-50 p-3 dark:bg-slate-700/60"
-          >
-            <dt className="text-xs text-gray-500 dark:text-slate-400">
-              {tile.label}
-            </dt>
-            <dd className="mt-1 text-xl font-bold text-gray-900 dark:text-slate-100">
-              {tile.value}
-            </dd>
-            <dd className="text-xs text-gray-500 dark:text-slate-400">
+          <div key={tile.label} className="rounded-2xl bg-surface-subtle p-3">
+            <dt className="text-xs text-muted">{tile.label}</dt>
+            <dd className="mt-1 text-xl font-bold text-ink">{tile.value}</dd>
+            <dd className="text-xs text-muted">
               {t('weeklyReview.lastWeek', { value: tile.last })}
             </dd>
           </div>
@@ -148,7 +141,7 @@ export function WeeklyReviewCard({
         </div>
         {review.topChains.length > 0 && (
           <div>
-            <h3 className="mb-2 text-sm font-medium text-gray-700 dark:text-slate-300">
+            <h3 className="mb-2 text-sm font-medium text-body">
               {t('weeklyReview.topChains')}
             </h3>
             <ol className="space-y-2">
@@ -157,10 +150,10 @@ export function WeeklyReviewCard({
                   key={chain.chainId}
                   className="flex items-baseline justify-between gap-3 text-sm"
                 >
-                  <span className="truncate text-gray-900 dark:text-slate-100">
+                  <span className="truncate text-ink">
                     {chain.name ?? t('weeklyReview.deletedChain')}
                   </span>
-                  <span className="shrink-0 text-xs text-gray-500 dark:text-slate-400">
+                  <span className="shrink-0 text-xs text-muted">
                     {t('weeklyReview.chainLine', {
                       completions: chain.completions,
                       focus: duration(chain.focusMinutes),

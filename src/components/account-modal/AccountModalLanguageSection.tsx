@@ -12,12 +12,12 @@ export function AccountModalLanguageSection({
   t,
 }: AccountModalLanguageSectionProps) {
   return (
-    <div className="space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-700">
+    <div className="space-y-3 rounded-2xl border border-line bg-surface-subtle p-4">
       <div>
-        <h3 className="font-chinese text-base font-medium text-gray-900 dark:text-slate-100">
+        <h3 className="text-base font-medium text-ink">
           {t('settings.language.title')}
         </h3>
-        <p className="font-chinese text-xs text-gray-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           {t('settings.language.description')}
         </p>
       </div>
@@ -32,7 +32,7 @@ export function AccountModalLanguageSection({
           className={`flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition duration-200 ${
             language === 'en'
               ? 'border-primary-500 bg-primary-500/10 text-primary-600 dark:text-primary-400'
-              : 'border-gray-200 bg-white/80 text-gray-700 hover:bg-white dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800'
+              : 'border-line bg-surface/80 text-body hover:bg-field'
           }`}
           aria-checked={language === 'en'}
           role="radio"
@@ -45,7 +45,7 @@ export function AccountModalLanguageSection({
           className={`flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition duration-200 ${
             language === 'zh'
               ? 'border-primary-500 bg-primary-500/10 text-primary-600 dark:text-primary-400'
-              : 'border-gray-200 bg-white/80 text-gray-700 hover:bg-white dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800'
+              : 'border-line bg-surface/80 text-body hover:bg-field'
           }`}
           aria-checked={language === 'zh'}
           role="radio"

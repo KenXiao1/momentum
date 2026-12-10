@@ -12,18 +12,15 @@ export function AccountModalHeader({
   onClose,
 }: AccountModalHeaderProps) {
   return (
-    <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-slate-700">
-      <h2
-        id="account-modal-title"
-        className="font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100"
-      >
+    <div className="flex items-center justify-between border-b border-line p-6">
+      <h2 id="account-modal-title" className="text-2xl font-bold text-ink">
         {title}
       </h2>
       <button
         type="button"
         onClick={onClose}
         aria-label={closeLabel}
-        className="focus-ring rounded-sm text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-slate-300"
+        className="focus-ring rounded-sm text-gray-400 transition-colors hover:text-body"
       >
         <X size={24} />
       </button>

@@ -97,7 +97,7 @@ const BettingModalViewComponent: React.FC<BettingModalViewProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="betting-modal-title"
-        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800"
+        className="w-full max-w-md rounded-2xl border border-line bg-surface shadow-2xl"
       >
         <BettingHeader t={t} onClose={onClose} />
 

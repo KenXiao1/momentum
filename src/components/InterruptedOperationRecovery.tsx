@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useI18n } from '../i18n';
 import { toError } from '../utils/errorMessage';
 import { logger } from '../utils/logger';
+import { Button } from './Button';
 
 interface InterruptedOperationRecoveryProps {
   /** Saves a backup of this device's data; resolves `false` if cancelled. */
@@ -67,26 +68,21 @@ export function InterruptedOperationRecovery({
   return (
     <div className="bg-background flex min-h-screen items-center justify-center px-4">
       <div role="alert" className="max-w-md text-center">
-        <h2 className="mb-2 font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+        <h2 className="mb-2 text-2xl font-bold text-ink">
           {t('interruptedOperation.title')}
         </h2>
-        <p className="mb-6 text-sm text-gray-600 dark:text-slate-400">
+        <p className="mb-6 text-sm text-muted">
           {t('interruptedOperation.description')}
         </p>
         <div className="flex flex-col items-center gap-3">
-          <button
-            type="button"
-            onClick={exportBackup}
-            disabled={busy}
-            className="focus-ring gradient-primary rounded-xl px-5 py-2 font-medium text-white shadow-lg disabled:opacity-60"
-          >
+          <Button onClick={exportBackup} disabled={busy}>
             {t('interruptedOperation.export')}
-          </button>
+          </Button>
           <button
             type="button"
             onClick={continueWithCurrentData}
             disabled={busy}
-            className="focus-ring rounded-xl border border-gray-300 px-5 py-2 text-sm font-medium text-gray-700 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200"
+            className="focus-ring rounded-xl border border-line-strong px-5 py-2 text-sm font-medium text-body disabled:opacity-60"
           >
             {t('interruptedOperation.continue')}
           </button>

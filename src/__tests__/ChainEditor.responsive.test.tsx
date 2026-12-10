@@ -123,6 +123,29 @@ describe('ChainEditor form behavior and accessibility', () => {
     expect(screen.getByRole('button', { name: /取消/i })).toBeEnabled();
   });
 
+  it('gives every setting control the name shown above it', () => {
+    renderWithI18n(<ChainEditor {...mockProps} />);
+
+    expect(
+      screen.getByRole('combobox', { name: '神圣座位' }),
+    ).toHaveAccessibleDescription();
+    expect(
+      screen.getByRole('combobox', { name: '任务时长' }),
+    ).toHaveAccessibleDescription();
+    expect(
+      screen.getByRole('combobox', { name: '预约信号' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('combobox', { name: '预约时长' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: '预约完成条件' })).toHaveValue(
+      '开始主任务',
+    );
+    expect(screen.getByRole('textbox', { name: '任务描述' })).toHaveValue(
+      '这是一个测试链条的描述',
+    );
+  });
+
   it('submits edited form values through onSave', async () => {
     const user = userEvent.setup();
     renderWithI18n(<ChainEditor {...mockProps} />);

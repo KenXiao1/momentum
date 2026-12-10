@@ -22,6 +22,7 @@ import {
   RSIPView,
   TaskGroupEditor,
 } from './lazyViews';
+import { Button } from '../../components/Button';
 
 export function AppShellView({
   app,
@@ -67,10 +68,10 @@ export function AppShellView({
             <div className="gradient-primary mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-3xl shadow-xl">
               <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
             </div>
-            <h2 className="mb-2 font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+            <h2 className="mb-2 text-2xl font-bold text-ink">
               {t('app.appShell.appShellView.initializing')}
             </h2>
-            <p className="font-mono text-sm text-gray-600 dark:text-slate-400">
+            <p className="font-mono text-sm text-muted">
               {t('app.appShell.appShellView.initializingApplication')}
             </p>
           </div>
@@ -91,20 +92,15 @@ export function AppShellView({
       return (
         <div className="bg-background flex min-h-screen items-center justify-center px-4">
           <div role="alert" className="max-w-md text-center">
-            <h2 className="mb-2 font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+            <h2 className="mb-2 text-2xl font-bold text-ink">
               {t('app.appShell.appShellView.loadFailedTitle')}
             </h2>
-            <p className="mb-6 text-sm text-gray-600 dark:text-slate-400">
+            <p className="mb-6 text-sm text-muted">
               {t('app.appShell.appShellView.loadFailedDescription')}
             </p>
-            <button
-              type="button"
-              onClick={app.onRetryDataLoad}
-              disabled={app.isLoadingData}
-              className="focus-ring gradient-primary rounded-xl px-5 py-2 font-medium text-white shadow-lg disabled:opacity-60"
-            >
+            <Button onClick={app.onRetryDataLoad} disabled={app.isLoadingData}>
               {t('app.appShell.appShellView.retryLoad')}
-            </button>
+            </Button>
           </div>
         </div>
       );
@@ -287,7 +283,7 @@ export function AppShellView({
         <a
           href="#main"
           onClick={() => document.getElementById('main')?.focus()}
-          className="focus-ring sr-only z-200 rounded-xl bg-white/95 px-4 py-2 text-sm font-medium text-gray-900 shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 dark:bg-slate-900/90 dark:text-slate-100"
+          className="focus-ring sr-only z-200 rounded-xl bg-surface/95 px-4 py-2 text-sm font-medium text-ink shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           {t('app.appShell.appShellView.skipToMainContent')}
         </a>
@@ -311,6 +307,7 @@ export function AppShellView({
                 mood={pet.mood}
                 isLoading={pet.isLoading}
                 hasPet={pet.hasPet}
+                hasCompletedTask={dashboard.completionHistory.length > 0}
                 onCreatePet={pet.createPet}
                 onFeedPet={pet.feedPet}
                 onUpdatePosition={pet.updatePosition}

@@ -71,7 +71,7 @@ export const ImportExportModalView: React.FC<ImportExportModalViewProps> = ({
     <DialogShell
       titleId="import-export-modal-title"
       onClose={onClose}
-      className="w-full max-w-2xl animate-scale-in overflow-y-auto rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl sm:p-6 dark:border-slate-600 dark:bg-slate-800"
+      className="w-full max-w-2xl animate-scale-in overflow-y-auto rounded-3xl border border-line bg-surface p-5 shadow-2xl sm:p-6"
     >
       <ModalHeader onClose={onClose} t={t} />
       <TabNavigation activeTab={activeTab} onTabChange={onTabChange} t={t} />
@@ -118,7 +118,7 @@ const ModalHeader: React.FC<{
       <div>
         <h2
           id="import-export-modal-title"
-          className="font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100"
+          className="text-2xl font-bold text-ink"
         >
           {t('importExportModalView.dataManagement')}
         </h2>
@@ -131,7 +131,7 @@ const ModalHeader: React.FC<{
       type="button"
       onClick={onClose}
       aria-label={t('accountModal.close')}
-      className="rounded-xl p-2 text-gray-400 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+      className="rounded-xl p-2 text-gray-400 transition-colors duration-200 hover:bg-surface-subtle hover:text-body"
     >
       <X size={20} />
     </button>
@@ -149,14 +149,14 @@ const TabNavigation: React.FC<TabNavigationProps> = ({
   onTabChange,
   t,
 }) => (
-  <div className="mb-8 flex rounded-2xl bg-gray-100 p-1 dark:bg-slate-700">
+  <div className="mb-8 flex rounded-2xl bg-surface-subtle p-1">
     <button
       type="button"
       onClick={() => onTabChange('export')}
-      className={`flex flex-1 items-center justify-center space-x-2 rounded-xl px-4 py-3 font-chinese font-medium transition duration-300 ${
+      className={`flex flex-1 items-center justify-center space-x-2 rounded-xl px-4 py-3 font-medium transition duration-300 ${
         activeTab === 'export'
-          ? 'bg-white text-gray-900 shadow-xs dark:bg-slate-600 dark:text-slate-100'
-          : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'
+          ? 'bg-field text-ink shadow-xs'
+          : 'text-muted hover:text-gray-900 dark:hover:text-slate-200'
       }`}
     >
       <Download size={16} />
@@ -165,10 +165,10 @@ const TabNavigation: React.FC<TabNavigationProps> = ({
     <button
       type="button"
       onClick={() => onTabChange('import')}
-      className={`flex flex-1 items-center justify-center space-x-2 rounded-xl px-4 py-3 font-chinese font-medium transition duration-300 ${
+      className={`flex flex-1 items-center justify-center space-x-2 rounded-xl px-4 py-3 font-medium transition duration-300 ${
         activeTab === 'import'
-          ? 'bg-white text-gray-900 shadow-xs dark:bg-slate-600 dark:text-slate-100'
-          : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'
+          ? 'bg-field text-ink shadow-xs'
+          : 'text-muted hover:text-gray-900 dark:hover:text-slate-200'
       }`}
     >
       <Upload size={16} />
@@ -242,7 +242,7 @@ const SystemFilePickerButton: React.FC<{
   <button
     type="button"
     onClick={onOpenFile}
-    className="rounded-xl border border-gray-200 px-4 py-2 font-chinese text-sm text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+    className="rounded-xl border border-line px-4 py-2 text-sm text-body transition-colors hover:bg-surface-subtle"
   >
     {t('importExportModalView.useSystemFilePicker')}
   </button>

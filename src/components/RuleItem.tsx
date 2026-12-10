@@ -79,7 +79,7 @@ const RuleItem: React.FC<RuleItemProps> = memo(
 
     return (
       <div
-        className={`rounded-2xl bg-gray-50 p-4 transition-colors hover:bg-gray-100 dark:bg-gray-700/50 dark:hover:bg-gray-700 ${isSelectable ? 'focus-ring cursor-pointer' : ''}`}
+        className={`rounded-2xl bg-surface-subtle p-4 transition-colors hover:bg-surface-subtle ${isSelectable ? 'focus-ring cursor-pointer' : ''}`}
         role={isSelectable ? 'button' : undefined}
         tabIndex={isSelectable ? 0 : undefined}
         onClick={isSelectable ? handleSelect : undefined}
@@ -97,7 +97,7 @@ const RuleItem: React.FC<RuleItemProps> = memo(
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="mb-2 flex items-center space-x-3">
-              <h3 className="flex items-center space-x-2 text-lg font-medium text-gray-900 dark:text-white">
+              <h3 className="flex items-center space-x-2 text-lg font-medium text-ink">
                 <span>{rule.name}</span>
                 {isOptimistic && (
                   <Loader2
@@ -114,12 +114,10 @@ const RuleItem: React.FC<RuleItemProps> = memo(
             </div>
 
             {rule.description && (
-              <p className="mb-3 text-gray-600 dark:text-gray-400">
-                {rule.description}
-              </p>
+              <p className="mb-3 text-muted">{rule.description}</p>
             )}
 
-            <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex items-center space-x-6 text-sm text-muted">
               <div className="flex items-center space-x-1">
                 <BarChart3 size={14} />
                 <span>{usageText}</span>
@@ -139,7 +137,7 @@ const RuleItem: React.FC<RuleItemProps> = memo(
                 e.stopPropagation();
                 onEdit(rule);
               }}
-              className="touch-target rounded-xl bg-white p-2 text-gray-600 transition-colors hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-300 dark:hover:bg-gray-500"
+              className="touch-target rounded-xl bg-field p-2 text-body transition-colors hover:bg-gray-50 dark:hover:bg-gray-500"
             >
               <Edit2 size={16} />
             </button>
@@ -150,7 +148,7 @@ const RuleItem: React.FC<RuleItemProps> = memo(
                 e.stopPropagation();
                 onDelete(rule);
               }}
-              className="touch-target rounded-xl bg-white p-2 text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600 dark:bg-gray-600 dark:text-gray-300 dark:hover:bg-red-500/20 dark:hover:text-red-400"
+              className="touch-target rounded-xl bg-field p-2 text-body transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/20 dark:hover:text-red-400"
             >
               <Trash2 size={16} />
             </button>

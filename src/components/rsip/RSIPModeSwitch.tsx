@@ -35,11 +35,11 @@ export function RSIPModeSwitch({
     }
     return option === 'strict'
       ? 'bg-linear-to-r from-purple-500 to-violet-500 text-white'
-      : 'bg-white text-gray-900 shadow-xs dark:bg-white/20 dark:text-white';
+      : 'bg-white text-ink shadow-xs dark:bg-white/20';
   };
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-gray-100 p-4 dark:border-white/10 dark:bg-white/5">
+    <div className="rounded-2xl border border-gray-200 bg-surface-subtle p-4 dark:border-white/10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span
           id="rsip-mode-label"
@@ -67,7 +67,7 @@ export function RSIPModeSwitch({
           ))}
         </div>
       </div>
-      <p className="mt-2 font-chinese text-sm text-gray-600 dark:text-white/60">
+      <p className="mt-2 text-sm text-gray-600 dark:text-white/60">
         {mode === 'strict'
           ? t('rsip.rsipModeSwitch.strictExplain')
           : t('rsip.rsipModeSwitch.freeExplain')}

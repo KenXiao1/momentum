@@ -75,7 +75,7 @@ function createControllerMock(
     showCreationDialog: false,
     setShowCreationDialog: vi.fn(),
     dismissedCreationDialog: true,
-    setDismissedCreationDialog: vi.fn(),
+    dismissCreationDialog: vi.fn(),
     isFeeding: false,
     widgetRef: createRef<HTMLDivElement>(),
     hasDraggedRef: { current: false },
@@ -98,6 +98,7 @@ function renderWidget(
     mood: 'happy' as PetMood,
     isLoading: false,
     hasPet: false,
+    hasCompletedTask: true,
     onCreatePet: vi.fn(async () => createPetState({ name: 'Nova' })),
     onFeedPet: vi.fn(async () => null),
     onUpdatePosition: vi.fn(async () => undefined),
@@ -147,6 +148,43 @@ describe('PetWidget', () => {
     expect(setShowCreationDialog).toHaveBeenCalledWith(true);
   });
 
+  it('offers adoption as a button, not a dialog, before the first completed task', () => {
+    vi.mocked(usePetWidgetController).mockReturnValue(
+      createControllerMock({
+        dismissedCreationDialog: false,
+        showCreationDialog: false,
+      }),
+    );
+
+    renderWidget({ pet: null, hasPet: false, hasCompletedTask: false });
+
+    expect(
+      screen.getByRole('button', { name: /Adopt a pet/i }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('create-pet')).not.toBeInTheDocument();
+  });
+
+  it('dismisses the creation dialog through the controller', async () => {
+    const user = userEvent.setup();
+    const dismissCreationDialog = vi.fn();
+    vi.mocked(usePetWidgetController).mockReturnValue(
+      createControllerMock({
+        dismissedCreationDialog: false,
+        showCreationDialog: true,
+        dismissCreationDialog,
+      }),
+    );
+
+    renderWidget({ pet: null, hasPet: false });
+
+    expect(
+      screen.queryByRole('button', { name: /Adopt a pet/i }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'cancel-create' }));
+
+    expect(dismissCreationDialog).toHaveBeenCalledTimes(1);
+  });
+
   it('should call expand and feed/minimize handlers for minimized and expanded pet states', async () => {
     const user = userEvent.setup();
     const handleExpand = vi.fn();
@@ -170,6 +208,7 @@ describe('PetWidget', () => {
           mood="happy"
           isLoading={false}
           hasPet
+          hasCompletedTask
           onCreatePet={vi.fn(async () => pet)}
           onFeedPet={vi.fn(async () => null)}
           onUpdatePosition={vi.fn(async () => undefined)}
@@ -201,6 +240,7 @@ describe('PetWidget', () => {
           mood="happy"
           isLoading={false}
           hasPet
+          hasCompletedTask
           onCreatePet={vi.fn(async () => expandedPet)}
           onFeedPet={vi.fn(async () => null)}
           onUpdatePosition={vi.fn(async () => undefined)}

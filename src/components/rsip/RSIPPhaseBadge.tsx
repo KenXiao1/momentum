@@ -8,7 +8,7 @@ interface RSIPPhaseBadgeProps {
 }
 
 const PHASE_CLASS: Record<RSIPStabilityPhase, string> = {
-  E0: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-gray-500/20 dark:text-gray-200 dark:border-gray-500/30',
+  E0: 'bg-slate-100 text-body border-slate-200 dark:bg-gray-500/20 dark:border-gray-500/30',
   E1: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/20 dark:text-blue-200 dark:border-blue-500/30',
   E2: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/30',
 };

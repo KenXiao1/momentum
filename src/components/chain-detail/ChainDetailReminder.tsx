@@ -17,22 +17,20 @@ export function ChainDetailReminder({
 
   return (
     <div className="bento-card animate-scale-in">
-      <h3 className="mb-6 flex items-center space-x-3 font-chinese text-xl font-bold text-[#161615] dark:text-slate-100">
+      <h3 className="mb-6 flex items-center space-x-3 text-xl font-bold text-[#161615] dark:text-slate-100">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500/10">
           <BellRing className="text-violet-500" size={20} />
         </div>
         <div>
           <span>{t('dailyReminder.title')}</span>
-          <p className="font-mono text-xs tracking-wide text-gray-500 dark:text-slate-400">
+          <p className="font-mono text-xs tracking-wide text-muted">
             {t('dailyReminder.subtitle')}
           </p>
         </div>
       </h3>
 
       <div className="flex items-center justify-between gap-4">
-        <span className="text-sm text-gray-700 dark:text-slate-300">
-          {t('dailyReminder.toggle')}
-        </span>
+        <span className="text-sm text-body">{t('dailyReminder.toggle')}</span>
         <Switch
           checked={enabled}
           onCheckedChange={(next) =>
@@ -43,7 +41,7 @@ export function ChainDetailReminder({
       </div>
 
       {enabled && (
-        <label className="mt-4 flex items-center justify-between gap-4 text-sm text-gray-700 dark:text-slate-300">
+        <label className="mt-4 flex items-center justify-between gap-4 text-sm text-body">
           <span>{t('dailyReminder.time')}</span>
           <input
             type="time"
@@ -51,7 +49,7 @@ export function ChainDetailReminder({
             onChange={(event) => {
               if (event.target.value) reminder.onChange(event.target.value);
             }}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            className="rounded-xl border border-line bg-surface px-3 py-1.5 text-ink"
           />
         </label>
       )}
@@ -65,9 +63,7 @@ export function ChainDetailReminder({
         </p>
       )}
       {enabled && reminder.support === 'web' && (
-        <p className="mt-2 text-xs text-gray-500 dark:text-slate-400">
-          {t('dailyReminder.webHint')}
-        </p>
+        <p className="mt-2 text-xs text-muted">{t('dailyReminder.webHint')}</p>
       )}
     </div>
   );

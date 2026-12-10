@@ -25,21 +25,19 @@ export function ChainDetailStreak({
 
   return (
     <div className="bento-card animate-scale-in">
-      <h3 className="mb-6 flex items-center space-x-3 font-chinese text-xl font-bold text-[#161615] dark:text-slate-100">
+      <h3 className="mb-6 flex items-center space-x-3 text-xl font-bold text-[#161615] dark:text-slate-100">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500/10">
           <TrendingUp className="text-violet-500" size={20} />
         </div>
         <div>
           <span>{t('chainDetail.streak.title')}</span>
-          <p className="font-mono text-xs tracking-wide text-gray-500 dark:text-slate-400">
+          <p className="font-mono text-xs tracking-wide text-muted">
             {t('chainDetail.streak.subtitle', { count: points.length })}
           </p>
         </div>
       </h3>
       {points.length === 0 ? (
-        <p className="text-sm text-gray-500 dark:text-slate-400">
-          {t('chainDetail.hours.empty')}
-        </p>
+        <p className="text-sm text-muted">{t('chainDetail.hours.empty')}</p>
       ) : (
         <StepLineChart
           label={t('chainDetail.streak.title')}

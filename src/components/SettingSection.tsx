@@ -14,6 +14,8 @@ interface SettingSectionProps {
   collapsible?: boolean;
   defaultExpanded?: boolean;
   description?: string;
+  /** Id for the title, so a control in the section can use it as its label. */
+  titleId?: string;
 }
 
 export const SettingSection: React.FC<SettingSectionProps> = ({
@@ -24,6 +26,7 @@ export const SettingSection: React.FC<SettingSectionProps> = ({
   collapsible = false,
   defaultExpanded = true,
   description,
+  titleId,
 }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 
@@ -33,13 +36,11 @@ export const SettingSection: React.FC<SettingSectionProps> = ({
         {icon}
       </div>
       <div className="flex-1">
-        <h3 className="font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100">
+        <h3 id={titleId} className="text-2xl font-bold text-ink">
           {title}
         </h3>
         {description && (
-          <p className="mt-1 font-chinese text-sm text-gray-600 dark:text-slate-400">
-            {description}
-          </p>
+          <p className="mt-1 text-sm text-muted">{description}</p>
         )}
       </div>
     </>
@@ -57,7 +58,7 @@ export const SettingSection: React.FC<SettingSectionProps> = ({
           >
             {headerContent}
             <span
-              className="rounded-lg p-2 transition-colors group-hover:bg-gray-100 dark:group-hover:bg-slate-700"
+              className="rounded-lg p-2 transition-colors group-hover:bg-surface-subtle"
               aria-hidden="true"
             >
               {isExpanded ? (

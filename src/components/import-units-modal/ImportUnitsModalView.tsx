@@ -29,7 +29,7 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
       titleId="import-units-title"
       descriptionId="import-units-description"
       onClose={props.onClose}
-      className="w-full max-w-4xl animate-scale-in overflow-y-auto rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-slate-600 dark:bg-slate-800"
+      className="w-full max-w-4xl animate-scale-in overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl"
     >
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center space-x-3">
@@ -37,10 +37,7 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
             <Import className="text-blue-500" size={24} aria-hidden="true" />
           </div>
           <div>
-            <h2
-              id="import-units-title"
-              className="font-chinese text-2xl font-bold text-gray-900 dark:text-slate-100"
-            >
+            <h2 id="import-units-title" className="text-2xl font-bold text-ink">
               {t('importUnitsModal.importUnitsModalView.importUnits')}
             </h2>
             <p
@@ -57,13 +54,13 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
           type="button"
           onClick={props.onClose}
           aria-label={t('accountModal.close')}
-          className="focus-ring rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+          className="focus-ring rounded-lg p-2 text-gray-400 transition-colors hover:bg-surface-subtle hover:text-body"
         >
           <X size={20} aria-hidden="true" />
         </button>
       </div>
       <fieldset className="mb-6">
-        <legend className="mb-4 font-chinese text-lg font-bold text-gray-900 dark:text-slate-100">
+        <legend className="mb-4 text-lg font-bold text-ink">
           {t('importUnitsModal.importUnitsModalView.importMode')}
         </legend>
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
@@ -108,21 +105,21 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
           placeholder={t(
             'importUnitsModal.importUnitsModalView.searchUnitsVariant2',
           )}
-          className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3 pr-4 pl-12 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder-slate-400"
+          className="w-full rounded-2xl border border-line bg-surface-subtle py-3 pr-4 pl-12 text-ink placeholder-faint transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
         />
       </div>
       <div className="mb-8 max-h-96 space-y-4 overflow-y-auto">
         {props.units.length === 0 ? (
-          <div className="py-12 text-center text-gray-500 dark:text-slate-400">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-gray-100 dark:bg-slate-700">
+          <div className="py-12 text-center text-muted">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-surface-subtle">
               <Import size={24} className="text-gray-400" aria-hidden="true" />
             </div>
-            <p className="font-chinese text-lg">
+            <p className="text-lg">
               {t(
                 'importUnitsModal.importUnitsModalView.noImportableUnitsFound',
               )}
             </p>
-            <p className="mt-2 font-mono text-sm text-gray-400 dark:text-slate-500">
+            <p className="mt-2 font-mono text-sm text-faint">
               {props.searchTerm
                 ? t(
                     'importUnitsModal.importUnitsModalView.tryAdjustingYourSearch',
@@ -146,14 +143,12 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
         )}
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="font-chinese text-sm text-gray-600 dark:text-slate-400">
-          {props.selectionSummary}
-        </div>
+        <div className="text-sm text-muted">{props.selectionSummary}</div>
         <div className="flex space-x-3">
           <button
             type="button"
             onClick={props.onClose}
-            className="focus-ring rounded-2xl bg-gray-100 px-6 py-3 font-chinese font-medium text-gray-700 transition duration-300 hover:scale-105 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+            className="focus-ring rounded-2xl bg-surface-subtle px-6 py-3 font-medium text-body transition duration-300 hover:scale-105 hover:bg-surface-strong"
           >
             {t('bettingModal.bettingFormSections.cancel')}
           </button>
@@ -161,7 +156,7 @@ export function ImportUnitsModalView(props: ImportUnitsModalViewProps) {
             type="button"
             onClick={props.onSubmit}
             disabled={props.selectedUnits.size === 0}
-            className="focus-ring rounded-2xl bg-blue-500 px-6 py-3 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-blue-600 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:hover:scale-100"
+            className="focus-ring rounded-2xl bg-blue-500 px-6 py-3 font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:bg-blue-600 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:hover:scale-100"
           >
             {t('importUnitsModal.importUnitsModalView.import')}{' '}
             {props.selectedUnits.size > 0 && `(${props.selectedUnits.size})`}

@@ -38,13 +38,13 @@ export function ImportUnitOption({
       className={`w-full cursor-pointer rounded-2xl border-2 p-4 text-left transition duration-300 ${
         selected
           ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-          : 'border-gray-200 bg-white hover:border-blue-300 dark:border-slate-600 dark:bg-slate-700/50 dark:hover:border-blue-600'
+          : 'border-line bg-field hover:border-blue-300 dark:hover:border-blue-600'
       }`}
       onClick={onToggle}
     >
       <div className="flex items-center space-x-4">
         <span
-          className={`flex h-5 w-5 items-center justify-center rounded-sm border-2 transition-colors ${selected ? 'border-blue-500 bg-blue-500' : 'border-gray-300 dark:border-slate-500'}`}
+          className={`flex h-5 w-5 items-center justify-center rounded-sm border-2 transition-colors ${selected ? 'border-blue-500 bg-blue-500' : 'border-line-strong'}`}
           aria-hidden="true"
         >
           {selected && <CheckCircle className="h-4 w-4 text-white" />}
@@ -61,9 +61,7 @@ export function ImportUnitOption({
               />
             </div>
             <div className="min-w-0">
-              <h4 className="truncate font-chinese font-bold text-gray-900 dark:text-slate-100">
-                {unit.name}
-              </h4>
+              <h4 className="truncate font-bold text-ink">{unit.name}</h4>
               {tags.length > 0 && (
                 <span className="block truncate text-xs text-gray-500">
                   {tags.map((tag) => tag.name).join(' · ')}
@@ -71,10 +69,10 @@ export function ImportUnitOption({
               )}
             </div>
           </div>
-          <p className="mb-2 line-clamp-2 font-chinese text-sm text-gray-600 dark:text-slate-400">
+          <p className="mb-2 line-clamp-2 text-sm text-muted">
             {unit.description}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             <span className="flex items-center space-x-1">
               <Clock size={12} aria-hidden="true" />
               <span>{formatChainDuration(unit, language)}</span>

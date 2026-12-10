@@ -74,4 +74,12 @@ export const localPreferences = {
   setStorageModeHintDismissed(dismissed: boolean): void {
     setRaw(LOCAL_STORAGE_KEYS.STORAGE_MODE_HINT_DISMISSED, String(dismissed));
   },
+
+  getPetAdoptionPromptDismissed(): boolean {
+    return getRaw(LOCAL_STORAGE_KEYS.PET_ADOPTION_PROMPT_DISMISSED) === 'true';
+  },
+
+  setPetAdoptionPromptDismissed(dismissed: boolean): void {
+    setRaw(LOCAL_STORAGE_KEYS.PET_ADOPTION_PROMPT_DISMISSED, String(dismissed));
+  },
 };

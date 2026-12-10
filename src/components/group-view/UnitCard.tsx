@@ -70,8 +70,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
   const isCompleted = unit.currentStreak >= requiredRepeats;
   const isNext = nextUnit?.id === unit.id;
   const currentRepeatCount = unit.taskRepeatCount || 1;
-  let badgeClassName =
-    'bg-gray-200 dark:bg-slate-700 text-gray-600 dark:text-slate-400';
+  let badgeClassName = 'bg-surface-strong text-muted';
   if (isCompleted) {
     badgeClassName = 'bg-green-500 text-white';
   } else if (isNext) {
@@ -109,11 +108,9 @@ export const UnitCard: React.FC<UnitCardProps> = ({
 
           <div className="flex-1">
             <div className="mb-1 flex items-center space-x-2">
-              <h4 className="font-chinese font-bold text-gray-900 dark:text-slate-100">
-                {unit.name}
-              </h4>
+              <h4 className="font-bold text-ink">{unit.name}</h4>
               {isNext && (
-                <span className="rounded-full bg-primary-500/10 px-2 py-0.5 font-chinese text-xs text-primary-600 dark:text-primary-400">
+                <span className="rounded-full bg-primary-500/10 px-2 py-0.5 text-xs text-primary-600 dark:text-primary-400">
                   {t('groupView.unitCard.next')}
                 </span>
               )}
@@ -123,10 +120,8 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                 <TagChips tags={tags} t={t} />
               </div>
             )}
-            <p className="font-chinese text-sm text-gray-600 dark:text-slate-400">
-              {unit.description}
-            </p>
-            <div className="mt-2 flex items-center space-x-4 text-xs text-gray-500 dark:text-slate-400">
+            <p className="text-sm text-muted">{unit.description}</p>
+            <div className="mt-2 flex items-center space-x-4 text-xs text-muted">
               <span className="flex items-center space-x-1">
                 <Clock size={12} />
                 <span>{formatChainDuration(unit, language)}</span>
@@ -150,7 +145,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
 
           <div className="flex items-center space-x-2">
             {scheduledSession && timeRemaining > 0 && (
-              <span className="animate-pulse rounded-full bg-blue-500/10 px-2 py-1 font-chinese font-mono text-xs text-blue-600 dark:text-blue-400">
+              <span className="animate-pulse rounded-full bg-blue-500/10 px-2 py-1 font-mono text-xs text-blue-600 dark:text-blue-400">
                 {formatDuration(timeRemaining)}
               </span>
             )}
@@ -162,7 +157,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                   e.stopPropagation();
                   onReorderUnit?.(group.id, unit.id, 'up');
                 }}
-                className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+                className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-surface-subtle hover:text-body"
                 title={t('groupView.unitCard.moveUp')}
                 disabled={index === 0}
               >
@@ -174,7 +169,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                   e.stopPropagation();
                   onReorderUnit?.(group.id, unit.id, 'down');
                 }}
-                className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+                className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-surface-subtle hover:text-body"
                 title={t('groupView.unitCard.moveDown')}
                 disabled={index === group.children.length - 1}
               >
@@ -188,7 +183,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                 e.stopPropagation();
                 onEditChain(unit.id);
               }}
-              className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+              className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-surface-subtle hover:text-body"
               title={t('groupView.unitCard.editUnit')}
             >
               <Edit size={14} />
@@ -213,7 +208,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                     e.stopPropagation();
                     onScheduleChain(unit.id);
                   }}
-                  className="rounded-lg bg-blue-500/10 px-3 py-1 font-chinese text-sm text-blue-600 transition-colors hover:bg-blue-500/20 dark:text-blue-400"
+                  className="rounded-lg bg-blue-500/10 px-3 py-1 text-sm text-blue-600 transition-colors hover:bg-blue-500/20 dark:text-blue-400"
                   disabled={!!scheduledSession}
                 >
                   {t('chainCard.chainCardView.schedule')}
@@ -224,7 +219,7 @@ export const UnitCard: React.FC<UnitCardProps> = ({
                     e.stopPropagation();
                     onStartChain(unit.id);
                   }}
-                  className="rounded-lg bg-primary-500 px-3 py-1 font-chinese text-sm text-white transition-colors hover:bg-primary-600"
+                  className="rounded-lg bg-primary-500 px-3 py-1 text-sm text-white transition-colors hover:bg-primary-600"
                 >
                   {t('groupView.unitCard.start')}
                 </button>

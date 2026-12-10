@@ -30,7 +30,7 @@ export const Switch: React.FC<SwitchProps> = ({
   const uncheckedTrack =
     variant === 'danger'
       ? 'bg-gray-300 dark:bg-slate-600'
-      : 'bg-gray-200 dark:bg-gray-600';
+      : 'bg-surface-strong';
 
   return (
     <button

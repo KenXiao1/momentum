@@ -58,14 +58,14 @@ export function BarChart({
       >
         <div
           role="row"
-          className={`flex items-end gap-0.5 border-b border-gray-200 dark:border-slate-600 ${heightClass}`}
+          className={`flex items-end gap-0.5 border-b border-line ${heightClass}`}
         >
           {data.map((datum, index) => {
             const selected = index === active;
             const height = (datum.value / max) * 100;
             let fill = 'bg-violet-500 dark:bg-violet-400';
             if (selected) fill = 'bg-violet-700 dark:bg-violet-200';
-            if (datum.value === 0) fill = 'bg-gray-200 dark:bg-slate-600';
+            if (datum.value === 0) fill = 'bg-surface-strong';
             return (
               <div
                 key={datum.key}
@@ -77,7 +77,7 @@ export function BarChart({
               >
                 {!datum.pending && (
                   <div
-                    className={`w-full rounded-t-[4px] ${fill}`}
+                    className={`w-full rounded-t-sm ${fill}`}
                     style={{ height: datum.value === 0 ? 2 : `${height}%` }}
                   />
                 )}
@@ -88,7 +88,7 @@ export function BarChart({
       </div>
       <div
         aria-hidden="true"
-        className="mt-1 flex gap-0.5 text-[10px] text-gray-500 dark:text-slate-400"
+        className="mt-1 flex gap-0.5 text-[10px] text-muted"
       >
         {data.map((datum) => (
           <span key={datum.key} className="flex-1 text-center">
@@ -98,7 +98,7 @@ export function BarChart({
       </div>
       <p
         aria-live="polite"
-        className="mt-2 min-h-4 text-xs font-medium text-gray-700 dark:text-slate-300"
+        className="mt-2 min-h-4 text-xs font-medium text-body"
       >
         {active === null ? summary : data[active].description}
       </p>

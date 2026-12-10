@@ -15,7 +15,7 @@ interface TagFilterBarProps {
 const CHIP =
   'focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition-colors';
 const IDLE =
-  'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:text-gray-950 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500';
+  'border-line bg-surface text-body hover:border-line-strong hover:text-gray-950';
 
 /** Narrows the chain list to chains with any of the chosen tags. */
 export function TagFilterBar({
@@ -43,7 +43,7 @@ export function TagFilterBar({
           className={`${CHIP} ${
             filtering
               ? IDLE
-              : 'border-gray-950 bg-gray-950 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
+              : 'border-gray-950 bg-ink text-on-ink dark:border-slate-100'
           }`}
         >
           {t('chainTags.filter.all')}
@@ -72,9 +72,7 @@ export function TagFilterBar({
               <span className="truncate">{tag.name}</span>
               <span
                 className={`text-xs tabular-nums ${
-                  selected
-                    ? 'text-white/80'
-                    : 'text-gray-500 dark:text-slate-400'
+                  selected ? 'text-white/80' : 'text-muted'
                 }`}
               >
                 {count}
@@ -83,10 +81,7 @@ export function TagFilterBar({
           );
         })}
       </div>
-      <p
-        role="status"
-        className="ml-auto text-sm text-gray-500 dark:text-slate-400"
-      >
+      <p role="status" className="ml-auto text-sm text-muted">
         {filtering &&
           t('chainTags.filter.showing', {
             shown: shownCount,

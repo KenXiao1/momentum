@@ -294,8 +294,6 @@ export const zhTranslations = {
   'common.back': '返回',
   'chainEditor.editTitle': '编辑链条',
   'chainEditor.createTitle': '创建新链条',
-  'chainEditor.editSubtitle': '编辑链条',
-  'chainEditor.createSubtitle': '创建链条',
   'language.english': '英文',
   'language.chinese': '中文',
   'settings.diagnostics.title': '本地诊断',
@@ -522,13 +520,6 @@ export const zhTranslations = {
   'dailyCheckin.checkingIn': '签到中...',
   'dailyCheckin.bestStreak': '最佳记录：连续',
   'dailyCheckin.days': '天',
-  'dailyCheckinDemo.demoMode': '🚀 演示模式',
-  'dailyCheckinDemo.dailyCheckIn10Points': '每日签到 +10 积分',
-  'dailyCheckinDemo.checkInDailyToEarn10PointsStreaksEarn':
-    '每日签到获得 10 积分，连续签到获得更多奖励',
-  'dailyCheckinDemo.demoNotes': '演示模式说明',
-  'dailyCheckinDemo.thisIsADemoVersionOfDailyCheckInTo':
-    '这是签到功能的演示版本。要使用真实功能，请配置 Supabase 环境变量并运行数据库迁移。配置完成后，此演示版本将被正式版本自动替换。',
   'deletedChainCard.currentStreak': '当前连击',
   'deletedChainCard.totalCompletions': '总完成数',
   'deletedChainCard.deleted': '删除时间',
@@ -774,12 +765,10 @@ export const zhTranslations = {
   'chainEditor.auxiliaryChainSettingsSection.auxiliaryBooking': '辅助链设置',
   'chainEditor.auxiliaryChainSettingsSection.configureBookingAndCompletionConditions':
     '配置预约和完成条件',
-  'chainEditor.auxiliaryChainSettingsSection.bookingSignal': '预约信号',
   'chainEditor.auxiliaryChainSettingsSection.chooseABookingSignal':
     '选择预约信号',
   'chainEditor.auxiliaryChainSettingsSection.enterYourCustomBookingSignal':
     '输入你的自定义预约信号',
-  'chainEditor.auxiliaryChainSettingsSection.bookingDuration': '预约时长',
   'chainEditor.auxiliaryChainSettingsSection.presetMin': '{preset}分钟',
   'chainEditor.auxiliaryChainSettingsSection.customDuration': '自定义时长',
   'chainEditor.auxiliaryChainSettingsSection.customBookingDuration':
@@ -790,7 +779,6 @@ export const zhTranslations = {
   'chainEditor.auxiliaryChainSettingsSection.nextValueMin': '{nextValue}分钟',
   'chainEditor.auxiliaryChainSettingsSection.bookingCompletionCondition':
     '预约完成条件',
-  'chainEditor.auxiliaryChainSettingsSection.completionCondition': '完成条件',
   'chainEditor.auxiliaryChainSettingsSection.eGOpenYourIdeSitAtYourDesk':
     '例如：打开编程软件、坐到书房书桌前',
   'chainEditor.auxiliaryChainSettingsSection.note': '说明',
@@ -1469,8 +1457,6 @@ export const zhTranslations = {
     '预约阶段的持续时间，用于准备和调整状态',
   'taskGroupEditor.taskGroupEditorView.editGroup': '编辑任务组',
   'taskGroupEditor.taskGroupEditorView.createGroup': '新建任务组',
-  'taskGroupEditor.taskGroupEditorView.editGroupVariant2': '编辑任务组',
-  'taskGroupEditor.taskGroupEditorView.createGroupVariant2': '新建任务组',
   'taskGroupEditor.taskGroupEditorView.groupSideRsipLinks':
     '任务组侧 RSIP 联动',
   'taskGroupEditor.taskGroupEditorView.configureLinksForThisTaskGroupDirectlyInThe':

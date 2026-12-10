@@ -70,4 +70,22 @@
     padding-right: var(--safe-area-right);
     padding-left: var(--safe-area-left);
   }
+
+  /* Keep save and cancel in reach on long forms. While the on-screen
+     keyboard is open the bar stays in the flow so it cannot cover the
+     focused field. */
+  .editor-surface:not([data-keyboard-open]) .action-buttons {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-inline: -1rem;
+    padding: 0.75rem 1rem max(0.75rem, var(--safe-area-bottom));
+    border-top: 1px solid var(--border-subtle);
+    background-color: color-mix(
+      in oklch,
+      var(--surface-canvas) 92%,
+      transparent
+    );
+    backdrop-filter: blur(12px);
+  }
 }

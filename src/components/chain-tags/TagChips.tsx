@@ -33,7 +33,7 @@ export function TagChips({
       {hidden.length > 0 && (
         <li
           title={hidden.map((tag) => tag.name).join(', ')}
-          className="inline-flex items-center rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-500 dark:border-slate-600 dark:text-slate-400"
+          className="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs text-muted"
         >
           {t('chainTags.more', { count: hidden.length })}
         </li>

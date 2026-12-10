@@ -12,6 +12,7 @@
 ## 快速入口
 
 - 架构总览：[ARCHITECTURE](guides/ARCHITECTURE.md)
+- 设计系统（颜色令牌、字体、按钮）：[DESIGN_SYSTEM](guides/DESIGN_SYSTEM.md)
 - 数据库 Schema：[DATABASE_SCHEMA](api/DATABASE_SCHEMA.md)
 - 部署：[DEPLOYMENT](guides/DEPLOYMENT.md)
 - 调试：[DEBUGGING_GUIDE](guides/DEBUGGING_GUIDE.md)

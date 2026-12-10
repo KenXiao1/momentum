@@ -10,9 +10,9 @@ interface MobileBottomNavProps {
 }
 
 function getTabColorClass(isActive: boolean, disabled: boolean): string {
-  if (isActive) return 'text-indigo-600 dark:text-indigo-400';
+  if (isActive) return 'text-primary-600 dark:text-primary-400';
   if (disabled) return 'text-gray-300 dark:text-gray-600';
-  return 'text-gray-500 dark:text-gray-400';
+  return 'text-muted';
 }
 
 export function MobileBottomNav({
@@ -66,7 +66,7 @@ export function MobileBottomNav({
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200/60 bg-white/95 backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-900/95"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line/60 bg-surface/95 backdrop-blur-md"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={t('mobile.mobileBottomNav.bottomNavigation')}
     >

@@ -48,17 +48,17 @@ export function ChainDeleteConfirmModal({
       warningContent={
         <div className="mb-8 rounded-2xl border border-red-200/60 bg-red-50/80 p-6 dark:border-red-800/40 dark:bg-red-900/20">
           <div className="mb-6 text-center">
-            <p className="font-chinese text-sm font-medium text-red-600 dark:text-red-400">
+            <p className="text-sm font-medium text-red-600 dark:text-red-400">
               {t('chainCard.chainDeleteConfirmModal.thisWillPermanentlyDelete')}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 text-sm text-red-600 dark:text-red-400">
-            <div className="rounded-xl border border-red-200/60 bg-white/80 p-4 dark:border-red-800/40 dark:bg-slate-700/50">
-              <div className="mb-3 flex items-center font-chinese font-semibold">
+            <div className="rounded-xl border border-red-200/60 bg-field/80 p-4 dark:border-red-800/40">
+              <div className="mb-3 flex items-center font-semibold">
                 <Flame size={14} className="mr-2" />
                 {t('chainCard.chainDeleteConfirmModal.mainChain')}
               </div>
-              <div className="space-y-1 text-xs text-gray-600 dark:text-slate-300">
+              <div className="space-y-1 text-xs text-body">
                 <div>
                   {t('chainCard.chainDeleteConfirmModal.streak')}#
                   {chain.currentStreak}
@@ -73,12 +73,12 @@ export function ChainDeleteConfirmModal({
                 </div>
               </div>
             </div>
-            <div className="rounded-xl border border-red-200/60 bg-white/80 p-4 dark:border-red-800/40 dark:bg-slate-700/50">
-              <div className="mb-3 flex items-center font-chinese font-semibold">
+            <div className="rounded-xl border border-red-200/60 bg-field/80 p-4 dark:border-red-800/40">
+              <div className="mb-3 flex items-center font-semibold">
                 <Calendar size={14} className="mr-2" />
                 {t('chainCard.chainDeleteConfirmModal.booking')}
               </div>
-              <div className="space-y-1 text-xs text-gray-600 dark:text-slate-300">
+              <div className="space-y-1 text-xs text-body">
                 <div>
                   {t('chainCard.chainDeleteConfirmModal.streak')}#
                   {chain.auxiliaryStreak}
@@ -95,12 +95,12 @@ export function ChainDeleteConfirmModal({
             </div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-4 text-sm text-red-600 dark:text-red-400">
-            <div className="rounded-xl border border-red-200/60 bg-white/80 p-4 dark:border-red-800/40 dark:bg-slate-700/50">
-              <div className="mb-3 flex items-center font-chinese font-semibold">
+            <div className="rounded-xl border border-red-200/60 bg-field/80 p-4 dark:border-red-800/40">
+              <div className="mb-3 flex items-center font-semibold">
                 <TrendingUp size={14} className="mr-2" />
                 {t('chainCard.chainDeleteConfirmModal.history')}
               </div>
-              <div className="space-y-1 text-xs text-gray-600 dark:text-slate-300">
+              <div className="space-y-1 text-xs text-body">
                 <div>
                   {t('chainCard.chainDeleteConfirmModal.completions')}
                   {chain.totalCompletions}
@@ -115,12 +115,12 @@ export function ChainDeleteConfirmModal({
                 </div>
               </div>
             </div>
-            <div className="rounded-xl border border-red-200/60 bg-white/80 p-4 dark:border-red-800/40 dark:bg-slate-700/50">
-              <div className="mb-3 flex items-center font-chinese font-semibold">
+            <div className="rounded-xl border border-red-200/60 bg-field/80 p-4 dark:border-red-800/40">
+              <div className="mb-3 flex items-center font-semibold">
                 <Settings size={14} className="mr-2" />
                 {t('chainCard.chainDeleteConfirmModal.rules')}
               </div>
-              <div className="space-y-1 text-xs text-gray-600 dark:text-slate-300">
+              <div className="space-y-1 text-xs text-body">
                 <div>
                   {t('chainCard.chainDeleteConfirmModal.exceptions')}
                   {chain.exceptions.length}

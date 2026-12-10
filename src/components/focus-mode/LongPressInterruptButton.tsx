@@ -23,7 +23,7 @@ export function LongPressInterruptButton({
         type="button"
         {...handlers}
         aria-label={label}
-        className="focus-ring relative flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-xl border border-red-200 bg-(--surface-raised) px-3 py-2 text-red-700 transition-colors dark:border-red-900/60 dark:text-red-300"
+        className="focus-ring relative flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-xl border border-red-200 bg-surface px-3 py-2 text-red-700 transition-colors dark:border-red-900/60 dark:text-red-300"
         title={label}
       >
         <span

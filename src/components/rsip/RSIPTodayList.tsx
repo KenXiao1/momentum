@@ -49,13 +49,10 @@ export function RSIPTodayList({
   return (
     <section aria-labelledby="rsip-today-heading" className="mt-8">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="rsip-today-heading"
-          className="text-xl font-bold text-gray-900 dark:text-white"
-        >
+        <h2 id="rsip-today-heading" className="text-xl font-bold text-ink">
           {t('rsip.rsipTodayList.heading')}
         </h2>
-        <p className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+        <p className="text-sm text-muted">
           {t('rsip.rsipTodayList.summary', {
             pending: pending.length,
             kept: keptCount,
@@ -64,7 +61,7 @@ export function RSIPTodayList({
       </div>
 
       {pending.length === 0 ? (
-        <p className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 font-chinese text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+        <p className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
           <CheckCircle2 size={18} aria-hidden="true" />
           {t('rsip.rsipTodayList.allDone')}
         </p>
@@ -78,7 +75,7 @@ export function RSIPTodayList({
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/10 dark:bg-white/5"
               >
                 <div className="mb-2 flex items-start justify-between gap-3">
-                  <h3 className="flex min-w-0 items-start gap-2 font-medium wrap-break-word text-slate-900 dark:text-white">
+                  <h3 className="flex min-w-0 items-start gap-2 font-medium wrap-break-word text-ink">
                     <span aria-hidden="true" className="shrink-0 text-xl">
                       {node.emoji || '📜'}
                     </span>
@@ -98,13 +95,13 @@ export function RSIPTodayList({
                   </div>
                 </div>
 
-                <p className="mb-3 font-chinese text-sm wrap-break-word text-slate-700 dark:text-white/60">
+                <p className="mb-3 text-sm wrap-break-word text-slate-700 dark:text-white/60">
                   {node.rule}
                 </p>
 
                 <RSIPPhaseProgress node={node} now={now} />
 
-                <p className="mt-2 font-chinese text-xs text-slate-500 dark:text-white/40">
+                <p className="mt-2 text-xs text-slate-500 dark:text-white/40">
                   {consequence(node)}
                 </p>
 

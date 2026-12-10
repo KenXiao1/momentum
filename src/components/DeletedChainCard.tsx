@@ -37,7 +37,7 @@ export const DeletedChainCard: React.FC<DeletedChainCardProps> = ({
       className={`relative cursor-pointer overflow-hidden rounded-2xl border-2 shadow-lg transition duration-300 ${
         isSelected
           ? 'scale-[1.02] border-blue-400 bg-blue-50 shadow-blue-200 dark:border-blue-500 dark:bg-blue-900/20 dark:shadow-blue-900/30'
-          : 'border-gray-200 bg-white opacity-80 hover:border-gray-300 hover:opacity-100 dark:border-slate-600 dark:bg-slate-800 dark:hover:border-slate-500'
+          : 'border-line bg-surface opacity-80 hover:border-line-strong hover:opacity-100'
       } `}
       onClick={handleSelectToggle}
       role="button"
@@ -56,7 +56,7 @@ export const DeletedChainCard: React.FC<DeletedChainCardProps> = ({
         className={`absolute top-4 right-4 z-10 flex h-7 w-7 items-center justify-center rounded-full transition duration-200 ${
           isSelected
             ? 'bg-blue-500 text-white shadow-md'
-            : 'bg-gray-100 text-gray-400 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-500 dark:hover:bg-slate-600'
+            : 'bg-surface-subtle text-faint hover:bg-surface-strong'
         } `}
       >
         {isSelected ? <CheckSquare size={16} /> : <Square size={16} />}
@@ -75,7 +75,7 @@ export const DeletedChainCard: React.FC<DeletedChainCardProps> = ({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="mb-1 truncate font-chinese text-base leading-tight font-bold text-gray-900 dark:text-slate-100">
+            <h3 className="mb-1 truncate text-base leading-tight font-bold text-ink">
               {chain.name}
             </h3>
             {chain.type === 'group' ? (
@@ -93,34 +93,32 @@ export const DeletedChainCard: React.FC<DeletedChainCardProps> = ({
         {/* Chain Stats */}
         <div className="mb-4 grid grid-cols-2 gap-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-900 dark:text-slate-100">
+            <div className="text-2xl font-bold text-ink">
               {chain.currentStreak}
             </div>
-            <div className="font-mono text-xs tracking-wide text-gray-500 uppercase dark:text-slate-400">
+            <div className="font-mono text-xs tracking-wide text-muted uppercase">
               {t('deletedChainCard.currentStreak')}
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-900 dark:text-slate-100">
+            <div className="text-2xl font-bold text-ink">
               {chain.totalCompletions}
             </div>
-            <div className="font-mono text-xs tracking-wide text-gray-500 uppercase dark:text-slate-400">
+            <div className="font-mono text-xs tracking-wide text-muted uppercase">
               {t('deletedChainCard.totalCompletions')}
             </div>
           </div>
         </div>
 
         {/* Deletion Info */}
-        <div className="mb-4 rounded-xl bg-gray-50 p-3 dark:bg-slate-700/50">
+        <div className="mb-4 rounded-xl bg-surface-subtle p-3">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-600 dark:text-slate-400">
-              {t('deletedChainCard.deleted')}
-            </span>
+            <span className="text-muted">{t('deletedChainCard.deleted')}</span>
             <span className="font-medium text-gray-800 dark:text-slate-200">
               {deletedTimeText}
             </span>
           </div>
-          <div className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+          <div className="mt-1 text-xs text-muted">
             {t('deletedChainCard.automaticallyDeletedAfter30Days')}
           </div>
         </div>
@@ -153,8 +151,8 @@ export const DeletedChainCard: React.FC<DeletedChainCardProps> = ({
 
         {/* Description (if exists) */}
         {chain.description && (
-          <div className="mt-4 border-t border-gray-200 pt-4 dark:border-slate-600">
-            <p className="line-clamp-2 text-sm wrap-break-word text-gray-600 dark:text-slate-400">
+          <div className="mt-4 border-t border-line pt-4">
+            <p className="line-clamp-2 text-sm wrap-break-word text-muted">
               {chain.description}
             </p>
           </div>

@@ -32,7 +32,7 @@ export function GroupCardSummary(props: {
             </div>
             <div className="flex-1">
               <div className="flex items-center space-x-3">
-                <h3 className="font-chinese text-2xl font-bold text-gray-900 transition-colors group-hover:text-primary-500 dark:text-slate-100">
+                <h3 className="text-2xl font-bold text-ink transition-colors group-hover:text-primary-500">
                   {group.name}
                 </h3>
                 {group.totalCompletions > 0 && (
@@ -59,21 +59,21 @@ export function GroupCardSummary(props: {
               </p>
             </div>
           </div>
-          <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-body">
             {group.description}
           </p>
         </div>
       </div>
       <div className="mb-6">
         <div className="mb-3 flex items-center justify-between">
-          <span className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+          <span className="text-sm text-muted">
             {t('groupCard.groupCardSummary.progress')}
           </span>
           <span className="font-mono text-sm font-semibold text-blue-500">
             {progress.completed}/{progress.total}
           </span>
         </div>
-        <div className="h-3 w-full rounded-full bg-gray-200 dark:bg-slate-700">
+        <div className="h-3 w-full rounded-full bg-surface-strong">
           <div
             className="h-3 rounded-full bg-linear-to-r from-blue-500 to-blue-600 transition-[width] duration-500"
             style={{
@@ -90,7 +90,7 @@ export function GroupCardSummary(props: {
               {group.children.length}
             </span>
           </div>
-          <div className="font-chinese text-xs font-medium text-gray-600 dark:text-slate-400">
+          <div className="text-xs font-medium text-muted">
             {t('groupCard.groupCardSummary.tasks')}
           </div>
         </div>
@@ -101,12 +101,12 @@ export function GroupCardSummary(props: {
               #{group.currentStreak}
             </span>
             {group.groupRepeatCount && group.groupRepeatCount > 1 && (
-              <span className="font-mono text-sm text-gray-500 dark:text-slate-400">
+              <span className="font-mono text-sm text-muted">
                 ×{group.groupRepeatCount}
               </span>
             )}
           </div>
-          <div className="font-chinese text-xs font-medium text-gray-600 dark:text-slate-400">
+          <div className="text-xs font-medium text-muted">
             {t('groupCard.groupCardSummary.groupStreak')}
           </div>
         </div>

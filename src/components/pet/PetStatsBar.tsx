@@ -40,13 +40,13 @@ function StatBar({
       <span className="text-sm" title={label}>
         {icon}
       </span>
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-strong">
         <div
           className={`h-full ${colorClass} transition-[width] duration-300`}
           style={{ width: `${percentage}%` }}
         />
       </div>
-      <span className="w-8 text-right text-xs text-gray-500 dark:text-gray-400">
+      <span className="w-8 text-right text-xs text-muted">
         {Math.round(displayValue)}
       </span>
     </div>
@@ -70,16 +70,16 @@ export function PetStatsBar({
     <div className="mt-3 space-y-2">
       {/* Level and Stage */}
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-gray-700 dark:text-gray-300">
+        <span className="font-medium text-body">
           Lv.{level} {stageName}
         </span>
-        <span className="text-gray-500 dark:text-gray-400">
+        <span className="text-muted">
           {experience}/{xpRequired} XP
         </span>
       </div>
 
       {/* XP Progress */}
-      <div className="h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+      <div className="h-1.5 overflow-hidden rounded-full bg-surface-strong">
         <div
           className="h-full bg-linear-to-r from-purple-400 to-purple-600 transition-[width] duration-300"
           style={{ width: `${levelProgress}%` }}

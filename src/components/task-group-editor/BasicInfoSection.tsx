@@ -42,11 +42,11 @@ const BasicInfoSectionComponent: React.FC<BasicInfoSectionProps> = ({
         <div className="mb-4">
           <label
             htmlFor="taskgroup-name"
-            className="mb-2 block font-chinese text-lg font-semibold text-gray-900 dark:text-slate-100"
+            className="mb-2 block text-lg font-semibold text-ink"
           >
             {t('taskGroupEditor.basicInfoSection.groupName')}
           </label>
-          <p className="mb-4 font-chinese text-sm text-gray-500 dark:text-slate-400">
+          <p className="mb-4 text-sm text-muted">
             {t(
               'taskGroupEditor.basicInfoSection.giveYourGroupAClearAndRecognizableName',
             )}
@@ -61,11 +61,11 @@ const BasicInfoSectionComponent: React.FC<BasicInfoSectionProps> = ({
           placeholder={t(
             'taskGroupEditor.basicInfoSection.eGFinalsStudyPlanWebsiteProjectWorkoutPlan',
           )}
-          className={`w-full border bg-gray-50 dark:bg-slate-700 ${errors.name ? ERROR_INPUT_BORDER_CLASSES : 'border-gray-200 focus:border-primary-500 focus:ring-primary-500/20 dark:border-slate-600'} rounded-2xl px-6 py-4 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:ring-2 focus:outline-hidden dark:text-slate-100 dark:placeholder-slate-400`}
+          className={`w-full border bg-surface-subtle ${errors.name ? ERROR_INPUT_BORDER_CLASSES : 'border-line focus:border-primary-500 focus:ring-primary-500/20'} rounded-2xl px-6 py-4 text-ink placeholder-faint transition duration-300 focus:ring-2 focus:outline-hidden`}
           required
         />
         {errors.name && (
-          <p className="mt-2 font-chinese text-sm text-red-600 dark:text-red-400">
+          <p className="mt-2 text-sm text-red-600 dark:text-red-400">
             {errors.name}
           </p>
         )}
@@ -76,11 +76,11 @@ const BasicInfoSectionComponent: React.FC<BasicInfoSectionProps> = ({
         <div className="mb-4">
           <label
             htmlFor="taskgroup-description"
-            className="mb-2 block font-chinese text-lg font-semibold text-gray-900 dark:text-slate-100"
+            className="mb-2 block text-lg font-semibold text-ink"
           >
             {t('taskGroupEditor.basicInfoSection.groupDescription')}
           </label>
-          <p className="mb-4 font-chinese text-sm text-gray-500 dark:text-slate-400">
+          <p className="mb-4 text-sm text-muted">
             {t(
               'taskGroupEditor.basicInfoSection.describeTheGoalAndScopeOfThisGroup',
             )}
@@ -95,11 +95,11 @@ const BasicInfoSectionComponent: React.FC<BasicInfoSectionProps> = ({
             'taskGroupEditor.basicInfoSection.describeTheGoalAndScopeEGFinalsStudyPlan',
           )}
           rows={4}
-          className={`w-full border bg-gray-50 dark:bg-slate-700 ${errors.description ? ERROR_INPUT_BORDER_CLASSES : 'border-gray-200 focus:border-primary-500 focus:ring-primary-500/20 dark:border-slate-600'} resize-none rounded-2xl px-6 py-4 font-chinese leading-relaxed text-gray-900 placeholder-gray-400 transition duration-300 focus:ring-2 focus:outline-hidden dark:text-slate-100 dark:placeholder-slate-400`}
+          className={`w-full border bg-surface-subtle ${errors.description ? ERROR_INPUT_BORDER_CLASSES : 'border-line focus:border-primary-500 focus:ring-primary-500/20'} resize-none rounded-2xl px-6 py-4 leading-relaxed text-ink placeholder-faint transition duration-300 focus:ring-2 focus:outline-hidden`}
           required
         />
         {errors.description && (
-          <p className="mt-2 font-chinese text-sm text-red-600 dark:text-red-400">
+          <p className="mt-2 text-sm text-red-600 dark:text-red-400">
             {errors.description}
           </p>
         )}

@@ -44,17 +44,15 @@ export function AccountModalUserContent({
   return (
     <div className="space-y-6">
       {/* User Info */}
-      <div className="flex items-center space-x-4 rounded-2xl bg-gray-50 p-4 dark:bg-slate-700">
+      <div className="flex items-center space-x-4 rounded-2xl bg-surface-subtle p-4">
         <div className="gradient-primary flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg">
           <User className="text-white" size={20} />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="mb-1 font-chinese text-lg font-medium text-gray-900 dark:text-slate-100">
+          <h3 className="mb-1 text-lg font-medium text-ink">
             {t('accountModal.accountModalUserContent.account')}
           </h3>
-          <p className="truncate text-sm text-gray-600 dark:text-slate-400">
-            {user.email}
-          </p>
+          <p className="truncate text-sm text-muted">{user.email}</p>
           {userFullName && (
             <p className="text-xs text-gray-500 dark:text-slate-500">
               {userFullName}
@@ -66,18 +64,18 @@ export function AccountModalUserContent({
       {/* Account Details */}
       <div className="space-y-3">
         <div className="flex items-center justify-between py-2">
-          <span className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+          <span className="text-sm text-muted">
             {t('accountModal.accountModalUserContent.created')}
           </span>
-          <span className="text-sm text-gray-900 dark:text-slate-100">
+          <span className="text-sm text-ink">
             {formatLocaleDateOrDash(user.createdAt, locale)}
           </span>
         </div>
         <div className="flex items-center justify-between py-2">
-          <span className="font-chinese text-sm text-gray-600 dark:text-slate-400">
+          <span className="text-sm text-muted">
             {t('accountModal.accountModalUserContent.lastSignIn')}
           </span>
-          <span className="text-sm text-gray-900 dark:text-slate-100">
+          <span className="text-sm text-ink">
             {user.lastSignInAt
               ? new Date(user.lastSignInAt).toLocaleDateString(locale)
               : t('accountModal.accountModalUserContent.firstSignIn')}
@@ -86,17 +84,17 @@ export function AccountModalUserContent({
       </div>
 
       {/* 狂赌模式设置 */}
-      <div className="space-y-4 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-700">
+      <div className="space-y-4 rounded-2xl border border-line bg-surface-subtle p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-red-500 to-orange-500 shadow-lg">
               <Dices className="text-white" size={16} />
             </div>
             <div>
-              <h4 className="font-chinese text-base font-medium text-gray-900 dark:text-slate-100">
+              <h4 className="text-base font-medium text-ink">
                 {t('accountModal.accountModalUserContent.gamblingMode')}
               </h4>
-              <p className="text-xs text-gray-500 dark:text-slate-400">
+              <p className="text-xs text-muted">
                 {t(
                   'accountModal.accountModalUserContent.betPointsOnTasksForExtraRewards',
                 )}
@@ -117,7 +115,7 @@ export function AccountModalUserContent({
         </div>
 
         {/* 状态说明 */}
-        <div className="text-xs text-gray-600 dark:text-slate-400">
+        <div className="text-xs text-muted">
           {gamblingSettings.gambling_mode_enabled ? (
             <div className="flex items-center space-x-2">
               <div className="h-2 w-2 animate-pulse rounded-full bg-green-500"></div>
@@ -176,7 +174,7 @@ export function AccountModalUserContent({
         onClick={onSignOut}
         disabled={signingOut}
         aria-label={t('accountModal.accountModalUserContent.signOut')}
-        className="flex w-full items-center justify-center space-x-3 rounded-2xl border border-red-200 bg-red-50 px-6 py-4 font-chinese font-medium text-red-600 shadow-xs transition duration-300 hover:scale-105 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30"
+        className="flex w-full items-center justify-center space-x-3 rounded-2xl border border-red-200 bg-red-50 px-6 py-4 font-medium text-red-600 shadow-xs transition duration-300 hover:scale-105 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30"
       >
         {signingOut ? (
           <>

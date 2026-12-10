@@ -12,7 +12,7 @@ interface AccountModalDeleteSectionProps {
 }
 
 const inputClassName =
-  'w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-sm text-gray-900 outline-hidden focus:border-red-500 focus:ring-2 focus:ring-red-500/20 dark:border-red-800 dark:bg-slate-800 dark:text-slate-100';
+  'w-full rounded-xl border border-red-200 bg-surface px-3 py-2 text-sm text-ink outline-hidden focus:border-red-500 focus:ring-2 focus:ring-red-500/20 dark:border-red-800';
 
 /**
  * Permanent account deletion. The user must type their email and current
@@ -39,7 +39,7 @@ export function AccountModalDeleteSection({
       <button
         type="button"
         onClick={() => setExpanded(true)}
-        className="w-full rounded-sm text-center text-xs font-medium text-gray-500 transition hover:text-red-600 hover:underline dark:text-slate-400 dark:hover:text-red-400"
+        className="w-full rounded-sm text-center text-xs font-medium text-muted transition hover:text-red-600 hover:underline dark:hover:text-red-400"
       >
         {t('accountDeletion.start')}
       </button>
@@ -70,7 +70,7 @@ export function AccountModalDeleteSection({
         <div className="space-y-2">
           <h4
             id="account-deletion-title"
-            className="font-chinese text-base font-medium text-red-700 dark:text-red-300"
+            className="text-base font-medium text-red-700 dark:text-red-300"
           >
             {t('accountDeletion.title')}
           </h4>
@@ -132,7 +132,7 @@ export function AccountModalDeleteSection({
           type="button"
           onClick={cancel}
           disabled={deleting}
-          className="flex-1 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200"
+          className="flex-1 rounded-xl border border-line bg-field px-4 py-2 text-sm font-medium text-body transition hover:bg-gray-50 disabled:opacity-50"
         >
           {t('accountDeletion.cancel')}
         </button>

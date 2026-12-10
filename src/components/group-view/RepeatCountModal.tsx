@@ -27,20 +27,17 @@ export function RepeatCountModal({
     <DialogShell
       titleId={titleId}
       onClose={onClose}
-      className="w-full max-w-md animate-scale-in rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-slate-600 dark:bg-slate-800"
+      className="w-full max-w-md animate-scale-in rounded-2xl border border-line bg-surface p-6 shadow-2xl"
     >
       <div className="mb-6 flex items-center justify-between">
-        <h3
-          id={titleId}
-          className="font-chinese text-xl font-bold text-gray-900 dark:text-slate-100"
-        >
+        <h3 id={titleId} className="text-xl font-bold text-ink">
           {t('groupView.repeatCountModal.setRepeatCount')}
         </h3>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('accountModal.close')}
-          className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+          className="rounded-lg p-2 text-gray-400 hover:bg-surface-subtle hover:text-body"
         >
           <X size={20} aria-hidden="true" />
         </button>
@@ -49,7 +46,7 @@ export function RepeatCountModal({
       <div className="mb-6">
         <label
           htmlFor={inputId}
-          className="mb-3 block font-chinese text-sm font-medium text-gray-700 dark:text-slate-300"
+          className="mb-3 block text-sm font-medium text-body"
         >
           {t('groupView.repeatCountModal.repeatCount199')}
         </label>
@@ -58,7 +55,7 @@ export function RepeatCountModal({
             type="button"
             onClick={() => setRepeatCount(Math.max(1, repeatCount - 1))}
             aria-label={t('groupView.repeatCountModal.decrease')}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 font-bold text-gray-600 transition-colors hover:bg-gray-300 dark:bg-slate-600 dark:text-slate-300 dark:hover:bg-slate-500"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-strong font-bold text-body transition-colors hover:bg-gray-300 dark:hover:bg-slate-500"
             disabled={repeatCount <= 1}
           >
             -
@@ -74,21 +71,21 @@ export function RepeatCountModal({
               const value = parseInt(event.target.value) || 1;
               setRepeatCount(Math.min(99, Math.max(1, value)));
             }}
-            className="h-12 w-20 rounded-xl border border-gray-300 bg-gray-50 text-center text-2xl font-bold text-gray-900 focus:border-transparent focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+            className="h-12 w-20 rounded-xl border border-line-strong bg-surface-subtle text-center text-2xl font-bold text-ink focus:border-transparent focus:ring-2 focus:ring-primary-500"
           />
 
           <button
             type="button"
             onClick={() => setRepeatCount(Math.min(99, repeatCount + 1))}
             aria-label={t('groupView.repeatCountModal.increase')}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 font-bold text-gray-600 transition-colors hover:bg-gray-300 dark:bg-slate-600 dark:text-slate-300 dark:hover:bg-slate-500"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-strong font-bold text-body transition-colors hover:bg-gray-300 dark:hover:bg-slate-500"
             disabled={repeatCount >= 99}
           >
             +
           </button>
         </div>
 
-        <p className="mt-2 font-chinese text-xs text-gray-500 dark:text-slate-400">
+        <p className="mt-2 text-xs text-muted">
           {t(
             'groupView.repeatCountModal.setHowManyTimesThisUnitMustBeRepeated',
           )}
@@ -99,14 +96,14 @@ export function RepeatCountModal({
         <button
           type="button"
           onClick={onClose}
-          className="flex-1 rounded-xl border border-gray-300 px-4 py-3 font-chinese text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="flex-1 rounded-xl border border-line-strong px-4 py-3 text-body transition-colors hover:bg-surface-subtle"
         >
           {t('bettingModal.bettingFormSections.cancel')}
         </button>
         <button
           type="button"
           onClick={onSave}
-          className="flex-1 rounded-xl bg-primary-500 px-4 py-3 font-chinese font-medium text-white transition-colors hover:bg-primary-600"
+          className="flex-1 rounded-xl bg-primary-500 px-4 py-3 font-medium text-white transition-colors hover:bg-primary-600"
         >
           {t('groupView.repeatCountModal.save')}
         </button>

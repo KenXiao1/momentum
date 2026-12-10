@@ -50,7 +50,7 @@ export const TAG_COLOR_STYLES: Record<
   },
   slate: {
     dot: 'bg-slate-500',
-    chip: 'border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300',
+    chip: 'border-slate-500/30 bg-slate-500/10 text-body',
     selected: 'border-slate-600 bg-slate-600 text-white',
   },
 };

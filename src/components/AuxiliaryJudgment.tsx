@@ -57,7 +57,7 @@ export const AuxiliaryJudgment: React.FC<AuxiliaryJudgmentProps> = ({
     <DialogShell
       titleId={titleId}
       onClose={onCancel}
-      className="max-h-[90vh] w-full max-w-xl animate-scale-in overflow-y-auto rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-slate-600 dark:bg-slate-800"
+      className="max-h-[90vh] w-full max-w-xl animate-scale-in overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl"
     >
       <div className="mb-8 text-center">
         <div className="mb-6 flex items-center justify-center space-x-4">
@@ -69,17 +69,14 @@ export const AuxiliaryJudgment: React.FC<AuxiliaryJudgmentProps> = ({
           </div>
         </div>
         <div className="mb-6">
-          <h2
-            id={titleId}
-            className="mb-2 font-chinese text-3xl font-bold text-gray-900 dark:text-slate-100"
-          >
+          <h2 id={titleId} className="mb-2 text-3xl font-bold text-ink">
             {t('auxiliaryJudgment.bookingRuleAdjudication')}
           </h2>
           <p className="font-mono text-sm tracking-wider text-gray-500">
             {t('auxiliaryJudgment.bookingRuleAdjudicationVariant2')}
           </p>
         </div>
-        <p className="mb-6 font-chinese leading-relaxed text-gray-600 dark:text-slate-300">
+        <p className="mb-6 leading-relaxed text-body">
           {t('auxiliaryJudgment.itLooksLikeYourBehaviorDidNotMatchTheBooking')}
         </p>
         <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-700/50 dark:bg-blue-900/20">
@@ -87,7 +84,7 @@ export const AuxiliaryJudgment: React.FC<AuxiliaryJudgmentProps> = ({
             <div className="text-center">
               <div className="mb-2 flex items-center justify-center space-x-2">
                 <Bell className="text-blue-500" size={16} />
-                <span className="font-chinese font-medium">
+                <span className="font-medium">
                   {t('auxiliaryJudgment.signal')}
                 </span>
               </div>
@@ -98,18 +95,18 @@ export const AuxiliaryJudgment: React.FC<AuxiliaryJudgmentProps> = ({
             <div className="text-center">
               <div className="mb-2 flex items-center justify-center space-x-2">
                 <CheckCircle className="text-blue-500" size={16} />
-                <span className="font-chinese font-medium">
+                <span className="font-medium">
                   {t('auxiliaryJudgment.completion')}
                 </span>
               </div>
-              <p className="font-chinese text-sm">
+              <p className="text-sm">
                 {getTriggerLabel(chain.auxiliaryCompletionTrigger, language)}
               </p>
             </div>
             <div className="text-center">
               <div className="mb-2 flex items-center justify-center space-x-2">
                 <Clock className="text-blue-500" size={16} />
-                <span className="font-chinese font-medium">
+                <span className="font-medium">
                   {t('auxiliaryJudgment.duration')}
                 </span>
               </div>

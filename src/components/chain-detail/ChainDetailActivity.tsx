@@ -15,7 +15,7 @@ interface ChainDetailActivityProps {
 
 /** One violet ramp, light to dark; dark mode runs dark to light. */
 const LEVEL_CLASSES: Record<ActivityLevel, string> = {
-  0: 'bg-gray-100 dark:bg-slate-700/60',
+  0: 'bg-surface-subtle',
   1: 'bg-violet-200 dark:bg-violet-900',
   2: 'bg-violet-400 dark:bg-violet-700',
   3: 'bg-violet-600 dark:bg-violet-500',
@@ -28,7 +28,7 @@ function cellClass(day: ActivityDay, active: boolean): string {
   const ring = active
     ? ' ring-2 ring-gray-900/70 ring-offset-1 dark:ring-white/80 dark:ring-offset-slate-800'
     : '';
-  return `h-3 w-3 rounded-[3px] ${fill}${ring}`;
+  return `h-3 w-3 rounded-sm ${fill}${ring}`;
 }
 
 /** A completion heatmap for one chain; the readout names the day in focus. */
@@ -88,13 +88,13 @@ export function ChainDetailActivity({
 
   return (
     <div className="bento-card animate-scale-in">
-      <h3 className="mb-6 flex items-center space-x-3 font-chinese text-xl font-bold text-[#161615] dark:text-slate-100">
+      <h3 className="mb-6 flex items-center space-x-3 text-xl font-bold text-[#161615] dark:text-slate-100">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500/10">
           <CalendarDays className="text-violet-500" size={20} />
         </div>
         <div>
           <span>{t('chainDetail.activity.title')}</span>
-          <p className="font-mono text-xs tracking-wide text-gray-500 dark:text-slate-400">
+          <p className="font-mono text-xs tracking-wide text-muted">
             {t('chainDetail.activity.subtitle', {
               weeks: calendar.weeks.length,
             })}
@@ -105,7 +105,7 @@ export function ChainDetailActivity({
       <div className="overflow-x-auto pb-1">
         <div
           aria-hidden="true"
-          className="mb-1 flex gap-0.5 text-[10px] text-gray-500 dark:text-slate-400"
+          className="mb-1 flex gap-0.5 text-[10px] text-muted"
         >
           {monthLabels.map((label, index) => (
             <span
@@ -157,18 +157,15 @@ export function ChainDetailActivity({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <p
-          aria-live="polite"
-          className="min-h-4 font-medium text-gray-700 dark:text-slate-300"
-        >
+        <p aria-live="polite" className="min-h-4 font-medium text-body">
           {activeDay ? dayLabel(activeDay) : summary}
         </p>
-        <div className="flex items-center gap-1 text-gray-500 dark:text-slate-400">
+        <div className="flex items-center gap-1 text-muted">
           <span>{t('chainDetail.activity.less')}</span>
           {LEVELS.map((level) => (
             <span
               key={level}
-              className={`h-3 w-3 rounded-[3px] ${LEVEL_CLASSES[level]}`}
+              className={`h-3 w-3 rounded-sm ${LEVEL_CLASSES[level]}`}
             />
           ))}
           <span>{t('chainDetail.activity.more')}</span>

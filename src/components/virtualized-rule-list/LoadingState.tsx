@@ -13,7 +13,7 @@ export function LoadingState({ t }: LoadingStateProps) {
       aria-live="polite"
     >
       <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary-500"></div>
-      <span className="ml-3 text-gray-600 dark:text-gray-400">
+      <span className="ml-3 text-muted">
         {t('ruleManager.ruleManagerViewView.loadingRules')}
       </span>
     </div>

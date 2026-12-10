@@ -33,8 +33,8 @@ function performanceOptimizations() {
 
       // 2. 首屏背景色 - 根据系统主题自动切换
       const criticalBg = `<style>
-      @media(prefers-color-scheme:dark){html,body{background:#0F0F12}}
-      @media(prefers-color-scheme:light){html,body{background:#f8fafc}}
+      @media(prefers-color-scheme:dark){html,body{background:#090b13}}
+      @media(prefers-color-scheme:light){html,body{background:#f2f5fd}}
     </style>\n    `;
 
       // 插入到 <meta charset> 之后

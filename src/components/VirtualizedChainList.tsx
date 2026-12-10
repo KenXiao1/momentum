@@ -214,7 +214,7 @@ export const VirtualizedChainList: React.FC<VirtualizedChainListProps> =
           id="chain-list-container"
           role="list"
           aria-label={t('virtualizedChainList.taskChainsList')}
-          className={`relative max-h-[calc(100vh-16rem)] overflow-auto rounded-lg border border-gray-200 transition-opacity md:max-h-[calc(100vh-12rem)] dark:border-slate-600 ${isPending ? 'opacity-70' : ''}`}
+          className={`relative max-h-[calc(100vh-16rem)] overflow-auto rounded-lg border border-line transition-opacity md:max-h-[calc(100vh-12rem)] ${isPending ? 'opacity-70' : ''}`}
           onScroll={handleScroll}
           style={{
             height: Math.min(

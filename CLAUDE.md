@@ -11,6 +11,7 @@ Read the documents relevant to the task; this is a map, not a reading checklist.
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | Development and verification                     | [CONTRIBUTING.md](CONTRIBUTING.md)                                                       |
 | Architecture, storage, lifecycle, platform/Tauri | [Architecture](docs/guides/ARCHITECTURE.md)                                              |
+| UI styling, color tokens, Button                 | [Design system](docs/guides/DESIGN_SYSTEM.md)                                            |
 | Product and domain behavior                      | [Documentation index](docs/README.md), [feature overview](docs/FEATURES_OVERVIEW.md)     |
 | Database schema and migrations                   | [Schema](docs/api/DATABASE_SCHEMA.md), [migration guide](docs/guides/apply-migration.md) |
 | Automated tests and manual scenarios             | [Testing guide](docs/guides/TESTING_GUIDE.md)                                            |

@@ -2,6 +2,7 @@ import { InlineTranslation } from '../shared/InlineTranslation';
 import { type Translator } from '../../i18n';
 import type React from 'react';
 import { CheckCircle, Download } from 'lucide-react';
+import { Button } from '../Button';
 
 export const ExportTab: React.FC<{
   chainsCount: number;
@@ -12,10 +13,10 @@ export const ExportTab: React.FC<{
 }> = ({ chainsCount, onExport, exportFailed = false, t }) => (
   <div className="space-y-6">
     <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-700/50 dark:bg-blue-900/20">
-      <h3 className="mb-3 font-chinese text-lg font-bold text-blue-900 dark:text-blue-100">
+      <h3 className="mb-3 text-lg font-bold text-blue-900 dark:text-blue-100">
         {t('importExportModal.exportTab.exportYourData')}
       </h3>
-      <p className="mb-4 font-chinese text-sm leading-relaxed text-blue-700 dark:text-blue-300">
+      <p className="mb-4 text-sm leading-relaxed text-blue-700 dark:text-blue-300">
         {t(
           'importExportModal.exportTab.exportSavesAllYourCurrentDataIncludingChainsStats',
         )}
@@ -33,13 +34,13 @@ export const ExportTab: React.FC<{
             className="flex items-center space-x-2 text-blue-600 dark:text-blue-400"
           >
             <CheckCircle size={16} />
-            <span className="font-chinese text-sm">{text}</span>
+            <span className="text-sm">{text}</span>
           </div>
         ))}
       </div>
     </div>
     <div className="text-center">
-      <p className="mb-4 font-chinese text-gray-600 dark:text-slate-400">
+      <p className="mb-4 text-muted">
         <InlineTranslation
           text={
             chainsCount === 1
@@ -53,20 +54,17 @@ export const ExportTab: React.FC<{
           }}
         />
       </p>
-      <button
-        type="button"
+      <Button
+        size="lg"
         onClick={onExport}
         aria-label={t('importExportModal.exportTab.exportAsJson')}
-        className="gradient-primary mx-auto flex items-center space-x-3 rounded-2xl px-8 py-4 font-chinese font-medium text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+        className="mx-auto"
       >
         <Download size={20} />
         <span>{t('importExportModal.exportTab.exportAsJson')}</span>
-      </button>
+      </Button>
       {exportFailed && (
-        <p
-          role="alert"
-          className="mt-4 font-chinese text-sm text-red-600 dark:text-red-400"
-        >
+        <p role="alert" className="mt-4 text-sm text-red-600 dark:text-red-400">
           {t('importExportModal.exportTab.exportFailed')}
         </p>
       )}

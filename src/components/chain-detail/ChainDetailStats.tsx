@@ -20,13 +20,11 @@ const StatRow: React.FC<StatRowProps> = ({
   if (danger) valueClass = 'text-red-500 font-bold';
   if (blue) valueClass = 'text-blue-500 font-medium';
   if (mono) valueClass += ' font-mono';
-  if (!mono && !success && !danger && !blue) valueClass += ' font-chinese';
+  if (!mono && !success && !danger && !blue) valueClass += '';
 
   return (
     <div className="flex items-center justify-between">
-      <span className="font-chinese text-gray-500 dark:text-slate-400">
-        {label}
-      </span>
+      <span className="text-muted">{label}</span>
       <span className={valueClass}>{value}</span>
     </div>
   );
@@ -48,7 +46,7 @@ export const ChainDetailStats: React.FC<MainStatsProps> = ({
           <span className="font-mono text-5xl font-bold">
             #{chain.currentStreak}
           </span>
-          <p className="font-chinese text-sm text-gray-500">
+          <p className="text-sm text-gray-500">
             {t('chainDetail.chainDetailStats.mainStreak')}
           </p>
         </div>
@@ -64,7 +62,7 @@ export const ChainDetailStats: React.FC<MainStatsProps> = ({
           <span className="font-mono text-3xl font-bold">
             #{chain.auxiliaryStreak}
           </span>
-          <p className="font-chinese text-sm text-gray-500">
+          <p className="text-sm text-gray-500">
             {t('chainDetail.chainDetailStats.bookingStreak')}
           </p>
         </div>
@@ -118,7 +116,7 @@ export const ChainDetailStats: React.FC<MainStatsProps> = ({
         blue
       />
       <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-        <span className="font-chinese text-gray-500 dark:text-slate-400">
+        <span className="text-muted">
           {t('chainDetail.chainDetailStats.successRate')}
         </span>
         <span className="font-mono text-xl font-bold text-primary-500">

@@ -13,7 +13,7 @@ export function RSIPTaskLinkList(props: {
   const { t } = props;
   if (props.links.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-gray-300 p-4 text-sm text-gray-600 dark:border-slate-700 dark:text-slate-400">
+      <p className="rounded-xl border border-dashed border-line-strong p-4 text-sm text-muted">
         {t('rsip.taskLink.rsipTaskLinkList.noIntegrationLinksYet')}
       </p>
     );
@@ -36,9 +36,9 @@ export function RSIPTaskLinkList(props: {
         return (
           <li
             key={link.id}
-            className={`flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/80 px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100 ${link.isActive ? '' : 'opacity-60'}`}
+            className={`flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/80 px-4 py-3 text-sm dark:text-slate-100 ${link.isActive ? '' : 'opacity-60'}`}
           >
-            <p className="font-chinese">{sentence}</p>
+            <p className="">{sentence}</p>
             <div className="flex shrink-0 items-center gap-2">
               <Switch
                 checked={link.isActive}

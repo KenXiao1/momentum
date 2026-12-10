@@ -71,13 +71,9 @@ export class ChunkLoadErrorBoundary extends React.Component<
 
     return (
       <div className="bg-background flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg dark:border-slate-700 dark:bg-slate-900">
-          <h1 className="mb-2 font-chinese text-xl font-bold text-gray-900 dark:text-slate-100">
-            {title}
-          </h1>
-          <p className="mb-6 text-sm text-gray-600 dark:text-slate-300">
-            {description}
-          </p>
+        <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-lg">
+          <h1 className="mb-2 text-xl font-bold text-ink">{title}</h1>
+          <p className="mb-6 text-sm text-body">{description}</p>
           <button
             type="button"
             onClick={this.handleReload}

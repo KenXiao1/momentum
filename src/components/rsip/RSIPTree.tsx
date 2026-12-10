@@ -107,7 +107,7 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
   return (
     <div ref={viewportRef} className="relative h-[60vh] min-h-[400px] w-full">
       {tree.length === 0 ? (
-        <div className="absolute inset-0 flex items-center justify-center font-chinese text-gray-600 dark:text-slate-400">
+        <div className="absolute inset-0 flex items-center justify-center text-muted">
           {t('rsip.rsipTree.noPoliciesYetAddOneFromTheFormAbove')}
         </div>
       ) : (
@@ -246,12 +246,12 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
 
               {reparentingId && (
                 <div className="pointer-events-none absolute top-4 right-4 left-4 z-30">
-                  <div className="pointer-events-auto flex flex-col gap-3 rounded-2xl border border-white/50 bg-white/70 px-4 py-3 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-slate-900/50">
+                  <div className="pointer-events-auto flex flex-col gap-3 rounded-2xl border border-white/50 bg-surface/70 px-4 py-3 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
                     <div className="min-w-0">
-                      <div className="font-chinese text-sm text-gray-900 dark:text-slate-100">
+                      <div className="text-sm text-ink">
                         {t('rsip.rsipTree.selectANewParent')}
                       </div>
-                      <div className="font-chinese text-xs text-gray-600 dark:text-slate-300">
+                      <div className="text-xs text-body">
                         {t('rsip.rsipTree.moving')}
                         <span className="font-semibold">
                           {reparentingTitle ?? reparentingId}
@@ -259,7 +259,7 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
                         {t('rsip.rsipTree.tapANodeToSetAsParentOr')}
                       </div>
                       {relationError && (
-                        <div className="mt-1 font-chinese text-xs text-red-600 dark:text-red-300">
+                        <div className="mt-1 text-xs text-red-600 dark:text-red-300">
                           {relationError}
                         </div>
                       )}
@@ -270,20 +270,20 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
                         onClick={() =>
                           onCommitReparent(reparentingId, undefined)
                         }
-                        className="inline-flex items-center gap-2 rounded-2xl border border-gray-200/60 bg-white/80 px-3 py-2 shadow-xs transition hover:shadow-md dark:border-slate-600/60 dark:bg-slate-800/70"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-line/60 bg-surface/80 px-3 py-2 shadow-xs transition hover:shadow-md"
                       >
                         <CornerUpLeft size={16} />
-                        <span className="font-chinese text-sm">
+                        <span className="text-sm">
                           {t('rsip.rsipTree.makeRoot')}
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={onCancelReparent}
-                        className="inline-flex items-center gap-2 rounded-2xl border border-gray-200/60 bg-white/80 px-3 py-2 shadow-xs transition hover:shadow-md dark:border-slate-600/60 dark:bg-slate-800/70"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-line/60 bg-surface/80 px-3 py-2 shadow-xs transition hover:shadow-md"
                       >
                         <X size={16} />
-                        <span className="font-chinese text-sm">
+                        <span className="text-sm">
                           {t('bettingModal.bettingFormSections.cancel')}
                         </span>
                       </button>
@@ -292,7 +292,7 @@ export const RSIPTree: React.FC<RSIPTreeProps> = ({
                 </div>
               )}
 
-              <p className="pointer-events-none absolute bottom-4 left-4 z-20 hidden rounded-xl bg-white/70 px-3 py-1.5 font-chinese text-xs text-gray-600 backdrop-blur-sm sm:block dark:bg-slate-900/60 dark:text-slate-300">
+              <p className="pointer-events-none absolute bottom-4 left-4 z-20 hidden rounded-xl bg-surface/70 px-3 py-1.5 text-xs text-body backdrop-blur-sm sm:block">
                 {t('rsip.rsipTree.canvasHint')}
               </p>
 

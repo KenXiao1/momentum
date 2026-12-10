@@ -24,7 +24,7 @@ interface RSIPSplitModeSectionProps {
 }
 
 const fieldClass =
-  'rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+  'rounded-xl border border-line bg-surface-subtle px-3 py-2 text-sm dark:text-slate-100';
 
 function isFilled(item: SplitDraftItem): boolean {
   return item.title.trim().length > 0 && item.rule.trim().length > 0;
@@ -76,27 +76,24 @@ export function RSIPSplitModeSection({
         className="focus-ring flex w-full items-start justify-between gap-4 rounded-xl text-left"
       >
         <span>
-          <span
-            id={headingId}
-            className="block text-lg font-semibold text-gray-900 dark:text-slate-100"
-          >
+          <span id={headingId} className="block text-lg font-semibold text-ink">
             {t('rsip.rsipSplitModeSection.heading')}
           </span>
-          <span className="mt-1 block font-chinese text-sm text-gray-600 dark:text-slate-400">
+          <span className="mt-1 block text-sm text-muted">
             {t('rsip.rsipSplitModeSection.explain')}
           </span>
         </span>
         <ChevronDown
           size={20}
           aria-hidden="true"
-          className={`mt-1 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${splitMode ? 'rotate-180' : ''}`}
+          className={`mt-1 shrink-0 text-muted transition-transform ${splitMode ? 'rotate-180' : ''}`}
         />
       </button>
 
       {splitMode && (
         <div id={panelId} className="mt-4 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-gray-600 dark:text-slate-400">
+            <span className="text-sm text-muted">
               {t('rsip.rsipSplitModeSection.templates')}
             </span>
             {splitTemplateKeys.map((templateKey) => (
@@ -104,7 +101,7 @@ export function RSIPSplitModeSection({
                 key={templateKey}
                 type="button"
                 onClick={() => onApplySplitTemplate(templateKey)}
-                className="focus-ring rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+                className="focus-ring rounded-lg bg-surface-subtle px-3 py-1.5 text-xs text-body hover:bg-surface-strong"
               >
                 {getSplitTemplateLabel(templateKey, t)}
               </button>
@@ -124,7 +121,7 @@ export function RSIPSplitModeSection({
           {splitItems.map((item, index) => (
             <div
               key={item.id}
-              className="grid grid-cols-1 gap-2 rounded-xl border border-gray-200 p-3 md:grid-cols-12 dark:border-slate-700"
+              className="grid grid-cols-1 gap-2 rounded-xl border border-line p-3 md:grid-cols-12"
             >
               <input
                 value={item.title}
@@ -148,7 +145,7 @@ export function RSIPSplitModeSection({
                 placeholder={t('rsip.rsipSplitModeSection.subPolicyRule')}
                 className={`md:col-span-5 ${fieldClass}`}
               />
-              <label className="inline-flex items-center gap-2 text-xs text-gray-600 md:col-span-2 md:justify-center dark:text-slate-300">
+              <label className="inline-flex items-center gap-2 text-xs text-body md:col-span-2 md:justify-center">
                 <input
                   type="checkbox"
                   checked={item.isPassive}
@@ -166,7 +163,7 @@ export function RSIPSplitModeSection({
                 aria-label={t('rsip.rsipSplitModeSection.removeRow', {
                   number: index + 1,
                 })}
-                className="focus-ring flex h-9 w-9 items-center justify-center justify-self-end rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 md:col-span-1 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+                className="focus-ring flex h-9 w-9 items-center justify-center justify-self-end rounded-lg text-muted hover:bg-surface-subtle hover:text-ink md:col-span-1"
               >
                 <X size={16} aria-hidden="true" />
               </button>
@@ -176,12 +173,12 @@ export function RSIPSplitModeSection({
           <button
             type="button"
             onClick={onAddSplitRow}
-            className="focus-ring rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="focus-ring rounded-lg border border-dashed border-line-strong px-3 py-1.5 text-xs text-body hover:bg-surface-subtle"
           >
             {t('rsip.rsipSplitModeSection.addSubPolicy')}
           </button>
 
-          <p className="font-chinese text-xs text-gray-600 dark:text-slate-400">
+          <p className="text-xs text-muted">
             {parentTitle
               ? t('rsip.rsipSplitModeSection.goesUnder', {
                   title: parentTitle,
@@ -191,7 +188,7 @@ export function RSIPSplitModeSection({
           {overStrictLimit && (
             <p
               role="status"
-              className="rounded-xl bg-amber-50 px-3 py-2 font-chinese text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
+              className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
             >
               {t('rsip.rsipSplitModeSection.strictKeepOne')}
             </p>
@@ -204,7 +201,7 @@ export function RSIPSplitModeSection({
             className={`rounded-xl px-4 py-2 text-sm font-medium ${
               canSubmit
                 ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                : 'cursor-not-allowed bg-gray-200 text-gray-500 dark:bg-slate-700 dark:text-slate-500'
+                : 'cursor-not-allowed bg-surface-strong text-gray-500 dark:text-slate-500'
             }`}
           >
             {t('rsip.rsipSplitModeSection.addThese', {

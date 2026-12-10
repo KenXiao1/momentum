@@ -4,12 +4,15 @@ import type { FeedResult, PetMood, PetState } from '../../../../types/pet';
 import { toast } from '../../../../utils/toast';
 import { getPlatformCapabilityCenter } from '../../../../utils/platform-capabilities/center';
 import { fireAndForget } from '../../../../utils/fireAndForget';
+import { localPreferences } from '../../../../utils/localPreferences';
 
 export function usePetWidgetController(params: {
   pet: PetState | null;
   mood: PetMood;
   isLoading: boolean;
   hasPet: boolean;
+  /** The adoption prompt opens by itself only after a first completed task. */
+  hasCompletedTask: boolean;
   onCreatePet: (name: string) => Promise<PetState>;
   onFeedPet: () => Promise<FeedResult | null>;
   onUpdatePosition: (x: number, y: number) => Promise<void>;
@@ -23,6 +26,7 @@ export function usePetWidgetController(params: {
     mood,
     isLoading,
     hasPet,
+    hasCompletedTask,
     onCreatePet,
     onFeedPet,
     onUpdatePosition,
@@ -34,7 +38,9 @@ export function usePetWidgetController(params: {
 
   const [isDragging, setIsDragging] = useState(false);
   const [showCreationDialog, setShowCreationDialog] = useState(false);
-  const [dismissedCreationDialog, setDismissedCreationDialog] = useState(false);
+  const [dismissedCreationDialog, setDismissedCreationDialog] = useState(
+    localPreferences.getPetAdoptionPromptDismissed,
+  );
   const [isFeeding, setIsFeeding] = useState(false);
   const capabilityCenter = getPlatformCapabilityCenter();
 
@@ -50,7 +56,7 @@ export function usePetWidgetController(params: {
   const hasDraggedRef = useRef(false);
 
   useEffect(() => {
-    if (!isLoading && !hasPet && !dismissedCreationDialog) {
+    if (!isLoading && !hasPet && hasCompletedTask && !dismissedCreationDialog) {
       // Never open the adoption prompt over a dialog the user is working in;
       // wait until no modal is open.
       let timer: number;
@@ -64,7 +70,13 @@ export function usePetWidgetController(params: {
       timer = window.setTimeout(showWhenNoModalIsOpen, 500);
       return () => window.clearTimeout(timer);
     }
-  }, [dismissedCreationDialog, hasPet, isLoading]);
+  }, [dismissedCreationDialog, hasCompletedTask, hasPet, isLoading]);
+
+  const dismissCreationDialog = useCallback(() => {
+    setShowCreationDialog(false);
+    setDismissedCreationDialog(true);
+    localPreferences.setPetAdoptionPromptDismissed(true);
+  }, []);
 
   const handleFeed = useCallback(async () => {
     if (isFeeding || !pet) return;
@@ -297,7 +309,7 @@ export function usePetWidgetController(params: {
     showCreationDialog,
     setShowCreationDialog,
     dismissedCreationDialog,
-    setDismissedCreationDialog,
+    dismissCreationDialog,
     isFeeding,
     widgetRef,
     hasDraggedRef,

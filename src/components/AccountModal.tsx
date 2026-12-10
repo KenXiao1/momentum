@@ -31,10 +31,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   if (!controller.canUseAuth) {
     accountContent = (
       <div className="py-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 dark:bg-slate-700">
-          <User className="text-gray-400 dark:text-slate-500" size={24} />
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-subtle">
+          <User className="text-faint" size={24} />
         </div>
-        <p className="font-chinese text-gray-600 dark:text-slate-400">
+        <p className="text-muted">
           {controller.t('accountModal.usingLocalStorageNoAccountRequired')}
         </p>
       </div>
@@ -45,7 +45,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         <div className="gradient-primary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg">
           <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
         </div>
-        <p className="font-chinese text-gray-600 dark:text-slate-400">
+        <p className="text-muted">
           {controller.t('accountModal.loadingAccount')}
         </p>
       </div>
@@ -56,7 +56,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 dark:bg-red-900/20">
           <AlertCircle className="text-red-500 dark:text-red-400" size={24} />
         </div>
-        <p className="mb-4 font-chinese text-red-600 dark:text-red-400">
+        <p className="mb-4 text-red-600 dark:text-red-400">
           {controller.error}
         </p>
         <button
@@ -67,7 +67,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
             })
           }
           aria-label={controller.t('accountModal.retryLoadingUserInfo')}
-          className="font-chinese font-medium text-primary-500 transition-colors hover:text-primary-600"
+          className="font-medium text-primary-500 transition-colors hover:text-primary-600"
         >
           {controller.t('accountModal.retry')}
         </button>
@@ -113,10 +113,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   } else {
     accountContent = (
       <div className="py-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 dark:bg-slate-700">
-          <User className="text-gray-400 dark:text-slate-500" size={24} />
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-subtle">
+          <User className="text-faint" size={24} />
         </div>
-        <p className="font-chinese text-gray-600 dark:text-slate-400">
+        <p className="text-muted">
           {controller.t('accountModal.userInfoNotFound')}
         </p>
       </div>
@@ -130,7 +130,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="account-modal-title"
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-800"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-surface shadow-2xl"
         style={{ overscrollBehavior: 'contain' }}
       >
         <AccountModalHeader

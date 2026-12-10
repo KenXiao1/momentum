@@ -5,14 +5,15 @@ import { useStorage } from '../storage/useStorage';
 import { getSafeErrorDetail } from '../utils/errorMessage';
 import { logger } from '../utils/logger';
 import { toast } from '../utils/toast';
+import { Button } from './Button';
 
 /** Supabase Auth's default minimum; a stricter project setting reports its own error. */
 const MIN_PASSWORD_LENGTH = 6;
 
 const inputClassName =
-  'h-14 w-full rounded-2xl border border-violet-200/50 bg-violet-50/50 px-4 font-medium text-slate-800 outline-hidden transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-violet-500/20 dark:bg-violet-900/10 dark:text-white dark:placeholder:text-slate-500';
+  'h-14 w-full rounded-2xl border border-primary-200/50 bg-primary-50/50 px-4 font-medium text-ink outline-hidden transition placeholder:text-faint focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-primary-500/20 dark:bg-primary-900/10';
 const labelClassName =
-  'ml-4 text-[10px] font-bold tracking-widest text-violet-600 uppercase dark:text-violet-400';
+  'ml-4 text-[10px] font-bold tracking-widest text-primary-600 uppercase dark:text-primary-400';
 
 interface PasswordRecoveryFormProps {
   email: string | null | undefined;
@@ -66,13 +67,13 @@ export const PasswordRecoveryForm: React.FC<PasswordRecoveryFormProps> = ({
 
   return (
     <div className="bg-background flex min-h-screen items-center justify-center p-4 font-sans">
-      <div className="glass-panel w-full max-w-md rounded-[40px] p-10 shadow-2xl">
+      <div className="glass-panel w-full max-w-md rounded-4xl p-10 shadow-2xl">
         <div className="mb-10 text-center">
-          <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-800 dark:text-white">
+          <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink">
             {t('passwordRecovery.title')}
           </h2>
           {email && (
-            <p className="text-sm font-medium break-all text-slate-500 dark:text-slate-400">
+            <p className="text-sm font-medium break-all text-muted">
               {t('passwordRecovery.description', { email })}
             </p>
           )}
@@ -121,17 +122,15 @@ export const PasswordRecoveryForm: React.FC<PasswordRecoveryFormProps> = ({
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="flex h-14 w-full items-center justify-center rounded-2xl bg-linear-to-r from-violet-600 to-purple-600 text-sm font-bold tracking-wide text-white shadow-lg shadow-violet-500/25 transition hover:from-violet-700 hover:to-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <Button type="submit" size="lg" fullWidth disabled={saving}>
             {saving ? (
               <Loader2 className="animate-spin" size={20} />
             ) : (
-              t('passwordRecovery.save')
+              <span className="font-semibold">
+                {t('passwordRecovery.save')}
+              </span>
             )}
-          </button>
+          </Button>
         </form>
 
         <div className="mt-6 text-center">
@@ -139,7 +138,7 @@ export const PasswordRecoveryForm: React.FC<PasswordRecoveryFormProps> = ({
             type="button"
             onClick={onDone}
             disabled={saving}
-            className="rounded-sm text-xs font-medium text-slate-500 transition hover:text-slate-700 hover:underline disabled:opacity-50 dark:text-slate-400 dark:hover:text-slate-200"
+            className="rounded-sm text-xs font-medium text-muted transition hover:text-body hover:underline disabled:opacity-50"
           >
             {t('passwordRecovery.skip')}
           </button>

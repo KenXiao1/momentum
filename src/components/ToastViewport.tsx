@@ -126,7 +126,7 @@ export function ToastViewport() {
 
             <button
               onClick={() => dismiss(t.id)}
-              className="focus-ring rounded-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="focus-ring rounded-sm text-muted transition-colors hover:text-body"
               aria-label="Close notification"
             >
               <X className="h-4 w-4" />

@@ -11,6 +11,7 @@ interface PetWidgetProps {
   mood: PetMood;
   isLoading: boolean;
   hasPet: boolean;
+  hasCompletedTask: boolean;
   onCreatePet: (name: string) => Promise<PetState>;
   onFeedPet: () => Promise<FeedResult | null>;
   onUpdatePosition: (x: number, y: number) => Promise<void>;
@@ -25,6 +26,7 @@ export function PetWidget({
   mood,
   isLoading,
   hasPet,
+  hasCompletedTask,
   onCreatePet,
   onFeedPet,
   onUpdatePosition,
@@ -39,7 +41,7 @@ export function PetWidget({
     showCreationDialog,
     setShowCreationDialog,
     dismissedCreationDialog,
-    setDismissedCreationDialog,
+    dismissCreationDialog,
     isFeeding,
     widgetRef,
     hasDraggedRef,
@@ -54,6 +56,7 @@ export function PetWidget({
     mood,
     isLoading,
     hasPet,
+    hasCompletedTask,
     onCreatePet,
     onFeedPet,
     onUpdatePosition,
@@ -68,14 +71,20 @@ export function PetWidget({
   const currentPosition = pet?.isMinimized
     ? pet.minimizedPosition
     : pet?.position;
+  // Before the prompt has opened by itself, and after it was dismissed, the
+  // adoption stays one click away without interrupting the user.
+  const showAdoptButton =
+    !hasPet &&
+    !showCreationDialog &&
+    (dismissedCreationDialog || !hasCompletedTask);
 
   return (
     <>
-      {!hasPet && dismissedCreationDialog && !showCreationDialog && (
+      {showAdoptButton && (
         <button
           type="button"
           onClick={() => setShowCreationDialog(true)}
-          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-gray-200/60 bg-white/90 px-3 py-2 shadow-lg shadow-black/5 backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-xl dark:border-gray-700/60 dark:bg-gray-800/90"
+          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-line/60 bg-surface/90 px-3 py-2 shadow-lg shadow-black/5 backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-xl"
           title={t('pet.widget.petWidget.adoptAPet')}
           aria-label={t('pet.widget.petWidget.adoptAPet')}
         >
@@ -83,10 +92,10 @@ export function PetWidget({
             🥚
           </div>
           <div className="pr-1 text-left leading-tight">
-            <div className="text-sm font-medium text-gray-800 dark:text-gray-100">
+            <div className="text-sm font-medium text-ink">
               {t('pet.widget.petWidget.adoptAPetVariant2')}
             </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="text-xs text-muted">
               {t('pet.widget.petWidget.nameYourNewCompanion')}
             </div>
           </div>
@@ -115,14 +124,14 @@ export function PetWidget({
                   void handleExpand();
                 }
               }}
-              className="cursor-grab rounded-full border border-gray-200/50 bg-white/95 p-2 shadow-lg backdrop-blur-md transition hover:scale-105 hover:shadow-xl active:cursor-grabbing dark:border-gray-700/50 dark:bg-gray-800/95"
+              className="cursor-grab rounded-full border border-line/50 bg-surface/95 p-2 shadow-lg backdrop-blur-md transition hover:scale-105 hover:shadow-xl active:cursor-grabbing"
               title={t('pet.widget.petWidget.expandPet')}
               aria-label={t('pet.widget.petWidget.expandPet')}
             >
               <PetAvatar stage={pet.stage} mood={mood} size="sm" />
             </button>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-gray-200/50 bg-white/95 shadow-lg backdrop-blur-md dark:border-gray-700/50 dark:bg-gray-800/95">
+            <div className="overflow-hidden rounded-2xl border border-line/50 bg-surface/95 shadow-lg backdrop-blur-md">
               <div className="flex items-center justify-between bg-linear-to-r from-green-50 to-emerald-50 px-3 py-2 dark:from-green-900/20 dark:to-emerald-900/20">
                 <button
                   type="button"
@@ -132,7 +141,7 @@ export function PetWidget({
                   aria-label={t('pet.widget.petWidget.dragToMovePet')}
                   title={t('pet.widget.petWidget.dragToMove')}
                 >
-                  <span className="block max-w-24 truncate text-sm font-medium text-gray-700 dark:text-gray-200">
+                  <span className="block max-w-24 truncate text-sm font-medium text-body">
                     {pet.name}
                   </span>
                 </button>
@@ -143,7 +152,7 @@ export function PetWidget({
                       event.stopPropagation();
                       void handleMinimize();
                     }}
-                    className="rounded-sm p-1 transition-colors hover:bg-white/50 dark:hover:bg-gray-700/50"
+                    className="rounded-sm p-1 transition-colors hover:bg-field/50"
                     title={t('pet.widget.petWidget.minimize')}
                     aria-label={t('pet.widget.petWidget.minimize')}
                   >
@@ -169,7 +178,7 @@ export function PetWidget({
                   aria-label={t('pet.widget.petWidget.feed')}
                   className={`mb-2 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 ${
                     pet.hunger <= 5
-                      ? 'cursor-not-allowed bg-gray-100 text-gray-400 dark:bg-gray-700'
+                      ? 'cursor-not-allowed bg-surface-subtle text-gray-400'
                       : 'bg-linear-to-r from-amber-400 to-orange-500 text-white hover:from-amber-500 hover:to-orange-600'
                   } text-sm font-medium transition ${isFeeding ? 'animate-pulse' : ''} `}
                 >
@@ -196,10 +205,7 @@ export function PetWidget({
       {showCreationDialog && (
         <PetCreationDialog
           onSubmit={handleCreatePet}
-          onCancel={() => {
-            setShowCreationDialog(false);
-            setDismissedCreationDialog(true);
-          }}
+          onCancel={dismissCreationDialog}
         />
       )}
     </>

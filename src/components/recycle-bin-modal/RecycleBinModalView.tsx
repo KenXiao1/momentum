@@ -85,7 +85,7 @@ const RecycleBinModalViewComponent: React.FC<RecycleBinModalViewProps> = ({
       <DialogShell
         titleId="recycle-bin-modal-title"
         onClose={onClose}
-        className="flex w-full max-w-7xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-slate-800"
+        className="flex w-full max-w-7xl flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl"
       >
         <Header
           deletedChainsCount={deletedChains.length}

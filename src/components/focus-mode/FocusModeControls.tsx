@@ -1,6 +1,7 @@
 import type { ActiveSession, Chain } from '../../types';
 import { CheckCircle, Settings } from 'lucide-react';
 import { useI18n } from '../../i18n';
+import { Button } from '../Button';
 
 interface FocusModeControlsProps {
   session: ActiveSession;
@@ -37,23 +38,15 @@ export function FocusModeControls({
         <div className="flex flex-wrap items-center justify-center gap-3">
           {isDurationless ? (
             <>
-              <button
-                type="button"
-                onClick={onPauseClick}
-                className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-gray-300 bg-(--surface-raised) px-5 py-3 font-chinese font-medium text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-950 dark:border-slate-600 dark:text-slate-200 dark:hover:text-white"
-              >
+              <Button variant="secondary" size="lg" onClick={onPauseClick}>
                 <Settings size={16} />
                 <span>{t('focusMode.focusModeControls.pause')}</span>
-              </button>
+              </Button>
               {(!chain.minimumDuration || chain.minimumDuration === 0) && (
-                <button
-                  type="button"
-                  onClick={onEarlyCompleteClick}
-                  className="focus-ring flex min-h-12 items-center gap-2 rounded-xl bg-gray-950 px-7 py-3 font-chinese font-semibold text-white transition-colors hover:bg-green-700 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-green-300"
-                >
+                <Button size="lg" onClick={onEarlyCompleteClick}>
                   <CheckCircle size={20} />
                   <span>{t('focusMode.focusModeControls.complete')}</span>
-                </button>
+                </Button>
               )}
 
               {chain.minimumDuration && chain.minimumDuration > 0 && (
@@ -62,7 +55,7 @@ export function FocusModeControls({
                     <button
                       type="button"
                       onClick={onEarlyCompleteClick}
-                      className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3 font-chinese font-medium text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
+                      className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3 font-medium text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
                     >
                       <CheckCircle size={16} />
                       <span>
@@ -70,32 +63,24 @@ export function FocusModeControls({
                       </span>
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={onEarlyCompleteClick}
-                      className="focus-ring flex min-h-12 items-center gap-2 rounded-xl bg-gray-950 px-7 py-3 font-chinese font-semibold text-white transition-colors hover:bg-green-700 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-green-300"
-                    >
+                    <Button size="lg" onClick={onEarlyCompleteClick}>
                       <CheckCircle size={20} />
                       <span>{t('focusMode.focusModeControls.complete')}</span>
-                    </button>
+                    </Button>
                   )}
                 </>
               )}
             </>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={onPauseClick}
-                className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-gray-300 bg-(--surface-raised) px-5 py-3 font-chinese font-medium text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-950 dark:border-slate-600 dark:text-slate-200 dark:hover:text-white"
-              >
+              <Button variant="secondary" size="lg" onClick={onPauseClick}>
                 <Settings size={16} />
                 <span>{t('focusMode.focusModeControls.pause')}</span>
-              </button>
+              </Button>
               <button
                 type="button"
                 onClick={onEarlyCompleteClick}
-                className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3 font-chinese font-medium text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
+                className="focus-ring flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-5 py-3 font-medium text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
               >
                 <CheckCircle size={16} />
                 <span>{t('focusMode.focusModeControls.completeEarly')}</span>
@@ -107,7 +92,7 @@ export function FocusModeControls({
 
       {session.isPaused && (
         <div className="flex flex-col items-center justify-center gap-4">
-          <div className="font-chinese text-gray-700 dark:text-gray-300">
+          <div className="text-body">
             {autoResumeAt
               ? t(
                   'focusMode.focusModeControls.pausedAutoResumeInResumeCountdownMinutesMResumeCountdownSecondsS',
@@ -125,21 +110,17 @@ export function FocusModeControls({
                 )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onResumeNow}
-              className="focus-ring min-h-12 rounded-xl bg-gray-950 px-6 py-3 font-chinese font-semibold text-white transition-colors hover:bg-green-700 dark:bg-slate-100 dark:text-slate-950"
-            >
+            <Button size="lg" onClick={onResumeNow}>
               {t('focusMode.focusModeControls.resume')}
-            </button>
+            </Button>
             {autoResumeAt && (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="lg"
                 onClick={onCancelAutoResume}
-                className="focus-ring min-h-12 rounded-xl border border-gray-300 bg-(--surface-raised) px-6 py-3 font-chinese text-gray-800 transition-colors hover:bg-gray-100 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
               >
                 {t('focusMode.focusModeControls.cancelAutoResume')}
-              </button>
+              </Button>
             )}
           </div>
         </div>

@@ -68,10 +68,10 @@ export const rsipTypeColorMap: Record<
   }
 > = {
   policy: {
-    badge: 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-slate-200',
+    badge: 'bg-surface-subtle text-body',
     ring: 'ring-gray-400 dark:ring-gray-500',
-    bg: 'bg-gray-100 dark:bg-slate-800',
-    border: 'border-gray-300 dark:border-slate-600',
+    bg: 'bg-surface-subtle',
+    border: 'border-line-strong',
   },
   habit: {
     badge: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200',
@@ -107,10 +107,10 @@ export const rsipTypeColorMap: Record<
   },
   trigger: {
     badge:
-      'bg-indigo-100 dark:bg-indigo-900/20 text-indigo-800 dark:text-indigo-200',
-    ring: 'ring-indigo-400 dark:ring-indigo-600',
-    bg: 'bg-indigo-100 dark:bg-indigo-900/40',
-    border: 'border-indigo-300 dark:border-indigo-700',
+      'bg-primary-100 dark:bg-primary-900/20 text-primary-800 dark:text-primary-200',
+    ring: 'ring-primary-400 dark:ring-primary-600',
+    bg: 'bg-primary-100 dark:bg-primary-900/40',
+    border: 'border-primary-300 dark:border-primary-700',
   },
   reminder: {
     badge:

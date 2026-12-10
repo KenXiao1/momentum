@@ -30,7 +30,7 @@ export function ChainCardSummary({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-chinese text-2xl font-bold text-gray-900 transition-colors group-hover:text-primary-500 dark:text-slate-100">
+            <h3 className="truncate text-2xl font-bold text-ink transition-colors group-hover:text-primary-500">
               {chain.name}
             </h3>
             {chain.type === 'group' ? (
@@ -46,10 +46,10 @@ export function ChainCardSummary({
             )}
           </div>
         </div>
-        <p className="mb-3 truncate font-mono text-sm tracking-wide text-gray-600 dark:text-slate-400">
+        <p className="mb-3 truncate font-mono text-sm tracking-wide text-muted">
           {getTriggerLabel(chain.trigger, language)}
         </p>
-        <p className="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+        <p className="line-clamp-2 text-sm leading-relaxed text-body">
           {chain.description}
         </p>
       </div>

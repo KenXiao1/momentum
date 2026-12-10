@@ -1,25 +1,251 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('../src');
 
-@config '../tailwind.config.js';
-
-/* ThemeToggle puts `dark` on <html>; match the v3 `darkMode: 'class'` scope. */
+/* ThemeToggle puts `dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  Design tokens. See docs/guides/DESIGN_SYSTEM.md.
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Components use the semantic utilities registered below (bg-surface,
+  text-muted, border-line, bg-ink ...). Their values switch with the theme, so
+  they need no `dark:` variant. Raw palettes (gray-*, slate-*) are for cases
+  the tokens do not cover.
 */
+@theme {
+  /* Brand scale: lightness falls monotonically from 50 to 950, so a
+     500 -> 600 -> 700 hover always darkens. Values follow Tailwind's indigo. */
+  --color-primary-50: oklch(96.2% 0.018 272.314);
+  --color-primary-100: oklch(93% 0.034 272.788);
+  --color-primary-200: oklch(87% 0.065 274.039);
+  --color-primary-300: oklch(78.5% 0.115 274.713);
+  --color-primary-400: oklch(67.3% 0.182 276.935);
+  --color-primary-500: oklch(58.5% 0.233 277.117);
+  --color-primary-600: oklch(51.1% 0.262 276.966);
+  --color-primary-700: oklch(45.7% 0.24 277.023);
+  --color-primary-800: oklch(39.8% 0.195 277.366);
+  --color-primary-900: oklch(35.9% 0.144 278.697);
+  --color-primary-950: oklch(25.7% 0.09 281.288);
+
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --animate-scale-in: scale-in 0.2s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-bounce-gentle: bounce-gentle 2s ease-in-out infinite;
+  --animate-toast-enter: toast-enter 220ms ease-out;
+  --animate-toast-exit: toast-exit 220ms ease-in forwards;
+  /* Untimed focus session */
+  --animate-breathe-ring: breathe-ring 4s ease-in-out infinite;
+  /* Streak reaches 7/30/100 */
+  --animate-milestone-glow: milestone-glow 2s ease-in-out infinite;
+  /* Task completion */
+  --animate-completion-pop: completion-pop 0.5s
+    cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @keyframes scale-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes bounce-gentle {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes toast-enter {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes toast-exit {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes breathe-ring {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes milestone-glow {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    50% {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 6px rgb(245 158 11 / 0.7));
+    }
+  }
+
+  @keyframes completion-pop {
+    0% {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+    80% {
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* `inline` makes each utility read the variable itself, so the `.dark` values
+   below apply without a `dark:` variant. */
+@theme inline {
+  --font-sans: var(--font-ui);
+
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-raised);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-strong: var(--surface-strong);
+  --color-field: var(--surface-field);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-strong);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-on-ink: var(--text-on-ink);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+}
+
 @layer base {
+  :root {
+    --safe-area-top: env(safe-area-inset-top);
+    --safe-area-bottom: env(safe-area-inset-bottom);
+    --safe-area-left: env(safe-area-inset-left);
+    --safe-area-right: env(safe-area-inset-right);
+
+    /* Latin UI: system font first; CJK fonts only cover user-entered text. */
+    --font-ui:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'PingFang SC',
+      'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
+
+    /* Page */
+    --surface-canvas: oklch(97% 0.012 275);
+    /* Cards and panels */
+    --surface-raised: oklch(99% 0.006 275);
+    /* Inset fills, tracks, chips */
+    --surface-subtle: oklch(96% 0.012 275);
+    /* Hover on a subtle fill, progress tracks, disabled controls */
+    --surface-strong: oklch(92.5% 0.016 275);
+    /* Inputs, selects, the selected segment of a track */
+    --surface-field: oklch(100% 0 0);
+    --border-subtle: oklch(90% 0.018 275);
+    --border-strong: oklch(84% 0.022 275);
+    /* Headings and primary text; also the fill of inverted buttons */
+    --text-strong: oklch(23% 0.025 275);
+    --text-body: oklch(37% 0.03 275);
+    --text-muted: oklch(47% 0.03 275);
+    /* Placeholders and disabled text */
+    --text-faint: oklch(62% 0.025 275);
+    /* Text on a --text-strong fill */
+    --text-on-ink: oklch(99% 0.006 275);
+    --accent: oklch(55% 0.2 276);
+    --accent-strong: oklch(47% 0.21 276);
+  }
+
+  /* Chinese UI: CJK fonts first, so Chinese punctuation keeps its full-width
+     forms. I18nProvider keeps <html lang> in step with the UI language. */
+  :root:lang(zh) {
+    --font-ui:
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      'WenQuanYi Micro Hei', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      system-ui, sans-serif;
+  }
+
+  .dark {
+    --surface-canvas: oklch(15% 0.018 275);
+    --surface-raised: oklch(20% 0.022 275);
+    --surface-subtle: oklch(25% 0.025 275);
+    --surface-strong: oklch(31% 0.028 275);
+    --surface-field: oklch(29% 0.026 275);
+    --border-subtle: oklch(35% 0.03 275);
+    --border-strong: oklch(44% 0.032 275);
+    --text-strong: oklch(94% 0.012 275);
+    --text-body: oklch(85% 0.018 275);
+    --text-muted: oklch(72% 0.025 275);
+    --text-faint: oklch(60% 0.025 275);
+    --text-on-ink: oklch(15% 0.018 275);
+    --accent: oklch(68% 0.17 276);
+    --accent-strong: oklch(76% 0.13 276);
+  }
+
+  /* Tailwind 4 defaults borders to currentcolor; keep a neutral default that
+     follows the theme. */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--border-subtle);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    background-color: var(--surface-canvas);
+    color: var(--text-strong);
+    @apply antialiased selection:bg-ink selection:text-on-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+  }
+
+  #root {
+    min-height: 100vh;
   }
 }
 
@@ -61,8 +287,6 @@
   }
 
   .dark .bento-card {
-    border-color: var(--border-subtle);
-    background-color: var(--surface-raised);
     box-shadow: none;
   }
 
@@ -78,31 +302,15 @@
     box-shadow: none;
   }
 
+  /* Brand mark: logo tiles and illustrations, not buttons (use <Button>). */
   .gradient-primary {
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
-  }
-
-  .gradient-dark {
-    background: linear-gradient(135deg, #0b1220 0%, #111827 56%, #0b1220 100%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-
-  .dark .gradient-dark {
-    background: linear-gradient(
-      135deg,
-      rgba(71, 85, 105, 0.88) 0%,
-      rgba(51, 65, 85, 0.82) 56%,
-      rgba(71, 85, 105, 0.88) 100%
-    );
-    border-color: rgba(148, 163, 184, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
 
 @layer utilities {
   .focus-ring {
-    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
   }
 
   .glass-panel {
@@ -110,7 +318,7 @@
   }
 
   .nav-glass {
-    @apply border-b border-gray-200/30 bg-white/70 backdrop-blur-[20px] dark:border-white/10 dark:bg-black/70;
+    @apply border-b border-line/30 bg-white/70 backdrop-blur-[20px] dark:border-white/10 dark:bg-black/70;
   }
 
   .intro-principle-ill--timeline {
@@ -125,202 +333,7 @@
   }
 }
 
-@layer base {
-  :root {
-    --safe-area-top: env(safe-area-inset-top);
-    --safe-area-bottom: env(safe-area-inset-bottom);
-    --safe-area-left: env(safe-area-inset-left);
-    --safe-area-right: env(safe-area-inset-right);
-    --font-sans:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --font-chinese:
-      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-      'WenQuanYi Micro Hei', system-ui, sans-serif;
-    --font-mono:
-      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-    --surface-canvas: oklch(97% 0.012 275);
-    --surface-raised: oklch(99% 0.006 275);
-    --surface-subtle: oklch(94% 0.018 275);
-    --border-subtle: oklch(87% 0.024 275);
-    --text-strong: oklch(23% 0.025 275);
-    --text-muted: oklch(47% 0.03 275);
-    --accent: oklch(55% 0.2 276);
-    --accent-strong: oklch(47% 0.21 276);
-  }
-
-  .dark {
-    --surface-canvas: oklch(15% 0.018 275);
-    --surface-raised: oklch(20% 0.022 275);
-    --surface-subtle: oklch(24% 0.025 275);
-    --border-subtle: oklch(32% 0.03 275);
-    --text-strong: oklch(94% 0.012 275);
-    --text-muted: oklch(72% 0.025 275);
-    --accent: oklch(68% 0.17 276);
-    --accent-strong: oklch(76% 0.13 276);
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-sans);
-    background-color: var(--surface-canvas);
-    color: var(--text-strong);
-    @apply antialiased selection:bg-gray-900 selection:text-white dark:bg-[#0F0F12] dark:text-[#F2F2F7] dark:selection:bg-white dark:selection:text-black;
-  }
-
-  .font-chinese {
-    font-family: var(--font-chinese);
-  }
-
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-chinese);
-    font-weight: 700;
-  }
-
-  #root {
-    min-height: 100vh;
-  }
-}
-
-/* Toast animations */
-@keyframes toast-enter {
-  from {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes toast-exit {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
-.animate-toast-enter {
-  animation: toast-enter 220ms ease-out;
-}
-
-.animate-toast-exit {
-  animation: toast-exit 220ms ease-in forwards;
-}
-
-/* Custom Animation classes */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Pet animations */
-@keyframes bounce-gentle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes scale-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-bounce-gentle {
-  animation: bounce-gentle 2s ease-in-out infinite;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.2s ease-out forwards;
-}
-
-/* 呼吸圆环 — 无时长任务专注状态 */
-@keyframes breatheRing {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.animate-breathe-ring {
-  animation: breatheRing 4s ease-in-out infinite;
-}
-
-/* 里程碑火焰光晕 — 条纹达到 7/30/100 时 */
-@keyframes milestoneGlow {
-  0%,
-  100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 0px transparent);
-  }
-  50% {
-    transform: scale(1.06);
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7));
-  }
-}
-.animate-milestone-glow {
-  animation: milestoneGlow 2s ease-in-out infinite;
-}
-
-/* 任务完成庆祝弹跳 */
-@keyframes completionPop {
-  0% {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-  80% {
-    transform: scale(0.95);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.animate-completion-pop {
-  animation: completionPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* 专注模式 — 暂停状态过渡 */
+/* Focus mode: paused state */
 .focus-paused {
   filter: brightness(0.65) saturate(0.7);
   transition: filter 0.4s ease;
@@ -360,7 +373,7 @@
   }
 }
 
-/* 避免主题切换时在 Chromium/WebView 出现卡片白色占位延迟渲染 */
+/* Avoid a delayed white card placeholder in Chromium/WebView when switching theme */
 .chain-card-item {
   content-visibility: visible;
 }

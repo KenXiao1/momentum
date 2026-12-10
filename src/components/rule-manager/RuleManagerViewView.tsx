@@ -51,9 +51,9 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
   if (loading) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-        <div className="rounded-3xl bg-white p-8 dark:bg-gray-800">
+        <div className="rounded-3xl bg-surface p-8">
           <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-primary-500"></div>
-          <p className="mt-4 text-center text-gray-600 dark:text-gray-400">
+          <p className="mt-4 text-center text-muted">
             {t('ruleManager.ruleManagerViewView.loadingRules')}
           </p>
         </div>
@@ -83,10 +83,10 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="rule-manager-title"
-        className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-gray-800"
+        className="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-3xl bg-surface shadow-2xl"
         style={{ maxWidth: 'min(1152px, 100vw - 2rem)' }}
       >
-        <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-gray-700">
+        <div className="flex items-center justify-between border-b border-line p-6">
           <div className="flex items-center space-x-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-500/20">
               <Settings className="text-primary-500" size={20} />
@@ -94,11 +94,11 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
             <div>
               <h2
                 id="rule-manager-title"
-                className="text-2xl font-bold text-gray-900 dark:text-white"
+                className="text-2xl font-bold text-ink"
               >
                 {t('ruleManager.ruleManagerViewView.exceptionRules')}
               </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-muted">
                 {t(
                   'ruleManager.ruleManagerViewView.manageExceptionRulesForPausingOrEarlyCompletion',
                 )}
@@ -109,7 +109,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
           <div className="flex items-center space-x-2">
             <button
               onClick={() => void handleExportRules()}
-              className="flex items-center space-x-2 rounded-xl bg-gray-100 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="flex items-center space-x-2 rounded-xl bg-surface-subtle px-4 py-2 text-body transition-colors hover:bg-surface-strong"
             >
               <Download size={16} />
               <span>{t('ruleManager.ruleManagerViewView.export')}</span>
@@ -125,7 +125,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
 
             <button
               onClick={onClose}
-              className="rounded-xl bg-gray-100 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="rounded-xl bg-surface-subtle px-4 py-2 text-body transition-colors hover:bg-surface-strong"
             >
               {t('accountModal.close')}
             </button>
@@ -147,7 +147,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
 
         <div className="flex h-[calc(90vh-120px)]">
           <div className="flex flex-1 flex-col">
-            <div className="border-b border-gray-200 p-6 dark:border-gray-700">
+            <div className="border-b border-line p-6">
               <div className="flex items-center space-x-4">
                 <div className="relative flex-1">
                   <Search
@@ -161,7 +161,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
                     )}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-white py-2 pr-4 pl-10 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                    className="w-full rounded-xl border border-line-strong bg-field py-2 pr-4 pl-10 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
                   />
                 </div>
 
@@ -170,7 +170,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
                   onChange={(e) =>
                     setTypeFilter(e.target.value as ExceptionRuleType | 'all')
                   }
-                  className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                  className="rounded-xl border border-line-strong bg-field px-4 py-2 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
                 >
                   <option value="all">
                     {t('ruleManager.ruleManagerViewView.allTypes')}
@@ -186,7 +186,7 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:ring-2 focus:ring-primary-500 focus:outline-hidden dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                  className="rounded-xl border border-line-strong bg-field px-4 py-2 text-ink focus:ring-2 focus:ring-primary-500 focus:outline-hidden"
                 >
                   <option value="usage">
                     {t('ruleManager.ruleManagerViewView.mostUsed')}
@@ -204,15 +204,15 @@ export const RuleManagerViewView: React.FC<RuleManagerViewViewProps> = ({
             <div className="flex-1 overflow-y-auto p-6">
               {filteredRules.length === 0 ? (
                 <div className="py-12 text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-subtle">
                     <Filter className="text-gray-400" size={24} />
                   </div>
-                  <h3 className="mb-2 text-lg font-medium text-gray-900 dark:text-white">
+                  <h3 className="mb-2 text-lg font-medium text-ink">
                     {searchQuery || typeFilter !== 'all'
                       ? t('ruleManager.ruleManagerViewView.noMatchingRules')
                       : t('ruleManager.ruleManagerViewView.noRulesYet')}
                   </h3>
-                  <p className="mb-4 text-gray-500 dark:text-gray-400">
+                  <p className="mb-4 text-muted">
                     {searchQuery || typeFilter !== 'all'
                       ? t(
                           'ruleManager.ruleManagerViewView.tryAdjustingYourSearchOrFilters',

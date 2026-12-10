@@ -99,7 +99,7 @@ export function TagPicker({
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-1 rounded-full border border-dashed border-gray-300 px-3 py-1 text-sm text-gray-600 hover:border-violet-400 hover:text-violet-600 dark:border-slate-600 dark:text-slate-300"
+            className="inline-flex items-center gap-1 rounded-full border border-dashed border-line-strong px-3 py-1 text-sm text-body hover:border-violet-400 hover:text-violet-600"
           >
             <Plus size={14} />
             {t('chainTags.newTag')}
@@ -109,7 +109,7 @@ export function TagPicker({
           <button
             type="button"
             onClick={() => setManaging(true)}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm text-gray-500 hover:text-violet-600 dark:text-slate-400"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm text-muted hover:text-violet-600"
           >
             <Settings2 size={14} />
             {t('chainTags.manage')}
@@ -118,7 +118,7 @@ export function TagPicker({
       </div>
 
       {creating && (
-        <div className="space-y-3 rounded-2xl border border-gray-200 p-4 dark:border-slate-600">
+        <div className="space-y-3 rounded-2xl border border-line p-4">
           <input
             aria-label={t('chainTags.namePlaceholder')}
             placeholder={t('chainTags.namePlaceholder')}
@@ -126,7 +126,7 @@ export function TagPicker({
             maxLength={60}
             onChange={(event) => setName(event.target.value)}
             onKeyDown={onKeyDown}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           <ColorSwatches
             value={color}
@@ -146,7 +146,7 @@ export function TagPicker({
                 setCreating(false);
                 setError(null);
               }}
-              className="rounded-xl px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="rounded-xl px-3 py-1.5 text-sm text-body hover:bg-surface-subtle"
             >
               {t('chainTags.cancel')}
             </button>

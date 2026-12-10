@@ -43,4 +43,40 @@ describe('Dashboard sections', () => {
     expect(screen.getByTestId('dashboard-hero')).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-empty-state')).toBeInTheDocument();
   });
+
+  it('shows no check-in card or chain-picking hint to a new local-mode user', () => {
+    const mockStorage = {
+      kind: 'local',
+      getDeletedChains: vi.fn().mockResolvedValue([]),
+    };
+
+    render(
+      <I18nProvider>
+        <StorageProvider storage={mockStorage as any}>
+          <Dashboard
+            chains={[]}
+            scheduledSessions={[]}
+            onCreateChain={vi.fn()}
+            onCreateTaskGroup={vi.fn()}
+            onOpenRSIP={vi.fn()}
+            onStartChain={vi.fn()}
+            onScheduleChain={vi.fn()}
+            onViewChainDetail={vi.fn()}
+            onCancelScheduledSession={vi.fn()}
+            onCompleteBooking={vi.fn()}
+            onDeleteChain={vi.fn()}
+            onImportChains={vi.fn().mockResolvedValue(undefined)}
+            onRestoreChains={vi.fn()}
+            onPermanentDeleteChains={vi.fn()}
+          />
+        </StorageProvider>
+      </I18nProvider>,
+    );
+
+    expect(screen.getByTestId('dashboard-empty-state')).toBeInTheDocument();
+    expect(screen.queryByText('Daily Check-in')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Choose a chain and begin'),
+    ).not.toBeInTheDocument();
+  });
 });

@@ -19,10 +19,8 @@ export function ChainInfoCard({
     <div className={`mx-6 mt-4 rounded-2xl border p-4 ${actionBg}`}>
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-medium text-gray-900 dark:text-white">
-            {sessionContext.chainName}
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <h3 className="font-medium text-ink">{sessionContext.chainName}</h3>
+          <p className="text-sm text-muted">
             {translate(
               language === 'zh' ? 'zh' : 'en',
               'ruleSelectionDialog.chainInfoCard.elapsedMathFloorSessionContextElapsedTime60Min',

@@ -76,22 +76,21 @@ export const BookingSettingsSection: React.FC<BookingSettingsSectionProps> =
             <div className="mb-3 flex items-center gap-3">
               <CheckCircle className="text-blue-500" size={18} />
               <div className="min-w-0">
-                <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+                <h4
+                  id="auxiliary-completion-trigger-label"
+                  className="text-base font-semibold text-ink"
+                >
                   {t(
                     'taskGroupEditor.bookingSettingsSection.completionCondition',
                   )}
                 </h4>
-                <p className="font-mono text-[11px] text-gray-500">
-                  {t(
-                    'chainEditor.auxiliaryChainSettingsSection.completionCondition',
-                  )}
-                </p>
               </div>
             </div>
 
             <input
               type="text"
               id="auxiliary-completion-trigger"
+              aria-labelledby="auxiliary-completion-trigger-label"
               name="auxiliaryCompletionTrigger"
               value={getTriggerLabel(auxiliaryCompletionTrigger, language)}
               onChange={(e) =>
@@ -100,22 +99,22 @@ export const BookingSettingsSection: React.FC<BookingSettingsSectionProps> =
               placeholder={t(
                 'taskGroupEditor.bookingSettingsSection.eGOpenTheFirstSubtaskPrepareYourMaterials',
               )}
-              className={`w-full border bg-gray-50 dark:bg-slate-700 ${
+              className={`w-full border bg-surface-subtle ${
                 errors.auxiliaryCompletionTrigger
                   ? ERROR_INPUT_BORDER_CLASSES
-                  : 'border-gray-200 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600'
-              } rounded-2xl px-4 py-3 font-chinese text-gray-900 placeholder-gray-400 transition duration-300 focus:ring-2 focus:outline-hidden dark:text-slate-100 dark:placeholder-slate-400`}
+                  : 'border-line focus:border-blue-500 focus:ring-blue-500/20'
+              } rounded-2xl px-4 py-3 text-ink placeholder-faint transition duration-300 focus:ring-2 focus:outline-hidden`}
               required
             />
 
             {errors.auxiliaryCompletionTrigger && (
-              <p className="mt-2 font-chinese text-sm text-red-600 dark:text-red-400">
+              <p className="mt-2 text-sm text-red-600 dark:text-red-400">
                 {errors.auxiliaryCompletionTrigger}
               </p>
             )}
 
-            <details className="mt-3 text-xs text-gray-500 dark:text-slate-400">
-              <summary className="cursor-pointer font-chinese">
+            <details className="mt-3 text-xs text-muted">
+              <summary className="cursor-pointer">
                 {t('chainEditor.auxiliaryChainSettingsSection.note')}
               </summary>
               <p className="mt-2 leading-relaxed">

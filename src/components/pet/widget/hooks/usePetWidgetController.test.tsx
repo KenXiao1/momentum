@@ -54,6 +54,7 @@ function createParams(
     mood: 'happy',
     isLoading: false,
     hasPet: pet !== null,
+    hasCompletedTask: true,
     onCreatePet: vi.fn(async (name: string) => createPet({ name })),
     onFeedPet: vi.fn(async () => null),
     onUpdatePosition: vi.fn(async () => undefined),
@@ -88,6 +89,7 @@ function attachWidget(
 describe('usePetWidgetController', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
   });
 
   afterEach(() => {
@@ -115,6 +117,45 @@ describe('usePetWidgetController', () => {
     const clearTimeoutSpy = vi.spyOn(window, 'clearTimeout');
     unmount();
     expect(clearTimeoutSpy).toHaveBeenCalled();
+  });
+
+  it('does not open the creation dialog by itself before a task is completed', () => {
+    vi.useFakeTimers();
+    const params = createParams({
+      pet: null,
+      hasPet: false,
+      hasCompletedTask: false,
+    });
+    const { result } = renderHook(() => usePetWidgetController(params));
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(result.current.showCreationDialog).toBe(false);
+    expect(result.current.dismissedCreationDialog).toBe(false);
+  });
+
+  it('remembers a dismissed creation dialog after the widget remounts', () => {
+    vi.useFakeTimers();
+    const params = createParams({ pet: null, hasPet: false });
+    const first = renderHook(() => usePetWidgetController(params));
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(first.result.current.showCreationDialog).toBe(true);
+
+    act(() => first.result.current.dismissCreationDialog());
+    expect(first.result.current.showCreationDialog).toBe(false);
+    first.unmount();
+
+    const second = renderHook(() => usePetWidgetController(params));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(second.result.current.dismissedCreationDialog).toBe(true);
+    expect(second.result.current.showCreationDialog).toBe(false);
   });
 
   it('waits for an open modal dialog to close before opening the creation dialog', () => {

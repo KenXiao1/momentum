@@ -19,11 +19,11 @@ function getModeButtonClass(
   active: boolean,
 ): string {
   if (!active) {
-    return 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-200';
+    return 'bg-surface-subtle text-body';
   }
   return mode === 'task_to_rsip'
     ? 'bg-emerald-600 text-white'
-    : 'bg-indigo-600 text-white';
+    : 'bg-primary-600 text-white';
 }
 
 export function RSIPTaskLinkPanel(props: RSIPTaskLinkPanelProps) {
@@ -46,12 +46,8 @@ export function RSIPTaskLinkPanel(props: RSIPTaskLinkPanelProps) {
   return (
     <div className="space-y-4">
       <div className="bento-card">
-        <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-slate-100">
-          {title}
-        </h2>
-        <p className="font-chinese text-sm text-gray-600 dark:text-slate-300">
-          {missing ?? description}
-        </p>
+        <h2 className="mb-2 text-xl font-bold text-ink">{title}</h2>
+        <p className="text-sm text-body">{missing ?? description}</p>
         {!missing && (
           <>
             <div

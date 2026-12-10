@@ -27,18 +27,19 @@ const DurationSectionComponent: React.FC<DurationSectionProps> = ({
     <div className="mb-3 flex items-center gap-3">
       <Hourglass className="text-blue-500" size={18} />
       <div className="min-w-0">
-        <h4 className="font-chinese text-base font-semibold text-gray-900 dark:text-slate-100">
+        <h4
+          id="auxiliary-duration-label"
+          className="text-base font-semibold text-ink"
+        >
           {t('chainDetail.chainDetailStats.bookingDuration')}
         </h4>
-        <p className="font-mono text-[11px] text-gray-500">
-          {t('chainEditor.auxiliaryChainSettingsSection.bookingDuration')}
-        </p>
       </div>
     </div>
 
     <div className="space-y-4">
       <select
         id="auxiliary-duration"
+        aria-labelledby="auxiliary-duration-label"
         name="auxiliaryDuration"
         value={isCustomAuxiliaryDuration ? 'custom' : auxiliaryDuration}
         onChange={(e) => {
@@ -48,24 +49,17 @@ const DurationSectionComponent: React.FC<DurationSectionProps> = ({
             onAuxiliaryDurationModeChange(false, Number(e.target.value));
           }
         }}
-        className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-chinese text-gray-900 transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100"
+        className="w-full rounded-2xl border border-line bg-surface-subtle px-4 py-3 text-ink transition duration-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
         required
       >
         {AUXILIARY_DURATION_PRESETS.map((preset) => (
-          <option
-            key={preset}
-            value={preset}
-            className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
-          >
+          <option key={preset} value={preset} className="bg-field text-ink">
             {t('chainEditor.auxiliaryChainSettingsSection.presetMin', {
               preset: preset,
             })}
           </option>
         ))}
-        <option
-          value="custom"
-          className="bg-white text-gray-900 dark:bg-slate-700 dark:text-slate-100"
-        >
+        <option value="custom" className="bg-field text-ink">
           {t('chainEditor.auxiliaryChainSettingsSection.customDuration')}
         </option>
       </select>

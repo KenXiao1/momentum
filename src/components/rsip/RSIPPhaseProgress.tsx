@@ -25,7 +25,7 @@ export function RSIPPhaseProgress({ node, now }: RSIPPhaseProgressProps) {
 
   return (
     <div className="space-y-1.5">
-      <p className="font-chinese text-xs text-slate-600 dark:text-white/60">
+      <p className="text-xs text-slate-600 dark:text-white/60">
         {outlook
           ? t('rsip.rsipPhaseProgress.toNextPhase', {
               days: outlook.remainingDays,

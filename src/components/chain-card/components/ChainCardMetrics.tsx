@@ -60,7 +60,7 @@ export function ChainCardMetrics({
                 className="text-primary-400 dark:text-primary-500"
                 aria-hidden="true"
               />
-              <span className="font-chinese text-xs font-semibold text-primary-600 dark:text-primary-400">
+              <span className="text-xs font-semibold text-primary-600 dark:text-primary-400">
                 {t('chainCard.chainCardMetrics.startFirstChain')}
               </span>
             </div>
@@ -74,7 +74,7 @@ export function ChainCardMetrics({
               </span>
             </div>
           )}
-          <div className="font-chinese text-xs font-medium text-gray-600 dark:text-slate-400">
+          <div className="text-xs font-medium text-muted">
             {t('chainCard.chainCardMetrics.mainStreak')}
           </div>
         </div>
@@ -86,7 +86,7 @@ export function ChainCardMetrics({
                 className="text-blue-400 dark:text-blue-500"
                 aria-hidden="true"
               />
-              <span className="font-chinese text-xs font-semibold text-blue-500 dark:text-blue-400">
+              <span className="text-xs font-semibold text-blue-500 dark:text-blue-400">
                 {t('chainCard.chainCardMetrics.noBookingsYet')}
               </span>
             </div>
@@ -98,19 +98,17 @@ export function ChainCardMetrics({
               </span>
             </div>
           )}
-          <div className="font-chinese text-xs font-medium text-gray-600 dark:text-slate-400">
+          <div className="text-xs font-medium text-muted">
             {t('chainCard.chainCardMetrics.bookingStreak')}
           </div>
         </div>
       </div>
-      <div className="mb-6 flex items-center justify-between rounded-xl bg-gray-50 p-3 dark:bg-slate-700/50">
-        <div className="flex items-center space-x-2 text-gray-700 dark:text-slate-300">
+      <div className="mb-6 flex items-center justify-between rounded-xl bg-surface-subtle p-3">
+        <div className="flex items-center space-x-2 text-body">
           <Clock size={16} aria-hidden="true" />
           <span className="font-medium">{durationText}</span>
         </div>
-        <div className="font-mono text-sm text-gray-600 dark:text-slate-400">
-          {completionsText}
-        </div>
+        <div className="font-mono text-sm text-muted">{completionsText}</div>
       </div>
     </>
   );

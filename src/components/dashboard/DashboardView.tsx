@@ -65,18 +65,9 @@ const DailyCheckin = lazy(
     'DailyCheckin',
   ),
 );
-const DailyCheckinDemo = lazy(
-  lazyWithChunkRecovery(
-    () =>
-      import('../DailyCheckinDemo').then((module) => ({
-        default: module.DailyCheckinDemo,
-      })),
-    'DailyCheckinDemo',
-  ),
-);
 
 const CheckinPlaceholder = () => (
-  <div className="mx-auto h-24 max-w-2xl animate-pulse rounded-2xl bg-gray-100 dark:bg-slate-800" />
+  <div className="mx-auto h-24 max-w-2xl animate-pulse rounded-2xl bg-surface-subtle" />
 );
 
 type DashboardViewProps = DashboardProps & DashboardController;
@@ -140,6 +131,8 @@ export function DashboardView({
   enableCloudMode,
   keepLocalMode,
 }: DashboardViewProps) {
+  const showEmptyState = !isLoading && chains.length === 0;
+
   return (
     <div className="bg-background min-h-screen p-4 md:p-6">
       <div className="mx-auto max-w-7xl">
@@ -152,13 +145,15 @@ export function DashboardView({
         />
         <DashboardHero
           language={language}
-          nextStepLabel={t('dashboard.hero.nextStep')}
+          nextStepLabel={
+            showEmptyState ? undefined : t('dashboard.hero.nextStep')
+          }
           t={t}
         />
 
         {isChoicePending && (
           <section className="mb-8 rounded-2xl border border-blue-200 bg-blue-50 p-6 shadow-xs dark:border-blue-800/60 dark:bg-blue-900/20">
-            <h3 className="mb-2 font-chinese text-lg font-semibold text-blue-900 dark:text-blue-100">
+            <h3 className="mb-2 text-lg font-semibold text-blue-900 dark:text-blue-100">
               {t('dashboard.dashboardView.chooseYourDataMode')}
             </h3>
             <p className="mb-4 text-sm text-blue-800 dark:text-blue-200">
@@ -170,7 +165,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={keepLocalMode}
-                className="rounded-xl border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 transition hover:bg-gray-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="rounded-xl border border-line-strong bg-surface px-4 py-2 font-medium text-body transition hover:bg-surface-subtle"
               >
                 {t('dashboard.dashboardView.continueWithLocalMode')}
               </button>
@@ -186,33 +181,33 @@ export function DashboardView({
           </section>
         )}
 
-        <div className="mb-12 animate-fade-in">
-          <Suspense fallback={<CheckinPlaceholder />}>
-            {canUseCheckin ? (
-              <DailyCheckin className="mx-auto max-w-2xl" />
-            ) : (
-              <DailyCheckinDemo className="mx-auto max-w-2xl" />
-            )}
-          </Suspense>
-        </div>
-
-        {isLoading && (
-          <div className="animate-slide-up py-6">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <ChainCardSkeleton />
-              <ChainCardSkeleton />
-              <ChainCardSkeleton />
-            </div>
-          </div>
-        )}
-
-        {!isLoading && chains.length === 0 && (
+        {/* A new user's first step comes before the check-in card. */}
+        {showEmptyState && (
           <DashboardEmptyState
             onCreateChain={onCreateChain}
             onShowImportExport={showImportExportModal}
             onOpenRSIP={onOpenRSIP}
             t={t}
           />
+        )}
+
+        {/* Check-in needs a storage that records it; local mode has none. */}
+        {canUseCheckin && (
+          <div className="mb-12">
+            <Suspense fallback={<CheckinPlaceholder />}>
+              <DailyCheckin className="mx-auto max-w-2xl" />
+            </Suspense>
+          </div>
+        )}
+
+        {isLoading && (
+          <div className="py-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <ChainCardSkeleton />
+              <ChainCardSkeleton />
+              <ChainCardSkeleton />
+            </div>
+          </div>
         )}
 
         {!isLoading && chains.length !== 0 && (

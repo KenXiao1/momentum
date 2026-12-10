@@ -161,7 +161,7 @@ export function StorageProvider({ storage, children }: StorageProviderProps) {
           <div className="gradient-primary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg">
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
           </div>
-          <p className="text-sm text-gray-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             {t('storage.storageContext.initializingStorage')}
           </p>
         </div>

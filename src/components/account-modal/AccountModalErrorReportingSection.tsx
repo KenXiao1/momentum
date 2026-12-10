@@ -20,13 +20,13 @@ export function AccountModalErrorReportingSection({ t }: { t: Translator }) {
   };
 
   return (
-    <div className="space-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-600 dark:bg-slate-700">
+    <div className="space-y-2 rounded-2xl border border-line bg-surface-subtle p-4">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className="font-chinese text-base font-medium text-gray-900 dark:text-slate-100">
+          <h3 className="text-base font-medium text-ink">
             {t('settings.errorReporting.title')}
           </h3>
-          <p className="font-chinese text-xs text-gray-500 dark:text-slate-400">
+          <p className="text-xs text-muted">
             {t('settings.errorReporting.description')}
           </p>
         </div>
