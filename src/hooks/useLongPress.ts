@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 
 interface UseLongPressOptions {
   onLongPress: () => void;
@@ -12,12 +13,17 @@ interface UseLongPressResult {
     onPointerUp: () => void;
     onPointerLeave: () => void;
     onPointerCancel: () => void;
+    onClick: (event: MouseEvent) => void;
   };
 }
 
 /**
  * 长按交互 hook。按住 `delay` ms 后触发 `onLongPress`，
  * 提前松手或移出则取消。
+ *
+ * 键盘（Enter/空格）和读屏软件无法"按住"，它们激活按钮时会产生
+ * `detail === 0` 的 click，此时直接触发 `onLongPress`。指针点击的
+ * `detail` 至少为 1，仍然必须长按。
  */
 export function useLongPress({
   onLongPress,
@@ -42,6 +48,15 @@ export function useLongPress({
     setIsActive(false);
   }, []);
 
+  const activateWithoutPointer = useCallback(
+    (event: MouseEvent) => {
+      if (event.detail !== 0) return;
+      cancel();
+      onLongPress();
+    },
+    [cancel, onLongPress],
+  );
+
   return {
     isActive,
     handlers: {
@@ -49,6 +64,7 @@ export function useLongPress({
       onPointerUp: cancel,
       onPointerLeave: cancel,
       onPointerCancel: cancel,
+      onClick: activateWithoutPointer,
     },
   };
 }
